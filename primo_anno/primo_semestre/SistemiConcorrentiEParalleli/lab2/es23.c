@@ -10,13 +10,14 @@
 #define NUM_THREADS 5
 #define MaxP 5
 #define MaxA 2
+#define PMAX 3
 
 typedef struct{
     int posti_liberi;
     int auto_libere; //monopattini disponibili
     int arrivati;//traccia quanti processi si sono presentati all'ingresso
     int sospesi;
-    sem_t S;
+    sem_t S[PMAX];
     int gruppi_sospesi[NUM_THREADS];
     pthread_mutex_t m;
     int att;
@@ -78,6 +79,7 @@ void entra(parco *p, int posti, int idx) {
         printf("|\n\n");
 
         pthread_mutex_unlock(&p->m);
+        sleep(1);
         sem_wait(&(p->S)); // sospensione sul semaforo condizione
         pthread_mutex_lock(&p->m);
         for(int i=0;i<NUM_THREADS;i++){
