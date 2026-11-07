@@ -46,6 +46,8 @@ func getTipo(tipo int) string {
 	}
 }
 
+
+
 func accesso(myid int, dir int, tipo int) {
 	// var time int
 	var ts = getTipo(tipo)
@@ -108,6 +110,7 @@ func server() {
 		case x := <-when((tot < MAX) && (contNA == 0), entrataSP):
 			contSP++
 			tot += 1
+			fmt.Printf("contNA=%d\ncontNP=%d\ncontSA=%d\ncontSP=%d\ntot=%d\n",contNA,contNP,contSA,contSP,tot)
 			ACKSP[x] <- 1
 		// il pedone entra da Nord se:
 		// non ci sono macchine da sud
@@ -116,6 +119,7 @@ func server() {
 		case x := <-when((tot < MAX) && (len(entrataSP) == 0) && (contSA == 0), entrataNP):
 			contNP++
 			tot += 1
+			fmt.Printf("contNA=%d\ncontNP=%d\ncontSA=%d\ncontSP=%d\ntot=%d\n",contNA,contNP,contSA,contSP,tot)
 			ACKNP[x] <- 1 // termine "call"
 		// la macchina da SUD entra se :
 		// tot+10<=MAX
@@ -124,28 +128,32 @@ func server() {
 		case x := <-when((tot+10 <= MAX) && (len(entrataNP) == 0) && (len(entrataSP) == 0) && (contNP == 0), entrataSA):
 			contSA += 1
 			tot += 10
+			fmt.Printf("contNA=%d\ncontNP=%d\ncontSA=%d\ncontSP=%d\ntot=%d\n",contNA,contNP,contSA,contSP,tot)
 			ACKSA[x] <- 1
 
 		case x := <-when((tot+10 <= MAX) && (len(entrataNP) == 0) && (len(entrataSP) == 0) && (contSP == 0) && (contSA == 0), entrataNA):
 			contNA += 1
 			tot += 10
+			fmt.Printf("contNA=%d\ncontNP=%d\ncontSA=%d\ncontSP=%d\ntot=%d\n",contNA,contNP,contSA,contSP,tot)
 			ACKNA[x] <- 1
-
 		case <-uscitaNA:
 			contNA--
 			tot -= 10
-
+			fmt.Printf("contNA=%d\ncontNP=%d\ncontSA=%d\ncontSP=%d\ntot=%d\n",contNA,contNP,contSA,contSP,tot)
 		case <-uscitaSA:
 			contSA--
 			tot -= 10
 		case <-uscitaSP:
 			contSP--
 			tot--
+			fmt.Printf("contNA=%d\ncontNP=%d\ncontSA=%d\ncontSP=%d\ntot=%d\n",contNA,contNP,contSA,contSP,tot)
 		case <-uscitaNP:
 			contNP--
 			tot--
+			fmt.Printf("contNA=%d\ncontNP=%d\ncontSA=%d\ncontSP=%d\ntot=%d\n",contNA,contNP,contSA,contSP,tot)
 		case <-termina: // quando tutti i processi hanno finito
 			fmt.Println("FINE !!!!!!")
+			fmt.Printf("contNA=%d\ncontNP=%d\ncontSA=%d\ncontSP=%d\ntot=%d\n",contNA,contNP,contSA,contSP,tot)
 			done <- true
 			return
 		}
@@ -158,15 +166,15 @@ func main() {
 	var PS int
 	var PN int
 
-	fmt.Printf("\n quanti veicoli NORD (max %d)? ", MAXPROC)
-	fmt.Scanf("%d", &VN)
-	fmt.Printf("\n quanti veicoli SUD (max %d)? ", MAXPROC)
-	fmt.Scanf("%d", &VS)
+	fmt.Printf("\n quanti veicoli NORD (max %d)? \n", MAXPROC)
+	fmt.Scanf("%d\n", &VN)
+	fmt.Printf("\n quanti veicoli SUD (max %d)? \n", MAXPROC)
+	fmt.Scanf("%d\n", &VS)
 
-	fmt.Printf("\n quanti pedoni NORD (max %d)? ", MAXPROC)
-	fmt.Scanf("%d", &PN)
-	fmt.Printf("\n quanti pedoni SUD (max %d)? ", MAXPROC)
-	fmt.Scanf("%d", &PS)
+	fmt.Printf("\n quanti pedoni NORD (max %d)? \n", MAXPROC)
+	fmt.Scanf("%d\n", &PN)
+	fmt.Printf("\n quanti pedoni SUD (max %d)? \n", MAXPROC)
+	fmt.Scanf("%d\n", &PS)
 	//inizializzazione canali
 	for i := 0; i < VN+PN; i++ {
 		ACKNA[i] = make(chan int, MAXBUFF)
