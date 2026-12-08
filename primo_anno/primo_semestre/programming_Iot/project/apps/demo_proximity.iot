@@ -1,0 +1,66 @@
+{
+  "name": "demo_proximity",
+  "description": "Adaptive proximity warning system: reads distance from HC-SR04 and triggers traffic light LEDs",
+  "version": "1.0.0",
+  "createdAt": "2026-11-16T18:00:00Z",
+  "textRule": "IF RPi_1.Read_Distance() < 10 DO RPi_1.Set_Red_LED(1) ELSE DO RPi_1.Set_Green_LED(1)",
+  "rules": [
+    {
+      "id": "rule_1",
+      "type": "condition",
+      "thing_id": "RPi_1",
+      "sensor": "Read_Distance",
+      "operator": "<",
+      "threshold": 10.0,
+      "do_action": "Set_Red_LED(1)",
+      "else_action": "Set_Green_LED(1)"
+    }
+  ],
+  "blocklyState": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "controls_if",
+          "x": 60,
+          "y": 60,
+          "extraState": { "hasElse": true },
+          "inputs": {
+            "IF0": {
+              "block": {
+                "type": "logic_compare",
+                "fields": { "OP": "LT" },
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "iot_read_distance",
+                      "fields": { "THING": "RPi_1" }
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "math_number",
+                      "fields": { "NUM": 10 }
+                    }
+                  }
+                }
+              }
+            },
+            "DO0": {
+              "block": {
+                "type": "iot_set_led",
+                "fields": { "COLOR": "Set_Red_LED", "THING": "RPi_1", "STATE": "1" }
+              }
+            },
+            "ELSE": {
+              "block": {
+                "type": "iot_set_led",
+                "fields": { "COLOR": "Set_Green_LED", "THING": "RPi_1", "STATE": "1" }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

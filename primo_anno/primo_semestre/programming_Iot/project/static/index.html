@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlas IoT Application IDE & Manager (Blockly Edition)</title>
+
+    <!-- Bundled Offline-Ready Vendor Libraries -->
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/codemirror.min.css">
+    <link rel="stylesheet" href="vendor/codemirror-dracula.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navigation & Space Meta Information (Requirement 2) -->
+    <header class="ide-header d-flex justify-content-between align-items-center">
+        <div>
+            <h4 class="mb-0 text-primary fw-bold">Atlas IoT Application IDE</h4>
+            <div class="mt-1 d-flex flex-wrap align-items-center">
+                <div class="meta-chip">🌐 IDE Address: <strong id="meta-ide-address" class="ms-1">--</strong></div>
+                <div class="meta-chip">🪐 Space ID: <strong id="meta-space-id" class="ms-1">--</strong></div>
+                <div class="meta-chip">📡 Discovered Things: <strong id="meta-things-count" class="ms-1 text-success">0</strong></div>
+                <div class="meta-chip">⚙️ Services: <strong id="meta-services-count" class="ms-1 text-info">0</strong></div>
+            </div>
+        </div>
+        <div>
+            <button class="btn btn-sm btn-outline-secondary" onclick="fetchSpaceMeta(); fetchSavedApps();">
+                🔄 Refresh Space
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Navigation Tabs (Requirement 2 & 3) -->
+    <div class="container-fluid px-4 mt-3">
+        <ul class="nav nav-tabs" id="ideTabs" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" id="tab-things-btn" data-bs-toggle="tab" data-bs-target="#tab-things" type="button" role="tab">
+                    📱 Things
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="tab-services-btn" data-bs-toggle="tab" data-bs-target="#tab-services" type="button" role="tab">
+                    ⚙️ Services (A-Z)
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="tab-relationships-btn" data-bs-toggle="tab" data-bs-target="#tab-relationships" type="button" role="tab">
+                    🕸️ Relationships
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="tab-apps-btn" data-bs-toggle="tab" data-bs-target="#tab-apps" type="button" role="tab">
+                    🧩 Apps & Manager
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content Panes -->
+        <div class="tab-content pt-3" id="ideTabContent">
+
+            <!-- TAB 1: THINGS -->
+            <div class="tab-pane fade show active" id="tab-things" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0 text-secondary">Connected Atlas IoT Things in Smart Space</h5>
+                    <small class="text-muted">Listening to UDP tweets in background...</small>
+                </div>
+                <div class="row" id="things-cards-container">
+                    <!-- Populated dynamically by app.js -->
+                </div>
+            </div>
+
+            <!-- TAB 2: SERVICES (Alphabetical A-Z, Sensor & Actuator categorized) -->
+            <div class="tab-pane fade" id="tab-services" role="tabpanel">
+                <div class="ide-card p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0 text-secondary">Offered Microservices Catalog (Alphabetical Order)</h5>
+                        <div class="small text-muted">
+                            <span class="badge bg-info text-dark">Sensor</span> &nbsp;
+                            <span class="badge bg-primary">Actuator</span>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Thing ID</th>
+                                    <th>Service Name</th>
+                                    <th>Category</th>
+                                    <th>Inputs</th>
+                                    <th>Output Type</th>
+                                    <th>Description</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="services-table-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: RELATIONSHIPS (Visual Relationship Flow & Cards) -->
+            <div class="tab-pane fade" id="tab-relationships" role="tabpanel">
+                <div class="ide-card p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h5 class="mb-0 text-secondary">Discovered Service Relationships</h5>
+                            <small class="text-muted">Order-based and Condition-based links discovered from Atlas</small>
+                        </div>
+                        <div>
+                            <span class="badge bg-warning text-dark me-2">Condition-based</span>
+                            <span class="badge bg-secondary">Order-based</span>
+                        </div>
+                    </div>
+                    <div id="relationships-container" class="p-2">
+                        <!-- Populated dynamically by relationships_viewer.js -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: APPS & APP MANAGER (Requirement 3 & 4 with Google Blockly) -->
+            <div class="tab-pane fade" id="tab-apps" role="tabpanel">
+                <div class="row">
+                    <!-- Left Column: App Manager (Files, Upload, Delete) -->
+                    <div class="col-lg-3 col-md-4 mb-3">
+                        <div class="ide-card p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="mb-0 fw-bold">Atlas App Manager</h6>
+                                <button class="btn btn-sm btn-primary py-0 px-2" onclick="startNewApp()">+ New</button>
+                            </div>
+                            <div class="small text-muted mb-2">
+                                Directory: <code id="working-dir-display" class="small">./apps</code>
+                            </div>
+                            <div class="alert alert-info py-1 px-2 small mb-3">
+                                💡 <em>Double-click an app to load into the Blockly Editor.</em>
+                            </div>
+                            <!-- List of .iot apps in working directory -->
+                            <div id="saved-apps-list" style="max-height: 440px; overflow-y: auto;">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: IoT Application Editor (Google Blockly) -->
+                    <div class="col-lg-9 col-md-8">
+                        <div class="ide-card p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                <div>
+                                    <h5 class="mb-0 text-dark fw-bold" id="current-app-title">demo_proximity.iot</h5>
+                                    <small class="text-muted">Google Blockly Visual Puzzle Editor (Requirement 3)</small>
+                                </div>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-danger me-1" onclick="clearBlocklyEditor()">Clear</button>
+                                    <button class="btn btn-sm btn-success fw-bold" onclick="saveCurrentApp()">💾 Save App (.iot)</button>
+                                </div>
+                            </div>
+
+                            <!-- Editor Sub-Tabs (Blockly Visual vs Code Editor) -->
+                            <ul class="nav nav-pills mb-2" id="editorModeTabs" role="tablist">
+                                <li class="nav-item">
+                                    <button class="nav-link active py-1 px-3 small" id="mode-blockly-tab" data-bs-toggle="pill" data-bs-target="#mode-blockly" type="button">
+                                        🧩 Google Blockly Editor (Visual)
+                                    </button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link py-1 px-3 small" id="mode-text-tab" data-bs-toggle="pill" data-bs-target="#mode-text" type="button">
+                                        📝 Text / Rule View
+                                    </button>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content" id="editorModeContent">
+                                <!-- Mode 1: Google Blockly Visual Editor -->
+                                <div class="tab-pane fade show active" id="mode-blockly">
+                                    <div id="blockly-container"></div>
+                                </div>
+
+                                <!-- Mode 2: Text Code Editor (CodeMirror) -->
+                                <div class="tab-pane fade" id="mode-text">
+                                    <textarea id="code-editor-textarea">IF RPi_1.Read_Distance() < 10 DO RPi_1.Set_Red_LED(1) ELSE DO RPi_1.Set_Green_LED(1)</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Fixed Bottom Status Panel (Requirement 4: App Lifecycle & Telemetry) -->
+    <div class="status-panel-bar">
+        <!-- App Status & Controls -->
+        <div class="d-flex align-items-center">
+            <span class="fw-bold me-2">App Status:</span>
+            <span id="status-app-name" class="fw-bold text-info">demo_proximity.iot</span>
+            <span id="status-app-badge" class="badge bg-secondary ms-2">INACTIVE</span>
+            <small id="status-app-time" class="text-white-50 ms-3"></small>
+        </div>
+
+        <!-- Telemetry & Virtual Hardware State -->
+        <div class="d-flex align-items-center ms-auto me-4">
+            <span class="small text-white-50 me-2">Measured Distance:</span>
+            <strong id="status-sensor-val" class="text-warning me-4 fs-5">-- cm</strong>
+
+            <span class="small text-white-50 me-2">Traffic Lights:</span>
+            <span id="led-indicator-red" class="led-indicator red" title="Red LED (GPIO 21)"></span>
+            <span id="led-indicator-yellow" class="led-indicator yellow" title="Yellow LED (GPIO 20)"></span>
+            <span id="led-indicator-green" class="led-indicator green" title="Green LED (GPIO 16)"></span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div>
+            <button class="btn btn-outline-light btn-sm me-2" data-bs-toggle="modal" data-bs-target="#logsModal">
+                📋 Logs
+            </button>
+            <button id="btn-activate-app" class="btn btn-success btn-sm fw-bold px-3 me-2" onclick="activateSelectedApp()">
+                ▶ ACTIVATE
+            </button>
+            <button id="btn-stop-app" class="btn btn-danger btn-sm fw-bold px-3" onclick="stopRunningApp()" disabled>
+                ⏹ STOP
+            </button>
+        </div>
+    </div>
+
+    <!-- Execution Logs Modal -->
+    <div class="modal fade" id="logsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Real-Time Execution Logs</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body bg-dark text-light p-3">
+                    <pre id="runtime-logs-box" style="margin: 0; max-height: 380px; overflow-y: auto; font-family: monospace; font-size: 13px;">No runtime logs yet. Press ACTIVATE to run the loaded application.</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bundled Offline Scripts -->
+    <script src="vendor/bootstrap.bundle.min.js"></script>
+    <script src="vendor/blockly.min.js"></script>
+    <script src="vendor/codemirror.min.js"></script>
+    <script src="relationships_viewer.js"></script>
+    <script src="blockly_editor.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

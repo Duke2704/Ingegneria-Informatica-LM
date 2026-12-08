@@ -1,0 +1,62 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {section}{\numberline {1}Fondamenti: Perch\'e Servono Modelli di Programmazione e Architetture IoT (Modulo 8)}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}La Realt\`a dell'IoT: ``Programming Chaos'' e Fallimento della Programmazione Tradizionale}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Programming Model vs.\ Architecture}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Il Paradigma SODA (Service-Oriented Device Architecture)}{3}{subsection.1.3}%
+\contentsline {section}{\numberline {2}Architettura Atlas 1.0 (Basic SODA Architecture): Analisi Completa di Tutti i Layer e Componenti (Modulo 8)}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Layer 1 (Basso): Physical Layer e DDL 1.0}{5}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}DDL Descriptors (Device Description Language -- DDL 1.0)}{5}{subsubsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.2}Layer 2: Node Layer (Atlas Sensor Platform -- Hardware \& Firmware)}{6}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}I 3 Layer Hardware Impilabili dell'Atlas Node (``Digital Plumbing'')}{6}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}I 4 Componenti del Firmware dell'Atlas Node}{6}{subsubsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.3}Layer 3: Services Layer, OSGi Framework e Atlas Middleware}{7}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Tutte le Componenti dell'Atlas Middleware}{7}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}Le Componenti Superiori del Services Layer}{8}{subsubsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.4}Layer 4 (Alto): Application Layer}{8}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Limiti di SODA (``The Monkey, the Ant and the Elephant'') e Soluzioni: Virtual Sensors, Phenomena Clouds e IoTranx (Modulo 8)}{9}{section.3}%
+\contentsline {subsection}{\numberline {3.1}La Metafora ``The Monkey, the Ant and the Elephant''}{9}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Soluzione 1 (Ant \& Elephant): Sensor Virtualization Hierarchy}{9}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Soluzione 2 (Ant \& Elephant): Phenomena Clouds}{10}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Le 6 Regole di Transizione di Ruolo (\texttt {R1}--\texttt {R6})}{11}{subsubsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.4}Soluzione per ``The Monkey'': IoTranx (IoT Transactions)}{11}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}Context Entity, Context Space e Context Envelope}{12}{subsubsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.2}Dall'ACID dei Database all'$\text {AI}^2\text {D}$-Safety degli Smart Spaces (Clean Room vs.\ Dirty Room)}{12}{subsubsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.3}Dirty Room Transaction Modeling: \texttt {Free[e]} e i 4 Parametri $\delta , \sigma , \tau , \theta $}{13}{subsubsection.3.4.3}%
+\contentsline {subsubsection}{\numberline {3.4.4}Il Context Lock Protocol: View Lock, Update Lock e Matrice di Compatibilit\`a}{13}{subsubsection.3.4.4}%
+\contentsline {paragraph}{Matrice di Compatibilit\`a tra Operazioni su una Context Entity $e$ (con valore corrente $c$):}{13}{section*.2}%
+\contentsline {paragraph}{Le 6 Regole del Context Lock Protocol (Modulo 8, Slide 50):}{14}{section*.3}%
+\contentsline {section}{\numberline {4}Da SOA ai Microservizi: Atlas Thing Architecture (Atlas 3.0) e IoT-DDL (Modulo 9)}{15}{section.4}%
+\contentsline {subsection}{\numberline {4.1}SOA (Atlas 1.0) vs.\ Microservices (Atlas 3.0)}{15}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Confronto Layer-by-Layer: General Microservices Stack vs.\ Atlas 3.0 Stack}{16}{subsubsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.2}Thing Anatomy e Spectrum of Things}{16}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Atlas Thing Architecture (Atlas 3.0): Spiegazione Completa di Tutti i Layer e Sub-Layer}{17}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Da DDL 1.0 a IoT-DDL: Struttura XML e Nuovi Concetti}{18}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}I 5 Pilastri dello Schema XML IoT-DDL}{18}{subsubsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.5}Atlas Tweet Specifications V1.0 e Flusso End-to-End}{19}{subsection.4.5}%
+\contentsline {subsubsection}{\numberline {4.5.1}Flusso Logico End-to-End attraverso i Sub-Layer: \texttt {Advertise $\rightarrow $ Discover $\rightarrow $ Invoke}}{19}{subsubsection.4.5.1}%
+\contentsline {section}{\numberline {5}Computing Continuum: Architettura Cloud-Edge-Beneath (SODA-CEB / Atlas 2.0) ed E-SODA (Modulo 10.5)}{20}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Confronto Evolutivo: Atlas 1.0 vs.\ Atlas 2.0 (SODA-CEB) vs.\ Atlas 3.0}{20}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Il Sistema Cloud-Edge-Beneath (CEB) su Scala Smart City e le Due Sfide Chiave}{20}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}Perch\'e \`e Necessario l'Edge (Le Forze Architetturali e le 2 Sfide)}{20}{subsubsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.3}Principi di Ottimizzazione: Sentience-Efficiency, PPE e Doppio Ruolo dell'Edge}{21}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.3.1}Sentience-Efficiency e ``Weakening the Streams''}{21}{subsubsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.2}Push/Pull Envelopes (PPE) e Frequenza Ottima di Push $f_e^*$}{21}{subsubsection.5.3.2}%
+\contentsline {subsubsection}{\numberline {5.3.3}The Two-Sided Role of the Edge: Data Expert e App Expert}{22}{subsubsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.4}Architettura Completa SODA-CEB (Atlas 2.0): Spiegazione di Tutti i Layer e di Tutte le Componenti}{22}{subsection.5.4}%
+\contentsline {subsubsection}{\numberline {5.4.1}1. Beneath Layer (``First Prong'' dell'Atlas Middleware)}{22}{subsubsection.5.4.1}%
+\contentsline {subsubsection}{\numberline {5.4.2}2. Edge Layer (``Second Prong'' dell'Atlas Middleware)}{24}{subsubsection.5.4.2}%
+\contentsline {subsubsection}{\numberline {5.4.3}3. Cloud Layer -- OSGi Cloud (``Third Prong'' dell'Atlas Middleware)}{25}{subsubsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.5}Modello Event-Driven su CEB (E-SODA), ERT e i 4 Algoritmi Waterfall}{25}{subsection.5.5}%
+\contentsline {subsubsection}{\numberline {5.5.1}Architettura del Modello Applicativo Event-Driven (E-SODA)}{25}{subsubsection.5.5.1}%
+\contentsline {subsubsection}{\numberline {5.5.2}Event Representation Tree (ERT) e Propagazione dei Parametri (Smart Parking)}{26}{subsubsection.5.5.2}%
+\contentsline {subsubsection}{\numberline {5.5.3}Il Bi-directional Waterfall Framework e i 4 Algoritmi di Ottimizzazione}{26}{subsubsection.5.5.3}%
+\contentsline {section}{\numberline {6}Mobile Apps As Things (MAAT): Software Things e Actionable Keywords (Modulo 10.5)}{28}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Il Ruolo delle Mobile App nell'IoT e lo ``User Interaction Deficit''}{28}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}La Sfida dell'Imprevedibilit\`a: Overlays vs.\ ``Hooks into the Future''}{28}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Il Primo Prototipo MAAT: The World Cup DVR Scenario (MobiCom 2017)}{28}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Architettura e Protocollo degli Actionable Keywords (AKW)}{29}{subsection.6.4}%
+\contentsline {subsubsection}{\numberline {6.4.1}Componenti Interne dei Due Endpoint}{29}{subsubsection.6.4.1}%
+\contentsline {subsubsection}{\numberline {6.4.2}Il Flusso di Binding e Invocazione in 3 Messaggi}{30}{subsubsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.5}Strumenti per lo Sviluppatore: Libreria Android e Plugin Android Studio}{30}{subsection.6.5}%
+\contentsline {section}{\numberline {7}Tabella Sinottica Riassuntiva delle Architetture del Corso (Atlas 1.0, 2.0, 3.0, IoTranx, MAAT)}{31}{section.7}%

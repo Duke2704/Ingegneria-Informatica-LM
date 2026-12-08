@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{geometry}
+\geometry{margin=2.1cm}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{atlasblue}{RGB}{0, 86, 179}
+\definecolor{unibored}{RGB}{187, 19, 47}
+\definecolor{boxbg}{RGB}{238, 246, 255}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=atlasblue,
+    urlcolor=atlasblue,
+    pdftitle={Riassunto Completo Moduli 1 e 2 - Programming the IoT},
+    pdfauthor={B8019 - Programming the Internet of Things M}
+}
+
+\newcommand{\keybox}[2]{%
+    \vspace{0.2cm}
+    \noindent\fcolorbox{atlasblue}{boxbg}{%
+        \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+            \textbf{\textcolor{atlasblue}{#1}}\\[2pt]
+            #2
+        }%
+    }
+    \vspace{0.2cm}
+}
+
+\title{%
+    \vspace{-1cm}
+    {\Large \textbf{ALMA MATER STUDIORUM -- UNIVERSIT\`A DI BOLOGNA}}\\
+    {\normalsize B8019 -- Programming the Internet of Things M (Prof.\ Abdelsalam ``Sumi'' Helal)}\\[0.45cm]
+    \rule{\linewidth}{0.5mm}\\[0.25cm]
+    {\LARGE \textbf{Riassunto Completo e Approfondito: Moduli 1 e 2}}\\[0.15cm]
+    {\large \textbf{Modulo 1:} Introductions (From the Newton to the iPhone \& Smart Spaces) \\
+    \textbf{Modulo 2:} Pervasive Computing Models (Client/Proxy/Server, Thin Client, Disconnected, Konark, Broadcast Disks, Edge \& LBS)}
+    \rule{\linewidth}{0.5mm}
+}
+\author{A.A.\ 2025/2026 -- 2026/2027}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% =============================================================================
+\part{Modulo 1 -- Introductions: Mobile Evolution \& IoT Foundations}
+% =============================================================================
+
+\section{From the Newton to the iPhone: Evoluzione dei PDA e Piattaforme Mobili}
+
+\subsection{Le Origini del Mobile Computing: Newton, Marco, Envoy e Palm}
+\begin{itemize}[noitemsep]
+    \item \textbf{Apple Newton (lanciato nel 1987)}: primo tentativo di realizzare un concetto di \emph{Tablet/PDA} utilizzando uno \textbf{stylus} con riconoscimento della scrittura manuale (\emph{handwriting recognition}) come interfaccia principale. Avvi\`o l'era ventennale del \emph{pen computing} (poi estintasi, mentre l'idea di tablet rinacque con l'iPad nel 2010).
+    \begin{itemize}[noitemsep]
+        \item \textbf{Architettura di Newton OS} (3 componenti): (1) un \textbf{microkernel} per architettura ARM RISC a basso consumo; (2) servizi di sistema scritti in \textbf{C++} per gestione PDA e riconoscimento della scrittura; (3) \textbf{NewtonScript}, un ambiente di sviluppo applicativo \emph{object-oriented} per terze parti (\emph{nota d'esame: il Newton aveva gi\`a un ambiente di sviluppo per terze parti!}).
+    \end{itemize}
+    \item \textbf{Successori del Newton (tutti falliti entro il 1997)}:
+    \begin{itemize}[noitemsep]
+        \item \textbf{Motorola Marco (1995)}: Newton OS 1.3, 4\,MB ROM, 687\,KB Flash RAM, schermo LCD monocromatico resistivo 320$\times$240, porta seriale RS422, LocalTalk, 1 slot PCMCIA, porta infrarossi Sharp ASK, 4 batterie AA, peso 1{,}8 libbre, prezzo \$900--1400;
+        \item \textbf{Motorola Envoy (1996)}: versione executive con servizio dati wireless \textbf{CDPD (\emph{Cellular Digital Packet Data})}, tecnologia che offriva dati a pacchetto su reti cellulari a commutazione di circuito.
+    \end{itemize}
+    \item \textbf{L'ascesa di Palm (\emph{``It is the form factor, dummy!''})}: \emph{Palm Inc.} (startup acquisita da US Robotics) lanci\`o il \textbf{Palm Pilot PDA} con \textbf{Palm OS}. Ottenne un successo commerciale enorme perch\'e fu il primo dispositivo a centrare il \textbf{form factor} tascabile (\emph{``Must fit in your Palm, if it will have any charm''}), facendo comprendere al grande pubblico l'utilit\`a dei PDA.
+    \item \textbf{Microsoft Windows CE (1997 $\rightarrow$ Windows Mobile nel 2000)}: forte programma di supporto OEM e supporto a \emph{pen computing} e tablet, inaugurando tra il 1997 e il 2002 uno \emph{``Zoo of Handhelds, Palms and Tablets''} basati su Windows CE con form factor eterogenei.
+    \item \textbf{Nokia Communicator (1996--2007)}: dal primo \emph{Nokia 9000} (1996, GeOS, 397\,g) al quinto e ultimo (2007, Symbian OS, 210\,g). Impatto storico: port\`o i concetti di PDA (Telnet, Fax, PIM) dentro la telefonia cellulare.
+\end{itemize}
+
+\subsection{Piattaforme Mobili di Prima Generazione (1G Mobile Platforms)}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth} p{0.76\textwidth}}
+\toprule
+\textbf{Piattaforma 1G} & \textbf{Architettura, Caratteristiche e Storia} \\
+\midrule
+\textbf{PalmOS} & Ambiente \emph{single-tasking} con forte supporto a handwriting recognition e PIM; app sviluppate in \textbf{C/C++}. Nel 2005 Palm abbandon\`o PalmOS per \emph{Windows Mobile}; nel 2009 sorprese lanciando \textbf{WebOS} (app in \textbf{HTML, CSS, JavaScript}). Nel 2010 HP acquis\`i Palm, lanci\`o il \emph{TouchPad} e lo dismise lo stesso anno. \\
+\midrule
+\textbf{Symbian OS} & Evoluto da Psion EPOC (met\`a anni '90). Formato da \textbf{Symbian OS Core} + \textbf{3 UI frameworks}: \textbf{S60} e \textbf{UIQ} (concessi in licenza a Nokia, Samsung, LG, Motorola, Sony Ericsson) e \textbf{MOAPS} (sviluppato e usato da NTT DoCoMo). Nel 2008 Nokia acquis\`i Symbian creando la \emph{Symbian Foundation} (open source royalty-free su Core + S60). Domin\`o il mercato fino al 2010 (Gartner prevedeva dominio fino al 2014), ma \textbf{Android (2G)} lo super\`o gi\`a nel \textbf{2011}. \\
+\midrule
+\textbf{J2ME / Java ME} \newline \emph{(Sun, 1999)} & Standard aperto + Virtual Machine leggera per telefoni e set-top box con la promessa \emph{``write once, run everywhere''}. Struttura gerarchica: \textbf{Configurazioni} (\textbf{CLDC}: \emph{Connected Limited Device Configuration}; \textbf{CDC}: \emph{Connected Device Configuration}) e \textbf{Profili} come sottoinsiemi (\textbf{MIDP}: \emph{Mobile Info Device Profile} per telefoni; \emph{Personal Profile} per set-top box). \\
+\midrule
+\textbf{BREW} \newline \emph{(Qualcomm, 2001)} & \emph{Binary Runtime Environment for Wireless}, nato per competere con J2ME dando un vantaggio ai dispositivi \textbf{CDMA}. \textbf{Non \`e una Virtual Machine e non \`e un OS}, ma codice altamente efficiente a livello firmware usato da applicazioni \textbf{C/C++}. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Perch\'e le Piattaforme 1G Fallirono: Le 4 Cause Strutturali}
+Sebbene le app enterprise (CRM, rubriche aziendali, field force automation) avessero avuto discreta diffusione negli USA, le app consumer e i giochi fallirono. Le \textbf{4 ragioni} individuate dal Prof.\ Helal sono:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Fallimento dell'``umbrella standard'' e Frammentazione}: un singolo standard sopra molti OEM con OS diversi non funzion\`o; \textbf{J2ME non fu mai ``write once, run everywhere''}, poich\'e l'evoluzione hardware e il desiderio degli OEM di differenziarsi frammentarono il mercato con estensioni proprietarie;
+    \item \textbf{Hardware non ancora maturo}: mancanza di capacit\`a di \emph{power awareness} (limit\`o il design di J2ME e BREW) e assenza di interfacce d'interazione efficaci (input \emph{T9} macchinoso; persino una tastiera fisica QWERTY era un grande passo avanti);
+    \item \textbf{Regolamentazione eccessiva e costi proibitivi}: OEM e operatori controllavano rigidamente le piattaforme, soffocando l'innovazione. Ad esempio, \textbf{BREW richiedeva test di certificazione costosi (migliaia di dollari) per ogni singolo modello di telefono} supportato;
+    \item \textbf{Assenza dell'``App Ecosystem''}: gli operatori fungevano da gatekeeper (serviva la loro approvazione per mettere le app sul ``dock''), i cataloghi erano rudimentali e l'acquisto era macchinoso per il consumatore.
+\end{enumerate}
+
+\subsection{``The Stars Aligned'': Piattaforme 2G, Mercato e Cross-Platform}
+Tre fattori si allinearono contemporaneamente dando vita alle \textbf{2G Mobile Platforms} (\textbf{iOS, Android}, Windows Phone, HTML5):
+\begin{enumerate}[noitemsep]
+    \item \textbf{L'Ecosistema (Steve Jobs / App Store)}: distribuzione globale, API unificate, monetizzazione semplice per gli sviluppatori e sicurezza/UX coerente per gli utenti;
+    \item \textbf{Innovazioni Hardware}: processori mobili low-power, virtualizzazione della tastiera, \textbf{display multi-touch} (gesture che reinventarono la UI), GPS e Wi-Fi positioning a basso consumo con precisione metrica (abilitando LBS potenti), sensori integrati (NFC, accelerometro) e fotocamere integrate di alta qualit\`a;
+    \item \textbf{Piattaforme 2G progettate da zero} per sfruttare sia l'ecosistema sia il nuovo hardware.
+\end{enumerate}
+
+\keybox{Quote di Mercato e Profit Share (Slide 40--46)}{%
+Dal 2012 al 2026 il mercato globale degli OS mobili si \`e consolidato in un duopolio stabile: \textbf{\~70\% Android} e \textbf{\~30\% iOS}. Tuttavia, guardando la \textbf{Profit Share} (Asymco), \textbf{Apple} cattura la stragrande maggioranza dei profitti dell'intero settore rispetto a Samsung, Nokia, RIM, LG e HTC.
+}
+
+\paragraph{Piattaforme di Sviluppo Cross-Platform (Slide 39):}
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Framework} & \textbf{Sviluppatore} & \textbf{Linguaggio} & \textbf{Hot Feature 1} & \textbf{Hot Feature 2} \\
+\midrule
+\textbf{Flutter} & Google & Dart & Hot reload & Proprio rendering engine per i widget \\
+\textbf{React Native} & Meta (Facebook) & JavaScript & Hot reload & Forte supporto a UI responsive \\
+\textbf{Kotlin Mobile} & JetBrains & Kotlin & Accesso SDK Android \& iOS & UI frameworks SwiftUI \& Jetpack Compose \\
+\multicolumn{5}{l}{\emph{Altri}: Ionic, Xamarin, NativeScript. \quad \emph{Prossima evoluzione}: Smart Glasses, Ambient / AI-Agentic Computing.} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{From the Jetsons to Smart Spaces: IoT, Classificazioni e Grand Challenges}
+\begin{itemize}[noitemsep]
+    \item \textbf{Leggi evolutive}: \textbf{Moore's Law} (i transistor raddoppiano ogni 1--2 anni) e \textbf{Bell's Law} (emerge una nuova classe di computer ogni $\sim$10 anni: Mainframe 1960 $\rightarrow$ PC 1980 $\rightarrow$ Mobile 1990 $\rightarrow$ Sensor Platforms 2000 $\rightarrow$ Smart Dust / IoT, con streaming continuo di dati dal/verso il mondo fisico).
+    \item \textbf{IoT in a Nutshell}: \emph{``Smartening everything''} non solo come \emph{inward smartening}, ma come \textbf{outward smartening paradigm}. \textbf{Attenzione all'hype}: \emph{l'IoT NON \`e una semplice collezione di Thing capaci di comunicare}.
+    \item \textbf{3 Classi di IoT}: (1) \textbf{Personal IoT} (Smart Homes); (2) \textbf{Industrial IoT} (fabbriche, Oil \& Gas, distributori/chioschi, aviazione e \emph{model-based sensing} su motori jet, veicoli autonomi); (3) \textbf{At-Scale IoT} (Smart City come sistema \emph{Cloud-Edge-IoT}).
+    \item \textbf{Limiti del Personal IoT (2 scenari chiave)}:
+    \begin{itemize}[noitemsep]
+        \item \emph{The World Cup Scenario that Never Happened}: TV, DVR e app Android dei Mondiali sono tutti connessi a Internet, ma l'utente deve fare manualmente da ponte per registrare una partita;
+        \item \emph{The Coffee Maker Thing}: la macchina del caff\`e vorrebbe chiedere allo smartphone \emph{``Hey thing-mate, I got the coffee; have you got the time?''} ma i dispositivi non sanno ancora interagire semanticamente.
+    \end{itemize}
+    Da qui la tesi del paper \emph{``The Importance of Being Thing''} (ICDCS 2019): bisogna progettare l'architettura del \emph{Thing} prima dell'IoT (\textbf{\emph{``we must walk before we run''}}).
+    \item \textbf{Le 4 Grand Challenges dell'IoT}:
+    \begin{enumerate}[noitemsep]
+        \item \textbf{Fragmentation}: mercato frammentato, interfacce di rete diverse, assenza di API o API proprietarie, integrazione manuale costosa che non scala;
+        \item \textbf{Reliability}: batterie limitate e hardware minuscolo (un sensore a capocchia di spillo non \`e un server Dell) $\rightarrow$ su grandi numeri il sistema opera in \textbf{Continuous Failure Mode};
+        \item \textbf{Dynamic Behavior}: sistemi \emph{open-ended} dove i Thing entrano ed escono dinamicamente (dobbiamo poter aggiungere/rimuovere dispositivi con la stessa confidenza con cui aggiungiamo/cancelliamo record in un database);
+        \item \textbf{The Ultimate Grand Challenge -- Programmability}: \emph{come}, \emph{quando}, \emph{chi} programma un IoT e con quale \emph{programming model}?
+    \end{enumerate}
+\end{itemize}
+
+\newpage
+% =============================================================================
+\part{Modulo 2 -- Pervasive Computing Models}
+% =============================================================================
+
+\section{Client-Server Tradizionale e Tassonomia degli Adattamenti al Mobile}
+
+\subsection{Il Modello Client-Server Tradizionale e le 4 Assunzioni Fisse che Cadono}
+Il modello Client-Server convenzionale (stateless o stateful; UDP o TCP; interfacce TLI, RPC, Sockets, RMI, WebSockets, HTTP; coerenza di cache tramite \emph{cache validation/invalidation} e \emph{update propagation}) si regge su \textbf{4 assunzioni del mondo fisso} che \textbf{cadono in ambiente mobile/wireless}:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Client Connectivity}: assume che il client sia sempre connesso con disponibilit\`a paragonabile al server (cos\`i il server pu\`o sempre raggiungerlo, ad es.\ per invalidarne la cache); in mobilit\`a la disconnessione rompe la \emph{cache invalidation};
+    \item \textbf{Server Availability \& Reliability}: un server stateful richiede complesse procedure di recovery che spesso assumono la raggiungibilit\`a del client;
+    \item \textbf{Network Speed \& Reliability}: assume reti veloci e affidabili ($\text{BER} < 10^{-6}$, varianza di ritardo limitata); il wireless ha BER alto, banda variabile/asimmetrica e latenza imprevedibile;
+    \item \textbf{Client Capabilities}: assume energia illimitata, grandi display, molta RAM/CPU; i dispositivi mobili/IoT sono vincolati.
+\end{enumerate}
+
+\subsection{Tassonomia degli Adattamenti Client-Server}
+\begin{center}
+\begin{tabular}{p{0.34\textwidth} p{0.60\textwidth}}
+\toprule
+\textbf{Categoria della Tassonomia} & \textbf{Modelli Appartenenti} \\
+\midrule
+\textbf{System-transparent, Application-transparent} & Il modello Client/Server convenzionale (\emph{``unaware''}). \\
+\textbf{System-aware, Application-transparent} & \textbf{Client/Proxy/Server Model}; \textbf{Disconnected Operation Model}. \\
+\textbf{System-transparent, Application-aware} & Dynamic Client/Server Model; Mobile Agent (Object) Model. \\
+\textbf{System-aware, Application-aware} & Sistemi in cui sia il sistema sia l'applicazione si adattano esplicitamente. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Client/Proxy/Server, Thin Client e Disconnected Operation}
+
+\subsection{The Client/Proxy/Server Model}
+\begin{itemize}[noitemsep]
+    \item \textbf{Classificazione}: \emph{System-aware, application-transparent}.
+    \item \textbf{Funzionamento}: interpone un \textbf{Proxy mobility-aware} tra client e server (entrambi restano ignari della mobilit\`a). Il proxy funge da \emph{client} verso il server fisso e da \emph{server mobility-aware} verso il client mobile, applicando trasformazioni/adattamenti per compensare le limitazioni wireless.
+    \item \textbf{Posizionamento}: il proxy pu\`o risiedere sul dispositivo mobile (es.\ \emph{Coda's Venus}), sulla rete fissa, oppure su entrambi (\emph{dual-proxy}).
+    \item \textbf{Limite principale}: il proxy \`e \textbf{application-dependent} (serve un proxy dedicato per email, uno per il web, ecc.).
+\end{itemize}
+
+\subsection{Thin Client Model \& Ottimizzazioni tramite Localization}
+\begin{itemize}[noitemsep]
+    \item \textbf{Esempi}: Citrix WinFrame / ICA, \textbf{VNC} (\emph{Virtual Network Computer}, es.\ RealVNC), Microsoft Windows Terminal.
+    \item \textbf{Funzionamento passo-passo (7 step)}: (1) l'utente digita \texttt{k} sul Thin Client $\rightarrow$ invia il keystroke al server; (2) il Thin Client Manager inoltra \texttt{k} a Word sul server; (3) cattura la finestra come bitmap; (4) calcola la differenza (\emph{diff}) rispetto alla bitmap precedente; (5) comprime e invia la differenza al client; (6) il client decomprime; (7) sovrappone (\emph{overlay}) la differenza sullo schermo.
+    \item \textbf{Vantaggi}: client leggerissimo (adatto a dispositivi poveri di risorse), \textbf{client unico per qualunque applicazione}, genera traffico limitato e quindi \textbf{tollera connessioni deboli}.
+    \item \textbf{3 Sfide / Limiti principali}:
+    \begin{enumerate}[noitemsep]
+        \item \textbf{Total Disconnection}: \textbf{non funziona affatto offline} (richiede almeno una connessione debole);
+        \item \textbf{Active Components (Hyper-Active Applications)}: componenti animati sul server che cambiano stato con frequenze diverse provocano una \textbf{State Explosion} nei buffer grafici (due componenti a 2 stati non bastano 4 stati se asincroni; con 3 componenti attivi servono $>100$ immagini in buffer);
+        \item \textbf{Intense Interactions}: durante una digitazione veloce su link ad alta latenza, il ritardo visivo dell'eco confonde l'utente.
+    \end{enumerate}
+    \item \textbf{Approccio di Ottimizzazione -- Localization} (gradiente \emph{Connected $\rightarrow$ Weakly Connected $\rightarrow$ Disconnected}, localizzando selettivamente eventi Mouse/KB/Voice, dati/cache/repliche o parti di app):
+    \begin{itemize}[noitemsep]
+        \item \textbf{Scanline Algorithm} (Aksoy \& Helal, WMCSA 2000): isola dinamicamente solo le regioni dello schermo modificate dai componenti attivi, eliminando la \emph{State Explosion};
+        \item \textbf{KB-Blitz} (Ramamurthy \& Helal, IPCCC 2001): attiva la localizzazione della tastiera solo quando il test \emph{KB-Blitz} rileva attivit\`a intensa (valutando \textbf{KB-Blitz Window}, \textbf{tipo di tasti digitati} e \textbf{velocit\`a di digitazione}); in modalit\`a Blitz l'eco \`e locale sul client, poi viene risincronizzato e rivalutato periodicamente col server.
+    \end{itemize}
+\end{itemize}
+
+\subsection{The Disconnected Operation Model (2 Approcci)}
+\begin{enumerate}[noitemsep]
+    \item \textbf{Approach I (\emph{Coda/Venus, Oracle Lite})}: installa sul dispositivo mobile un \emph{full client}, un \emph{thin server} e una \textbf{replica locale dei dati necessari} (\emph{hoarding / prefetching} prima della disconnessione). Alla riconnessione le repliche aggiornate vanno sincronizzate con l'home server usando \textbf{strategie di conflict resolution} (es.\ Salesforce offline);
+    \item \textbf{Approach II (\emph{Oracle Mobile Agents})}: installa un \emph{full client} e un \textbf{mobility agent (Message Queue)} che intercetta le richieste destinate al server irraggiungibile, emula il server, bufferizza le richieste in coda e le trasmette alla riconnessione (senza replicare l'intero DB).
+\end{enumerate}
+
+\section{Opportunistic Ad-Hoc Computing (Konark) e Broadcast Disks}
+
+\subsection{Opportunistic, Ad-Hoc Computing Model e il Sistema Konark}
+Composto da 3 pilastri (\emph{Service description}, \emph{Service advertisement \& discovery}, \emph{Service delivery}), crea un web locale e accidentale di servizi con composizione e \emph{tear-down} \emph{impromptu}.
+\begin{itemize}[noitemsep]
+    \item \textbf{Konark}: opera su reti wireless \textbf{ad-hoc locali} (senza Internet) usando connettivit\`a IP con \textbf{Auto-IP Configuration}.
+    \item \textbf{Descrizione XML ad albero}: tutti i nodi condividono la stessa gerarchia ad albero di categorie, ma popolata dai propri servizi (\emph{``Same tree, different apples on different trees''}, es.\ \texttt{RootService:Service:Entertainment:Games:Chess}).
+    \item \textbf{Active Advertising (Push multicast)}: i server spingono annunci a 3 livelli di granularit\`a: \emph{All} (\texttt{RootService:Service}), \emph{Generic} (\texttt{...:Games}) o \emph{Specific} (\texttt{...:Games:Chess}), con campi \texttt{Service Name, Path, Type, URL, TTL}.
+    \item \textbf{Discovery (Pull multicast)}: un nodo \texttt{A} avvia un listener, invia un messaggio di discovery al gruppo multicast e il nodo \texttt{C} che possiede il servizio risponde con un advertisement. Questo abilita il concetto di \textbf{Physical Web}.
+\end{itemize}
+
+\subsection{Broadcast Disks: Push Dissemination, Indexing e Cache Invalidation}
+Un \textbf{Broadcast Disk} \`e un disco virtuale di disseminazione dati \textbf{push} su un canale asimmetrico (ampio downlink, uplink scarso o assente). Pi\`u dischi possono essere trasmessi periodicamente a \textbf{velocit\`a diverse} (gli item pi\`u richiesti appaiono pi\`u volte nel ciclo; il server adatta dinamicamente gli \emph{hotspot}). La scalabilit\`a \`e \textbf{indipendente dal numero di client}.
+
+\paragraph{Query Time vs.\ Listening Time (Con e Senza Indexing):}
+\begin{itemize}[noitemsep]
+    \item \textbf{Query Time}: tempo totale da quando il client emette la query a quando riceve la risposta.
+    \item \textbf{Listening Time}: tempo effettivo in cui il client tiene acceso il ricevitore radio ascoltando il canale (\textbf{determina il consumo di batteria!}).
+\end{itemize}
+\begin{center}
+\begin{tabular}{p{0.24\textwidth} p{0.34\textwidth} p{0.34\textwidth}}
+\toprule
+\textbf{Modalit\`a} & \textbf{Query Time} & \textbf{Listening Time (Batteria)} \\
+\midrule
+\textbf{CON Indexing} & \textbf{Aumenta leggermente} (l'indice occupa spazio e allunga il ciclo di broadcast) & \textbf{Diminuisce drasticamente}: il client legge l'indice, va in \textbf{doze mode} e si sveglia \emph{just-in-time} (\emph{selective tuning}) sul dato cercato \\
+\textbf{SENZA Indexing} & \textbf{Leggermente inferiore} (ciclo pi\`u corto) & \textbf{Massimo}: il client deve ascoltare continuamente finch\'e non arriva il dato \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Cache Invalidation con Finestra $w$:}
+Il server trasmette periodicamente un \textbf{Invalidation Report} contenente tutte le coppie \texttt{(id, ts)} degli item modificati negli ultimi \textbf{$w$ secondi}. Se il client \`e connesso (o resta disconnesso $\le w$ secondi), invalida selettivamente solo gli item cambiati; \textbf{se resta disconnesso per pi\`u di $w$ secondi, deve invalidare l'intera cache}.
+
+\section{Edge Computing nel Modulo 2 (CEB e Chi Dispiega l'Edge Oggi)}
+L'Edge si colloca tra Mobile/IoT (\emph{Beneath}) e \emph{Cloud} (es.\ \textbf{Roadside Units -- RSU} con standard radio \textbf{3GPP V2X} per veicoli connessi, o Smart Cities) per risolvere \textbf{3 sfide chiave}:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Challenge 1 -- Latency Challenge}: la congestione di rete e i continui round-trip tra Beneath e Cloud degradano la UX e bloccano applicazioni mission-critical $\rightarrow$ \emph{Fix}: mobilizzare parte del Cloud vicino al Beneath (\textbf{Cloudlet / Edge Computer});
+    \item \textbf{Challenge 2 -- Device/Sensor Energy Challenge}: interrogazioni ridondanti da parte di pi\`u app cloud scaricano rapidamente le batterie dei sensori;
+    \item \textbf{Challenge 3 -- Cloud Affordability Challenge}: milioni di sensori che inviano dati ogni minuto generano miliardi di interazioni/giorno, facendo saltare le economie di scala del Cloud.
+\end{enumerate}
+\textbf{Doppio ruolo dell'Edge}: \emph{Data Expert} (Data Caching) + \emph{App Expert} (App Caching come \emph{Satellite Cloud}, che richiede app \textbf{frammentabili}).
+
+\paragraph{I 4 Attori che Dispiegano l'Edge Oggi (Slide 37--39):}
+\begin{enumerate}[noitemsep]
+    \item \textbf{Mobile Network Operators (Telco)}: dispiegano server \textbf{MEC} in central offices, siti di aggregazione, data center regionali 5G, \textbf{local UPF (\emph{User Plane Functions})} e \textbf{5G network slicing} per V2X, AR/VR e 5G privato (sfruttano il controllo della rete radio e il \emph{local breakout} nativo del 5G);
+    \item \textbf{Cloud / Hyperscalers}: Amazon, Google, Baidu, Alibaba, Microsoft;
+    \item \textbf{Road Operators \& Transportation Authorities}: \textbf{RSU}, armadi di gestione del traffico, compute box in fibra e infrastrutture ITS;
+    \item \textbf{Neutral Host \& Edge Infrastructure Providers}: EdgeConneX, Equinix, American Tower.
+\end{enumerate}
+
+\section{Location-Based Services (LBS)}
+Servizi mobili la cui erogazione dipende dalla posizione del richiedente, del fornitore o di entrambi (input: geo-riferimenti da Assisted GPS; elementi: \emph{Advertisement, Discovery, Querying, Delivery, Localization, Management [Install/De-install vs.\ Lease/Release], Location Privacy}).
+
+\subsection{Origine, Evoluzione Storica e i 3 Limiti/Fix degli Early LBS}
+Nati quando l'avvento del \textbf{VoIP} commoditizz\`o la telefonia spingendo le Telco a cercare nuovi ricavi, accelerati dal mandato FCC \textbf{E-911} (1996, Phase 1 nel 2000, Phase 2 nel 2004), J2ME Location API, reti 3G, Google Maps, iPhone/Android, indoor mapping (Indoor ESRI) fino agli LBS trasformativi (Uber, DiDi, Uber Eats, DoorDash).
+
+\begin{center}
+\begin{tabular}{p{0.26\textwidth} p{0.68\textwidth}}
+\toprule
+\textbf{Limite degli Early LBS} & \textbf{Soluzione Architetturale (``The Three Fixes'')} \\
+\midrule
+\textbf{1.\ Content-Centric} \newline \emph{(contenuti statici, poca interattivit\`a, WAP)} & \textbf{Fix 1 -- Da Contenuti ad Applicazioni}: ridefinire LBS come \textbf{framework applicativo} aperto a terze parti + \textbf{Impromptu (flash) delivery} di codice compatto interpretato in pochi secondi (zero installazione/disinstallazione, le app appaiono e scompaiono dinamicamente). \\
+\midrule
+\textbf{2.\ Precisione Limitata / Solo Outdoor} \newline \emph{(GPS inefficace indoor e energivoro)} & \textbf{Fix 2 -- Indoor Localization}: adozione di tecnologie indoor (\textbf{Wi-Fi, UWB, BLE Beacons}), strumenti di mappatura indoor (es.\ \emph{Indoor ESRI}, esempio \emph{The Oaks Mall} / aeroporti) e integrazione \textbf{seamless outdoor-indoor}. \\
+\midrule
+\textbf{3.\ Telecom-Centric} \newline \emph{(es.\ fallimento Verizon--MSN, non scalabile)} & \textbf{Fix 3 -- Nuovo Business Model}: le Telco vendono solo i servizi di base (\textbf{data pipes, SMS pipes, edge pipes}), mentre qualunque terza parte transa LBS direttamente con gli utenti (\textbf{B2C con B2B embedding}); l'utente possiede e controlla il proprio profilo LBS. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Service Discovery e Service Selection negli LBS}
+\begin{itemize}[noitemsep]
+    \item \textbf{Protocolli di Service Discovery}: \textbf{IETF SLP} (\emph{Service Location Protocol}) + estensione wide-area \textbf{WASRV}, Sun Jini (tramontato), \textbf{UPnP} (attivo), Salutation (tramontato), Berkeley \textbf{SSDS} (\emph{Secure Service Discovery Service}). Seguono il modello \emph{Announce-Listen} in 4 fasi: \emph{Advertisement} (definizione, attributi e \emph{meta-service attributes} come il carico del server), \emph{Discovery}, \emph{Service Selection}, \emph{Delivery} (app \emph{impromptu}).
+    \item \textbf{Meccanismi di Service Selection} (sceglie il ``migliore'' tra servizi replicati/concorrenti considerando \textbf{availability, network congestion, fault-tolerance, load-balance e scalability}, oltre a distanza e prezzo):
+    \begin{enumerate}[noitemsep]
+        \item \textbf{Server-side}: \textbf{HTTP redirect};
+        \item \textbf{Network-side}: \textbf{DNS round-robin}, \textbf{DNS LOC RR}, \textbf{DNS GL RR}, \textbf{IP Anycast}, \textbf{Cisco DistributedRouter}, \textbf{IETF RSerPool} (\emph{Reliable Server Pooling});
+        \item \textbf{Client-side}: logica di selezione direttamente sul client mobile.
+    \end{enumerate}
+\end{itemize}
+
+\end{document}

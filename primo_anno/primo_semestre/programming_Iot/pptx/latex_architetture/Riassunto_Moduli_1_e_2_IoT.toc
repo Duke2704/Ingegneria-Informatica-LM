@@ -1,0 +1,28 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {part}{I\hspace {1em}Modulo 1 -- Introductions: Mobile Evolution \& IoT Foundations}{2}{part.1}%
+\contentsline {section}{\numberline {1}From the Newton to the iPhone: Evoluzione dei PDA e Piattaforme Mobili}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Le Origini del Mobile Computing: Newton, Marco, Envoy e Palm}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Piattaforme Mobili di Prima Generazione (1G Mobile Platforms)}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Perch\'e le Piattaforme 1G Fallirono: Le 4 Cause Strutturali}{3}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}``The Stars Aligned'': Piattaforme 2G, Mercato e Cross-Platform}{3}{subsection.1.4}%
+\contentsline {paragraph}{Piattaforme di Sviluppo Cross-Platform (Slide 39):}{4}{section*.2}%
+\contentsline {section}{\numberline {2}From the Jetsons to Smart Spaces: IoT, Classificazioni e Grand Challenges}{4}{section.2}%
+\contentsline {part}{II\hspace {1em}Modulo 2 -- Pervasive Computing Models}{5}{part.2}%
+\contentsline {section}{\numberline {3}Client-Server Tradizionale e Tassonomia degli Adattamenti al Mobile}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Il Modello Client-Server Tradizionale e le 4 Assunzioni Fisse che Cadono}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Tassonomia degli Adattamenti Client-Server}{5}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Client/Proxy/Server, Thin Client e Disconnected Operation}{5}{section.4}%
+\contentsline {subsection}{\numberline {4.1}The Client/Proxy/Server Model}{5}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Thin Client Model \& Ottimizzazioni tramite Localization}{5}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}The Disconnected Operation Model (2 Approcci)}{6}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Opportunistic Ad-Hoc Computing (Konark) e Broadcast Disks}{6}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Opportunistic, Ad-Hoc Computing Model e il Sistema Konark}{6}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Broadcast Disks: Push Dissemination, Indexing e Cache Invalidation}{7}{subsection.5.2}%
+\contentsline {paragraph}{Query Time vs.\ Listening Time (Con e Senza Indexing):}{7}{section*.3}%
+\contentsline {paragraph}{Cache Invalidation con Finestra $w$:}{7}{section*.4}%
+\contentsline {section}{\numberline {6}Edge Computing nel Modulo 2 (CEB e Chi Dispiega l'Edge Oggi)}{7}{section.6}%
+\contentsline {paragraph}{I 4 Attori che Dispiegano l'Edge Oggi (Slide 37--39):}{7}{section*.5}%
+\contentsline {section}{\numberline {7}Location-Based Services (LBS)}{8}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Origine, Evoluzione Storica e i 3 Limiti/Fix degli Early LBS}{8}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Service Discovery e Service Selection negli LBS}{8}{subsection.7.2}%

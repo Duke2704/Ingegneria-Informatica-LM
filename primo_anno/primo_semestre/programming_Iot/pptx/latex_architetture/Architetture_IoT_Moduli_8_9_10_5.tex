@@ -1,0 +1,967 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+\usepackage{hyperref}
+
+\definecolor{unibored}{RGB}{187, 19, 47}
+\definecolor{atlasblue}{RGB}{0, 86, 179}
+\definecolor{atlasgreen}{RGB}{28, 138, 67}
+\definecolor{atlaspurple}{RGB}{111, 66, 193}
+\definecolor{atlasorange}{RGB}{217, 119, 6}
+\definecolor{codebg}{RGB}{246, 248, 250}
+\definecolor{boxbg}{RGB}{238, 246, 255}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=atlasblue,
+    urlcolor=atlasblue,
+    pdftitle={Architetture IoT: SODA, IoTranx, Microservices, Atlas 1.0/2.0/3.0, CEB e MAAT},
+    pdfauthor={B8019 - Programming the Internet of Things M}
+}
+
+\lstdefinestyle{xmlstyle}{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{gray!40},
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false
+}
+
+\newcommand{\keybox}[2]{%
+    \vspace{0.25cm}
+    \noindent\fcolorbox{atlasblue}{boxbg}{%
+        \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+            \textbf{\textcolor{atlasblue}{#1}}\\[3pt]
+            #2
+        }%
+    }
+    \vspace{0.25cm}
+}
+
+\title{%
+    \vspace{-1cm}
+    {\Large \textbf{ALMA MATER STUDIORUM -- UNIVERSIT\`A DI BOLOGNA}}\\
+    {\normalsize Corso di Laurea Magistrale in Computer Engineering (B8019 -- Prof.\ Abdelsalam ``Sumi'' Helal)}\\[0.6cm]
+    \rule{\linewidth}{0.6mm}\\[0.3cm]
+    {\LARGE \textbf{Guida Completa e Analisi Architetturale Layer-by-Layer}}\\[0.2cm]
+    {\large \textbf{Moduli 8, 9 e 10.5: SODA (Atlas 1.0), Sensor Virtualization, Phenomena Clouds, IoTranx, Microservices (Atlas 3.0 \& IoT-DDL), Cloud-Edge-Beneath (SODA-CEB / Atlas 2.0) e MAAT}}
+    \rule{\linewidth}{0.6mm}
+}
+\author{Documento di Studio Approfondito con Analisi delle Componenti di Tutti i Layer}
+\date{A.A.\ 2026/2027}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Fondamenti: Perch\'e Servono Modelli di Programmazione e Architetture IoT (Modulo 8)}
+% =============================================================================
+
+\subsection{La Realt\`a dell'IoT: ``Programming Chaos'' e Fallimento della Programmazione Tradizionale}
+Lo sviluppo di sistemi IoT si scontra con milioni di dispositivi fortemente eterogenei (sensori, attuatori, wearable, elettrodomestici), ciascuno caratterizzato da:
+\begin{itemize}[noitemsep]
+    \item \textbf{Protocolli differenti}: Wi-Fi, ZigBee, Bluetooth, IEEE 802.15.4, 6LoWPAN, ecc.;
+    \item \textbf{Formati dati proprietari} e assenza di semantica condivisa;
+    \item \textbf{API diverse} (o totale assenza di API).
+\end{itemize}
+Senza un livello di astrazione formale, gli sviluppatori affrontano \textbf{frammentazione}, \textbf{tight coupling} (accoppiamento stretto con il singolo hardware) e la necessit\`a di ``reinventare la ruota'' ad ogni sistema.
+
+La programmazione tradizionale fallisce nell'IoT perch\'e si fonda su tre assunzioni che nel mondo fisico non valgono:
+\begin{center}
+\begin{tabular}{p{0.44\textwidth} p{0.48\textwidth}}
+\toprule
+\textbf{Assunzioni dei Sistemi Tradizionali} & \textbf{Realt\`a dei Sistemi IoT / Smart Spaces} \\
+\midrule
+Ambienti stabili e chiusi & Ambienti dinamici (dispositivi che entrano/escono continuamente) \\
+Comunicazione e dati affidabili & Reti wireless instabili e letture sensoriali rumorose/inaffidabili \\
+Piattaforme omogenee e puramente cyber & \textbf{Interazioni cyber-fisiche}: il codice produce effetti tangibili nel mondo reale (problemi di \textbf{scalabilit\`a, manutenibilit\`a e safety}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Programming Model vs.\ Architecture}
+Un punto cardine del corso \`e la distinzione netta tra \emph{Modello di Programmazione} e \emph{Architettura}:
+\begin{enumerate}
+    \item \textbf{Programming Model (Modello Teorico/Concettuale)}: fornisce le idee formalizzate su come pensare e scrivere i programmi IoT:
+    \begin{itemize}[noitemsep]
+        \item \textbf{Abstraction}: nasconde la complessit\`a hardware del dispositivo (invece di programmare i pin del device, si programmano \emph{servizi});
+        \item \textbf{Composition}: permette di costruire applicazioni componendo componenti riutilizzabili (invece di cablare hardware, si compongono funzionalit\`a in un grafo);
+        \item \textbf{Uniformity}: consente di interagire con dispositivi diversissimi nello stesso identico modo.
+    \end{itemize}
+    \item \textbf{Architecture (Sistema Realizzativo)}: un modello di programmazione da solo \`e puramente teorico. L'architettura trasforma il modello di programmazione in un \textbf{sistema funzionante} fornendo:
+    \begin{itemize}[noitemsep]
+        \item \textbf{Structure}: l'organizzazione in layer di dispositivi, servizi e applicazioni;
+        \item \textbf{Middleware}: il ``collante'' (\emph{glue}) software tra gli strati che gestisce comunicazione, discovery e ciclo di vita;
+        \item \textbf{Execution Support (Runtime System)}: l'ambiente di esecuzione che garantisce scalabilit\`a e riuso.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Il Paradigma SODA (Service-Oriented Device Architecture)}
+\textbf{SODA} applica i principi della programmazione orientata ai servizi ai dispositivi fisici:
+\begin{itemize}[noitemsep]
+    \item Ogni dispositivo fisico o ``Thing'' viene astratto in un \textbf{Device Service} (es.\ un bundle Java \textbf{OSGi}, un servizio RESTful, un Java Bean o un componente .NET);
+    \item Lo sviluppo applicativo diventa la costruzione di un \textbf{``wire-graph''} (grafo di composizione dei servizi) sopra i \emph{Device Services};
+    \item Le applicazioni stesse possono essere esposte a loro volta come servizi, massimizzando il riuso del software;
+    \item \textbf{Vantaggio cruciale}: SODA \textbf{disaccoppia il Deployment hardware dallo Sviluppo software} (\emph{Plug-and-Play}).
+\end{itemize}
+
+\newpage
+% =============================================================================
+\section{Architettura Atlas 1.0 (Basic SODA Architecture): Analisi Completa di Tutti i Layer e Componenti (Modulo 8)}
+% =============================================================================
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=10, trim=1.2cm 1.2cm 0.3cm 1.5cm, clip, width=0.98\textwidth]{8.pdf}
+    \caption{Architettura completa \textbf{Basic SODA (Atlas 1.0)} articolata nei 4 layer: \emph{Physical Layer}, \emph{Node Layer}, \emph{Services Layer (con Atlas Middleware e OSGi Framework)} e \emph{Application Layer}.}
+    \label{fig:atlas1_soda}
+\end{figure}
+
+Come illustrato in Figura~\ref{fig:atlas1_soda}, l'architettura \textbf{Atlas 1.0} \`e organizzata verticalmente in \textbf{4 Layer principali} (dal basso verso l'alto), pi\`u l'architettura interna hardware/firmware del nodo. Analizziamo ogni singolo layer e tutte le sue componenti interne.
+
+\subsection{Layer 1 (Basso): Physical Layer e DDL 1.0}
+Il \textbf{Physical Layer} comprende tutti i dispositivi fisici dispiegati nello Smart Space, suddivisi in tre categorie:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Sensors}: trasduttori che convertono grandezze fisiche in segnali elettrici (es.\ TMP36, FSR, PIR);
+    \item \textbf{Actuators}: dispositivi che agiscono sul mondo fisico (es.\ rel\`e, servomotori, LED, HVAC);
+    \item \textbf{Complex Devices}: dispositivi compositi dotati sia di capacit\`a di sensing sia di attuazione/logica locale.
+\end{enumerate}
+
+\subsubsection{DDL Descriptors (Device Description Language -- DDL 1.0)}
+Accanto ad ogni sensore, attuatore o dispositivo complesso risiede il suo \textbf{DDL Descriptor} (sviluppato nel 2012 dal team del Prof.\ Helal in collaborazione con IBM). Il file XML DDL 1.0 contiene:
+\begin{itemize}[noitemsep]
+    \item \textbf{Metadati di registrazione e discovery}: nome del dispositivo, modello, produttore, descrizione funzionale;
+    \item \textbf{Descrizione delle operazioni} come catene \emph{Input $\rightarrow$ Processing $\rightarrow$ Output}, basate sulla distinzione fondamentale tra \texttt{Signal} e \texttt{Reading}:
+    \begin{itemize}[noitemsep]
+        \item \textbf{\texttt{<Signal>}}: rappresenta la comunicazione elettrica/hardware di \textbf{basso livello} tra il dispositivo fisico e il nodo (es.\ il canale analogico grezzo \texttt{id="ADC1"} a 10 bit con valori $0\dots 1023$);
+        \item \textbf{\texttt{<Reading>}}: rappresenta la \textbf{semantica fisica di alto livello} esposta al servizio software (es.\ \texttt{id="Temp1"}, \texttt{Type="Physical"}, \texttt{Measurement="Temperature"}, \texttt{Unit="Centigrade"}), ottenuta applicando il blocco \textbf{\texttt{<Computation>}} (\texttt{Type="Formula"}) al segnale grezzo.
+    \end{itemize}
+\end{itemize}
+
+\begin{lstlisting}[style=xmlstyle, caption={Esempio di DDL 1.0 per il sensore analogico di temperatura TMP36 (Modulo 8, Slide 21).}]
+<Sensor>
+  <Description>TMP36 Analog Temperature Sensor</Description>
+  <Interface>
+    <Signal id="ADC1">...</Signal>
+    <Reading id="Temp1">
+      <Type>Physical</Type>
+      <Measurement>Temperature</Measurement>
+      <Unit>Centigrade</Unit>
+      <Computation>
+        <Type>Formula</Type>
+        <Expression>Temp1 = (((ADC1/1023) * 3.3) - 0.5) * (1000/10)</Expression>
+      </Computation>
+    </Reading>
+  </Interface>
+</Sensor>
+\end{lstlisting}
+
+\subsection{Layer 2: Node Layer (Atlas Sensor Platform -- Hardware \& Firmware)}
+Il \textbf{Node Layer} \`e costituito dai nodi fisici \textbf{Atlas Sensor Platform} a cui vengono collegati i sensori e gli attuatori del Physical Layer. All'interno di ciascun Atlas Node vengono mantenuti i riferimenti locali ai dispositivi collegati:
+\begin{itemize}[noitemsep]
+    \item \textbf{\texttt{Sensor Ref}}: riferimento e stato del canale sensore collegato;
+    \item \textbf{\texttt{Actuator Ref}}: riferimento al canale di pilotaggio dell'attuatore;
+    \item \textbf{\texttt{Complex Device Ref}}: riferimento e interfaccia verso dispositivi complessi.
+\end{itemize}
+
+\subsubsection{I 3 Layer Hardware Impilabili dell'Atlas Node (``Digital Plumbing'')}
+Dal punto di vista hardware (Slide 22 del Modulo 8), ogni nodo Atlas \`e progettato come una pila modulare (\emph{stackable boards}) a \textbf{3 strati hardware}:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Atlas Device Interface Layer (strato inferiore)}: schede di interfaccia fisica intercambiabili per collegare qualunque tipo di trasduttore (\emph{Servo board, 8 Analog channels, GPIO, 32 Analog channels, 16 Digital channels});
+    \item \textbf{Atlas Processing Layer (strato intermedio)}: scheda con microcontrollore/processore e memoria flash dove risiedono il firmware Atlas e i descrittori DDL;
+    \item \textbf{Atlas Communication Layer (strato superiore)}: moduli di rete intercambiabili (\emph{ZigBee, Ethernet, Wi-Fi, Antenna}) che connettono il nodo via IP/Internet al Services Layer.
+\end{enumerate}
+
+\subsubsection{I 4 Componenti del Firmware dell'Atlas Node}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{images/m8_s19_image17.png}
+    \caption{Architettura interna del firmware di un \textbf{Atlas Node} (Modulo 8, Slide 19).}
+    \label{fig:atlas_firmware}
+\end{figure}
+Come mostrato in Figura~\ref{fig:atlas_firmware}, il firmware a bordo di ogni nodo Atlas \`e composto da \textbf{4 moduli fondamentali}:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Device Controller (in basso)}: pilota direttamente i pin hardware e i convertitori ADC/DAC verso i sensori e attuatori collegati;
+    \item \textbf{Communications Module (in alto)}: gestisce l'invio dei descrittori DDL, la trasmissione delle letture e la ricezione dei pacchetti di comando dalla rete;
+    \item \textbf{Command Handler (a sinistra)}: riceve i messaggi dal \emph{Communications Module}, li decodifica e coordina le operazioni immediate sul \emph{Device Controller} o l'attivazione di task periodici;
+    \item \textbf{Onboard Processing Engine (a destra)}: mini-runtime multitasking a bordo del nodo che esegue elaborazioni locali e campionamenti periodici. Contiene al suo interno 4 sottocomponenti:
+    \begin{itemize}[noitemsep]
+        \item \emph{Process Table}: tabella dei processi/task attivi per i vari sensori collegati;
+        \item \emph{Schedule Table}: tabella delle tempistiche e frequenze di campionamento;
+        \item \emph{Process Scheduler}: schedulatore che attiva i processi secondo la \emph{Schedule Table};
+        \item \emph{Process Execution Environment}: ambiente che esegue i task interagendo con il \emph{Device Controller} e il \emph{Communications Module}.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Layer 3: Services Layer, OSGi Framework e Atlas Middleware}
+Sopra la rete IP/Internet si trova il \textbf{Services Layer}, interamente ospitato all'interno di un \textbf{OSGi Framework} (\emph{Open Services Gateway initiative}, es.\ Knopflerfish), una sandbox Java modulare che permette di installare, avviare, fermare e aggiornare dinamicamente a runtime pacchetti software chiamati \textbf{Bundles} senza riavviare la JVM.
+
+\subsubsection{Tutte le Componenti dell'Atlas Middleware}
+Il blocco verde \textbf{Atlas Middleware} (evidenziato nella Slide 18 del Modulo 8) \`e il cuore dell'auto-integrazione \emph{Plug-and-Play} e comprende \textbf{6 componenti interne}:
+\begin{enumerate}
+    \item \textbf{Network Manager}: gestisce le connessioni di rete con i nodi Atlas del \emph{Node Layer}, rileva l'accensione (\emph{power-up}) di nuovi nodi e riceve i flussi dati e i descrittori DDL;
+    \item \textbf{Configuration Manager}: mantiene la mappa di configurazione dei nodi e dei canali hardware (quali sensori sono connessi a quali porte di ciascun nodo);
+    \item \textbf{Web Interface}: interfaccia web amministrativa (mostrata nello \emph{Step 2} del Plug \& Play) tramite cui l'utente o l'installatore seleziona i dispositivi sui canali del nodo e preme \emph{Configure Node};
+    \item \textbf{DDL Bundle Generator}: componente chiave di SODA. All'accensione del nodo, riceve i \textbf{DDL Descriptors} XML dal Physical/Node Layer, ne fa il parsing (applicando anche le formule di conversione \texttt{Signal $\rightarrow$ Reading}) e \textbf{compila/genera automaticamente il corrispondente bundle Java OSGi} (codice del driver + interfaccia di servizio);
+    \item \textbf{Bundle Repository}: archivio in cui il \emph{DDL Bundle Generator} deposita i file \texttt{.jar} dei bundle OSGi appena generati e da cui il framework OSGi li carica ed esegue come \emph{Device Services} attivi;
+    \item \textbf{Atlas API}: set di API standardizzate esposte dal middleware per consentire agli strati superiori di invocare, sottoscrivere e gestire i servizi in modo uniforme.
+\end{enumerate}
+
+\subsubsection{Le Componenti Superiori del Services Layer}
+Accanto e sopra l'Atlas Middleware, dentro l'OSGi Framework, operano:
+\begin{itemize}
+    \item \textbf{Device Services} e \textbf{Other Services}: i bundle OSGi attivi che rappresentano ciascun sensore/attuatore fisico (es.\ \texttt{InterlinkPressureSensor}, \texttt{ThermometerBundle}, \texttt{AirConditioner}) o servizi software ausiliari, collegabili tra loro in un \textbf{Service Graph (wire-graph)};
+    \item \textbf{Virtual Sensor}: modulo che compone pi\`u \emph{Device Services} fisici in sensori virtuali di base o derivati (approfondito nella Sezione~\ref{sec:virtual_sensors});
+    \item \textbf{Phenomenon Detection \& Tracking}: servizio di middleware che coordina i sensori per rilevare e tracciare fenomeni spaziali continui (nubi/impronte, approfondito nella Sezione~\ref{sec:phenomena_clouds});
+    \item \textbf{Query Processing}: motore che permette alle applicazioni di interrogare lo stato dello Smart Space tramite query dichiarative ad alto livello anzich\'e interrogare manualmente i singoli sensori.
+\end{itemize}
+
+\subsection{Layer 4 (Alto): Application Layer}
+L'\textbf{Application Layer} si divide in due sottosistemi principali per l'esecuzione reattiva e lo sviluppo visuale delle applicazioni:
+\begin{enumerate}
+    \item \textbf{Atlas Reactivity Engine} (motore di esecuzione basato su regole ed eventi):
+    \begin{itemize}[noitemsep]
+        \item \textbf{Rule Composition Interface}: interfaccia tramite cui vengono definite le regole logiche \emph{evento-condizione-azione};
+        \item \textbf{Parser}: analizza sintatticamente e valida le regole scritte dall'utente o generate dall'IDE;
+        \item \textbf{Optimizer}: ottimizza l'esecuzione delle regole, eliminando valutazioni ridondanti e condividendo le sottoscrizioni ai \emph{Device Services};
+        \item \textbf{Core Engine}: motore runtime che valuta continuamente le regole ottimizzate al verificarsi degli eventi sensoriali e scatena le azioni sugli attuatori.
+    \end{itemize}
+    \item \textbf{SOA-based Programming IDE} (ambiente di sviluppo integrato, realizzato anche come \emph{Atlas Eclipse Add-in}):
+    \begin{itemize}[noitemsep]
+        \item \textbf{Service Composer}: strumento per comporre i bundle OSGi scoperti in un grafo applicativo (\emph{wire-graph});
+        \item \textbf{Context Builder}: permette di mappare letture numeriche continue in contesti simbolici discreti (es.\ in \texttt{thermometer.xml}: \texttt{Cold (-INF, 45]}, \texttt{Cool (45, 70]}, \texttt{Warm (70, 85]}, \texttt{Hot (85, INF)});
+        \item \textbf{Simulator}: ambiente di simulazione per verificare la logica dell'applicazione prima dell'esecuzione sullo spazio fisico.
+    \end{itemize}
+\end{enumerate}
+
+\newpage
+% =============================================================================
+\section{Limiti di SODA (``The Monkey, the Ant and the Elephant'') e Soluzioni: Virtual Sensors, Phenomena Clouds e IoTranx (Modulo 8)}
+% =============================================================================
+
+\subsection{La Metafora ``The Monkey, the Ant and the Elephant''}
+Nel celebre articolo \emph{``The Monkey, the Ant and the Elephant: Addressing Safety in Smart Spaces''} (IEEE Computer, 2020), il Prof.\ Helal evidenzia due limiti strutturali di SODA:
+\begin{enumerate}
+    \item \textbf{The Ant and the Elephant (L'\emph{over-promise} di SODA su Reliability \& Availability)}:
+    Un'applicazione scritta in SODA spesso si lega direttamente a un singolo sensore fisico (la ``formica'') per osservare un fenomeno reale complesso e vasto (l'``elefante''). Ma i singoli sensori sono imprecisi, hanno vista locale limitata e si guastano frequentemente: se il sensore a cui l'app \`e cablata muore o legge rumore, l'intera applicazione fallisce.
+    \item \textbf{The Monkey (SODA \`e \emph{troppo potente per essere sicuro} -- Safety \& Concurrency)}:
+    Dare a qualsiasi programmatore (o a pi\`u applicazioni concorrenti scritte da sviluppatori diversi) la possibilit\`a di invocare liberamente gli attuatori fisici \`e come mettere una ``scimmia alla tastiera'':
+    \begin{itemize}[noitemsep]
+        \item \textbf{Interazioni cyber-fisiche}: un bug logico o un falso evento fisico si traduce in azioni fisiche pericolose nel mondo reale;
+        \item \textbf{Concorrenza cyber-fisica}: molto pi\`u complessa della concorrenza software; due app corrette prese singolarmente possono avere obiettivi opposti (es.\ una accende il riscaldamento/forno, l'altra apre porte o finestre), trasformando la \emph{Smart Home} in una \textbf{Spooky Home}.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Soluzione 1 (Ant \& Elephant): Sensor Virtualization Hierarchy}
+\label{sec:virtual_sensors}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=26, trim=2.5cm 2.2cm 2.5cm 2.2cm, clip, width=0.80\textwidth]{8.pdf}
+    \caption{Architettura della \textbf{Sensor Virtualization Hierarchy} divisa in \emph{Sensor Layer} e \emph{Management Layer} (Modulo 8, Slide 26).}
+    \label{fig:sensor_virt}
+\end{figure}
+
+Per disaccoppiare le applicazioni dai singoli sensori fisici e mascherarne i guasti, Atlas introduce la \textbf{Virtualizzazione dei Sensori}, strutturata nei due layer di Figura~\ref{fig:sensor_virt}:
+\begin{itemize}
+    \item \textbf{1. Sensor Layer (gerarchia a 3 livelli di astrazione)}:
+    \begin{itemize}[noitemsep]
+        \item \textbf{Physical Sensor Services (livello base)}: i bundle OSGi dei singoli sensori hardware;
+        \item \textbf{Basic Virtual Sensor Services (primo livello virtuale)}: composti da \textbf{pi\`u sensori omogenei} (stesso tipo di output) distribuiti su un'area ampia; l'output mantiene lo \textbf{stesso tipo di dato} dei sensori componenti (es.\ \emph{Basic Temperature Virtual Sensor} che calcola la media robusta eliminando gli outlier o i sensori guasti di una stanza);
+        \item \textbf{Derived Virtual Sensor Services (secondo livello virtuale)}: composti da \textbf{pi\`u sensori eterogenei} (fisici o basic virtual) con tipi di output diversi; l'output ha un \textbf{tipo di dato pi\`u astratto} (es.\ combinare un \emph{Basic Virtual Temperature Sensor} + un \emph{Basic Virtual Humidity Sensor} per creare un \emph{Derived Virtual Ambience Sensor}, oppure bilancia + misuratore di pressione $\rightarrow$ \emph{Derived Wellness Virtual Sensor}).
+    \end{itemize}
+    \item \textbf{2. Management Layer}:
+    \begin{itemize}[noitemsep]
+        \item \textbf{Knowledge Base}: database ontologico/spaziale che memorizza la posizione dei sensori, le relazioni di equivalenza/ridondanza e le regole di composizione;
+        \item \textbf{Framework Controller}: monitora la disponibilit\`a dei sensori fisici e riconfigura dinamicamente i sensori virtuali attingendo dalla \emph{Knowledge Base} quando un sensore fisico cade.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Soluzione 2 (Ant \& Elephant): Phenomena Clouds}
+\label{sec:phenomena_clouds}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=30, trim=1.5cm 1.5cm 1.5cm 2.0cm, clip, width=0.85\textwidth]{8.pdf}
+    \caption{Ciclo di vita di una \textbf{Phenomenon Cloud}: selezione iniziale, occorrenza, crescita e contrazione tramite i 4 ruoli dinamici dei nodi (Modulo 8, Slide 30).}
+    \label{fig:phenomena_cloud}
+\end{figure}
+
+Quando il fenomeno da monitorare \`e distribuito e mobile nello spazio (es.\ una macchia d'olio, una nube tossica o \textbf{l'impronta dei passi sullo Smart Floor della Gator Tech Smart House}), interrogare continuamente tutti i sensori consuma troppa energia, mentre affidarsi a un solo sensore non tollera i guasti. Il modello \textbf{Phenomena Clouds} assegna dinamicamente a ciascun sensore uno tra \textbf{4 stati/ruoli}:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Idle Sensor}: sensore a riposo (basso consumo), lontano dal fenomeno;
+    \item \textbf{Potential Candidate}: fascia esterna di pre-allerta attorno ai candidati;
+    \item \textbf{Candidate}: bordo immediatamente adiacente alla nube attiva, pronto a rilevare l'espansione o lo spostamento del fenomeno;
+    \item \textbf{Tracking}: nucleo attivo che soddisfa la \emph{Phenomenon-Condition} e sta effettivamente rilevando il fenomeno.
+\end{enumerate}
+
+\subsubsection{Le 6 Regole di Transizione di Ruolo (\texttt{R1}--\texttt{R6})}
+I sensori cambiano ruolo in modo totalmente decentralizzato scambiandosi alert con i soli vicini quando le letture soddisfano (o non soddisfano) la \emph{Probability Condition} / \emph{Phenomenon Condition}:
+\begin{itemize}[noitemsep]
+    \item \textbf{R1 (\texttt{Candidate $\rightarrow$ Tracking})}: se un sensore \emph{Candidate} soddisfa la \emph{Phenomenon-Condition}, passa a \emph{Tracking} (e avvisa i suoi vicini);
+    \item \textbf{R2 (\texttt{Potential Candidate $\rightarrow$ Candidate})}: un \emph{Potential Candidate} sale a \emph{Candidate} se almeno uno dei suoi vicini diventa \emph{Tracking};
+    \item \textbf{R3 (\texttt{Idle $\rightarrow$ Potential Candidate})}: un sensore \emph{Idle} sale a \emph{Potential Candidate} se almeno uno dei suoi vicini diventa \emph{Candidate};
+    \item \textbf{R4 (\texttt{Tracking $\rightarrow$ Candidate})}: un sensore \emph{Tracking} scende a \emph{Candidate} se non soddisfa pi\`u la \emph{Phenomenon-Condition};
+    \item \textbf{R5 (\texttt{Candidate $\rightarrow$ Potential Candidate})}: un \emph{Candidate} scende a \emph{Potential Candidate} se nessuno dei suoi vicini \`e pi\`u \emph{Tracking};
+    \item \textbf{R6 (\texttt{Potential Candidate $\rightarrow$ Idle})}: un \emph{Potential Candidate} torna \emph{Idle} se nessuno dei suoi vicini \`e nella categoria \emph{Candidate} (cio\`e sono tutti \emph{Potential Candidate} o \emph{Idle}).
+\end{itemize}
+
+\subsection{Soluzione per ``The Monkey'': IoTranx (IoT Transactions)}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=35, trim=1.2cm 1.5cm 0.5cm 2.0cm, clip, width=0.84\textwidth]{8.pdf}
+    \caption{Il trade-off tra \textbf{Safety} ed \textbf{Expressiveness (Programmability)}: \textbf{IoTranx} supera la linea di sicurezza mantenendo l'alta espressivit\`a di SODA (Modulo 8, Slide 35).}
+    \label{fig:safety_expressiveness}
+\end{figure}
+
+Come mostra la Figura~\ref{fig:safety_expressiveness}, un edificio tradizionale in mattoni (\emph{Brick \& Mortar}) \`e massimamente sicuro ma per nulla programmabile; \emph{SODA} \`e massimamente espressivo ma cade sotto la \emph{Safety line}. \textbf{IoTranx} racchiude ogni operazione di sensing e attuazione dentro \textbf{confini transazionali}, proprio come le transazioni finanziarie su un database, ma adattandole alla fisica del mondo reale.
+
+\subsubsection{Context Entity, Context Space e Context Envelope}
+In IoTranx un programma non legge/scrive direttamente i dispositivi, ma opera su \textbf{Context Entities}:
+\begin{itemize}[noitemsep]
+    \item \textbf{Context Entity ($e_i$)}: un ``dominio'' fisico del contesto (es.\ \emph{temperatura della stanza}, \emph{luminanza}, \emph{stato di una porta}). \emph{Sensing} equivale a una lettura \textbf{$\text{R}[e_i]$}; \emph{Actuation} equivale a una scrittura \textbf{$\text{W}[e_i]$}. Questo rivela esplicitamente il legame fisico tra attuatori e sensori (es.\ sia le lampade smart sia le tapparelle motorizzate fanno \texttt{WRITE} sulla stessa Context Entity \emph{Room Luminance}, letta in \texttt{READ} dal sensore di luce);
+    \item \textbf{Context Space}: spazio vettoriale $n$-dimensionale in cui ogni asse \`e una Context Entity $e_1, e_2, \dots, e_n$ e lo stato istantaneo dello Smart Space \`e un punto;
+    \item \textbf{Context Envelope}: partizione del Context Space in \textbf{3 sottospazi} che rappresentano i vincoli di sicurezza globali o individuali:
+    \begin{enumerate}[noitemsep]
+        \item \textbf{Desirable ($D$-envelope)}: regione degli stati desiderabili e sicuri;
+        \item \textbf{Neutral ($N$-envelope)}: regione intermedia tollerabile transitoriamente;
+        \item \textbf{Impermissible ($I$-envelope)}: regione degli stati pericolosi/vietati.
+    \end{enumerate}
+    \textbf{Obiettivo di Safety del runtime IoTranx}: mantenere il contesto sempre dentro il \textbf{$D$-envelope} ed evitare in ogni istante l'\textbf{$I$-envelope}.
+\end{itemize}
+
+\subsubsection{Dall'ACID dei Database all'$\text{AI}^2\text{D}$-Safety degli Smart Spaces (Clean Room vs.\ Dirty Room)}
+Un database tradizionale opera in una \textbf{Clean Room} (ambiente puramente digitale, isolato dal mondo esterno, dove solo le transazioni modificano i dati), mentre uno Smart Space \`e una \textbf{Dirty Room} (costantemente perturbata da fattori ambientali e attivit\`a umane).
+
+\begin{center}
+\begin{tabular}{p{0.18\textwidth} p{0.22\textwidth} p{0.22\textwidth} p{0.30\textwidth}}
+\toprule
+\textbf{Dimensione} & \textbf{Database (ACID)} & \textbf{Smart Space ($\text{AI}^2\text{D}$)} & \textbf{Motivazione Fisica} \\
+\midrule
+\textbf{Goal} & \emph{Consistency} & \textbf{Safety (Integrity)} & La consistenza logica non basta: il contesto deve restare nel $D$-envelope \\
+\textbf{Relazione W--R} & \emph{1-a-1, Immediata} & \textbf{1-a-molti, Ritardata} & Un'attuazione richiede tempo fisico e influenza pi\`u sensori \\
+\textbf{Ambiente} & \emph{Clean Room} & \textbf{Dirty Room} & Continue interferenze ambientali e umane esterne \\
+\textbf{Recovery} & \emph{Exact Rollback} & \textbf{Inexact Recovery} & Non serve tornare all'esatto stato iniziale, basta riportare lo spazio in \emph{uno qualsiasi} degli stati ammissibili nel $D$-envelope \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Di conseguenza, le propriet\`a \textbf{ACID} vengono ridefinite in \textbf{$\text{AI}^2\text{D}$-Safety}:
+\begin{itemize}[noitemsep]
+    \item \textbf{A -- Atomicity}: una transazione IoTranx o fa \emph{commit} oppure viene abortita in modo sicuro (\emph{fail-safe aborted}, anche tramite transazioni di compensazione);
+    \item \textbf{$\text{I}^2$ -- Integrity \& Isolation}:
+    \begin{itemize}[noitemsep]
+        \item \emph{Integrity} (sostituisce \emph{Consistency}): il contesto rimane all'interno del \emph{Context Envelope} desiderabile in ogni istante;
+        \item \emph{Isolation}: le transazioni in conflitto vengono eseguite come se fossero serializzate;
+    \end{itemize}
+    \item \textbf{D -- Durability}: l'effetto fisico post-attuazione non dura ``per sempre'' come su un disco, ma viene garantito stabile per un \textbf{intervallo di tempo specifico} ($\theta$-window).
+\end{itemize}
+
+\subsubsection{Dirty Room Transaction Modeling: \texttt{Free[e]} e i 4 Parametri $\delta, \sigma, \tau, \theta$}
+Per modellare realisticamente la \emph{Dirty Room} (interferenze ambientali, imprecisione dei dispositivi, latenza fisica degli attuatori e durata pratica degli effetti), IoTranx introduce 5 elementi formali:
+\begin{enumerate}
+    \item \textbf{Operazione \texttt{Free[e]} ($\text{F}[e]$) -- Relaxed / On-Demand Isolation}:
+    L'isolamento stretto fino al commit \`e spesso troppo restrittivo nell'IoT. Con \texttt{Free[e]} una transazione dichiara esplicitamente che tutte le operazioni successive \textbf{non dipendono pi\`u dalla vista della Context Entity $e$}, permettendo di rilasciare anticipatamente il lock su $e$ e aumentare la concorrenza.
+    \item \textbf{Parametro di Range $\delta$ per il Sensing -- $\text{R}[e](\delta)$}:
+    Specifica il \textbf{range ammissibile di interferenza}: la transazione considera la propria vista di $e$ (letta al valore $c$) ancora consistente finch\'e il valore fisico reale di $e$ rimane entro $[c-\delta,\; c+\delta]$.
+    \item \textbf{Parametro di Range $\sigma$ per l'Actuation -- $\text{W}[e](d, \sigma)$}:
+    Specifica il \textbf{margine massimo di deviazione tollerato} attorno al valore target desiderato $d$: l'attuazione \`e considerata riuscita se il contesto post-attuazione $d'$ soddisfa:
+    \[
+        d' \in [d - \sigma,\; d + \sigma]
+    \]
+    \item \textbf{Finestra Temporale $\tau$-window (\emph{Completion Window}) -- $\text{W}[e](d, \sigma, \tau, \theta)$}:
+    Poich\'e le attuazioni fisiche (es.\ riscaldare una stanza) non sono istantanee, $\tau$ definisce il \textbf{tempo massimo concesso} all'attuazione per portare il contesto fisico dentro $[d-\sigma, d+\sigma]$.
+    \item \textbf{Finestra Temporale $\theta$-window (\emph{Durability Window}) -- $\text{W}[e](d, \sigma, \tau, \theta)$}:
+    Definisce il \textbf{tempo minimo} per il quale il contesto post-attuazione $d' \in [d-\sigma, d+\sigma]$ deve mantenersi stabile dopo il completamento dell'attuazione.
+\end{enumerate}
+
+\subsubsection{Il Context Lock Protocol: View Lock, Update Lock e Matrice di Compatibilit\`a}
+Per garantire \emph{Integrity} e \emph{Isolation}, IoTranx definisce due tipi di lock imprecisi/condizionati:
+\begin{itemize}
+    \item \textbf{View Lock $\text{vl}[e](\delta)$}: richiesto per ogni lettura $\text{R}[e](\delta)$. Concede accesso condiviso in lettura alla transazione $T$ e protegge la consistenza della vista finch\'e $T$ \`e \emph{view-dependent} da $e$. Se una perturbazione o un'altra operazione viola il vincolo $\pm\delta$, il \emph{view lock} viene \textbf{revocato} e la transazione $T$ viene \textbf{abortita}.
+    \item \textbf{Update Lock $\text{wl}[e](d, \sigma, \tau, \theta)$}: richiesto per ogni scrittura $\text{W}[e](d, \sigma, \tau, \theta)$. Concede accesso in scrittura \textbf{condizionatamente esclusivo} (\emph{conditionally-exclusive}): pu\`o condividere l'accesso concorrente solo con operazioni mutuamente compatibili rispetto ai vincoli $\sigma$ e $\delta$. Garantisce il rispetto di $\sigma$-constraint, $\tau$-constraint (raggiungimento di $d'$ entro $\tau$) e $\theta$-constraint (tenuta di $d'$ per tutta la finestra $\theta$). Se uno qualsiasi dei tre vincoli viene violato, l'\emph{update lock} viene \textbf{revocato} e la transazione proprietaria viene \textbf{abortita}.
+\end{itemize}
+
+\paragraph{Matrice di Compatibilit\`a tra Operazioni su una Context Entity $e$ (con valore corrente $c$):}
+\begin{enumerate}[noitemsep]
+    \item \textbf{$\text{F}[e]$ (Free)} \`e compatibile con \textbf{qualsiasi} operazione ($\text{F}, \text{R}, \text{W}$);
+    \item \textbf{Due letture $\text{R}[e](\delta_1)$ e $\text{R}[e](\delta_2)$} sono \textbf{sempre compatibili} tra loro;
+    \item \textbf{Una scrittura $\text{W}[e](d, \sigma)$ e una lettura $\text{R}[e](\delta)$} sono compatibili \textbf{solo se} l'intero intervallo post-attuazione cade dentro la tolleranza della lettura:
+    \[
+        [d - \sigma,\; d + \sigma] \subseteq [c - \delta,\; c + \delta]
+    \]
+    \item \textbf{Due scritture concorrenti $\text{W}_{ij}[e](d_1, \sigma_1)$ e $\text{W}_{ik}[e](d_2, \sigma_2)$} (attuazioni con obiettivi coerenti) sono compatibili \textbf{solo se} ciascun target ricade nel margine $\sigma$ dell'altra:
+    \[
+        d_1 \in [d_2 - \sigma_2,\; d_2 + \sigma_2] \quad \land \quad d_2 \in [d_1 - \sigma_1,\; d_1 + \sigma_1]
+    \]
+\end{enumerate}
+
+\paragraph{Le 6 Regole del Context Lock Protocol (Modulo 8, Slide 50):}
+\begin{enumerate}[noitemsep]
+    \item Una transazione $T$ deve ottenere un \emph{view lock} ($\text{vl}$) per leggere e un \emph{update lock} ($\text{wl}$) per scrivere;
+    \item \textbf{Lock Escalation}: $T$ pu\`o effettuare l'upgrade da un \emph{view lock} a un \emph{update lock} ($\text{vl} \rightarrow \text{wl}$);
+    \item $T$ pu\`o rilasciare un \emph{view lock} su $e$ solo quando non ha pi\`u operazioni successive dipendenti dalla vista di $e$, tramite \textbf{$\text{F}[e]$} oppure al \textbf{Commit};
+    \item \textbf{Lock Degradation}: dopo una scrittura, $T$ pu\`o degradare un \emph{update lock} in un \emph{view lock} ($\text{wl} \rightarrow \text{vl}$), ma \textbf{non pu\`o mai rilasciare direttamente un update lock};
+    \item $T$ ottiene un lock su $e$ solo se il lock richiesto \`e compatibile con \textbf{tutti} i lock attualmente attivi su $e$;
+    \item Se $T$ non riesce a ottenere un lock, deve essere \textbf{abortita}.
+\end{enumerate}
+
+\newpage
+% =============================================================================
+\section{Da SOA ai Microservizi: Atlas Thing Architecture (Atlas 3.0) e IoT-DDL (Modulo 9)}
+% =============================================================================
+
+\subsection{SOA (Atlas 1.0) vs.\ Microservices (Atlas 3.0)}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{images/m9_s5_image2.png}
+    \caption{Confronto architetturale tra \textbf{Traditional SOA with ESB} (Atlas 1.0) e \textbf{Microservices Architecture} (Atlas 3.0) (Modulo 9, Slide 5).}
+    \label{fig:soa_vs_micro}
+\end{figure}
+
+Come illustrato in Figura~\ref{fig:soa_vs_micro}, il passaggio da \textbf{Atlas 1.0 (SODA/SOA)} ad \textbf{Atlas 3.0 (Microservices)} non abbandona l'orientamento ai servizi, ma lo evolve eliminando la centralizzazione:
+\begin{itemize}
+    \item \textbf{SOA (Service-Oriented Architecture -- Atlas 1.0)}:
+    \begin{itemize}[noitemsep]
+        \item \emph{Struttura a 4 layer}: \textbf{Service Consumer Layer}, \textbf{Service Layer}, \textbf{Enterprise Service Bus (ESB)} e \textbf{Backend Systems};
+        \item \emph{Principi}: loose coupling, service reusability, service abstraction, service composition, service discoverability, \textbf{ESB centrale} per connettivit\`a/interoperabilit\`a e \textbf{Orchestration} centrale per definire workflow/processi su servizi (via OSGi/SOAP/REST/CoAP).
+    \end{itemize}
+    \item \textbf{Microservices (Atlas 3.0)}:
+    \begin{itemize}[noitemsep]
+        \item Un'applicazione \`e una collezione di piccoli servizi \textbf{indipendenti}; ciascuno possiede i propri dati e gira nel proprio processo;
+        \item \emph{Principi}: \textbf{Decentralizzazione} (nessun ESB o layer centrale di integrazione: i servizi comunicano direttamente tramite \textbf{API ed Eventi}), \textbf{Independent Deployment}, \textbf{Bounded Context} (unit\`a di funzionalit\`a e non intera unit\`a di business), \textbf{Lightweight Communication} e \textbf{Fault Isolation}.
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{images/m9_s6_image3.png}
+    \caption{Distinzione delle preoccupazioni architetturali tra \textbf{SOA}, \textbf{ESB}, \textbf{Microservices} e \textbf{Orchestration/Choreography} (Modulo 9, Slide 6).}
+    \label{fig:soa_esb_table}
+\end{figure}
+
+\subsubsection{Confronto Layer-by-Layer: General Microservices Stack vs.\ Atlas 3.0 Stack}
+\begin{center}
+\begin{tabular}{p{0.44\textwidth} p{0.48\textwidth}}
+\toprule
+\textbf{General Microservices Stack (Cloud IT)} & \textbf{Atlas 3.0 Microservices Stack (IoT)} \\
+\midrule
+\textbf{API Gateway}: punto di ingresso alle API & \textbf{Edge}: \emph{Device Services (SODA)} sui Thing/Edge \\
+\textbf{Containers (Docker)}: isolamento dei microservizi & \textbf{Cloud / Thing Runtime}: \emph{Atlas Microservices} (compilati just-in-time sul Thing o nel Cloud) \\
+\textbf{Service Registry}: catalogo dei microservizi attivi & \textbf{Service Registry}: scoperta dinamica tramite \emph{Atlas Tweets} \\
+\textbf{Orchestration (Kubernetes)}: gestione ciclo di vita e scaling dei container & \textbf{Orchestration (Atlas Middleware)}: composizione di servizi e relazioni tra Thing \\
+\textbf{Monitoring \& Logging} & \textbf{Device Management \& Runtime Constraints} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Thing Anatomy e Spectrum of Things}
+Per descrivere formalmente un Thing (\emph{``Thing Anatomy Informs Thing Description''}), il Modulo 9 analizza due dimensioni:
+\begin{enumerate}
+    \item \textbf{The Spectrum of Things}: nello Smart Space coesistono:
+    \begin{itemize}[noitemsep]
+        \item \textbf{Hardware Things}: dispositivi prevalentemente fisici (es.\ \emph{Coffee Maker} che espone il servizio \texttt{Prepare Coffee});
+        \item \textbf{Software Things}: applicazioni pure che girano su dispositivi esistenti (es.\ \emph{Software Alarm Clock} su smartphone che espone \texttt{Set Alarm}, fondamento di \textbf{MAAT});
+        \item \textbf{Hybrid Things}: combinazione di entit\`a hardware e software a bordo dello stesso nodo (es.\ BeagleBone / Raspberry Pi / Arduino).
+    \end{itemize}
+    \item \textbf{A Breakdown of Thing Elements (Scomposizione Anatomica)}:
+    \begin{itemize}[noitemsep]
+        \item \textbf{Entities}: le singole parti hardware, software o ibride (built-in, attached o embedded) che compongono il Thing;
+        \item \textbf{Resources}: risorse di calcolo, memoria, rete e sistema operativo (\emph{Arduino}: nessun OS / bare-metal o RTOS; \emph{Raspberry Pi}: Full OS Linux-based);
+        \item \textbf{Services}: gli endpoint API atomici (microservizi) offerti da ciascuna Entity;
+        \item \textbf{Attachments}: componenti esterni collegati al Thing, come un \textbf{Repository} (database locale/cloud) o una \textbf{Dashboard} web;
+        \item \textbf{Interactions}: relazioni e scambi semantici (Tweet) con gli altri Thing dello Smart Space.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Atlas Thing Architecture (Atlas 3.0): Spiegazione Completa di Tutti i Layer e Sub-Layer}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.25cm,
+    layer/.style={draw=atlasblue!80!black, thick, rounded corners=3pt, minimum width=14.2cm, align=center, font=\small},
+    subbox/.style={draw=black!60, rounded corners=2pt, fill=white, minimum height=1.05cm, align=center, font=\footnotesize}
+]
+    % Bottom OS layers
+    \node[layer, fill=gray!20, minimum height=0.85cm] (os) {\textbf{1. IoT OS Services} --- Network, Process, Memory and Device Interfaces (\emph{Linux su RPi / RTOS o Bare-Metal su Arduino})};
+    \node[layer, fill=gray!35, minimum height=0.85cm, above=0.18cm of os] (hil) {\textbf{2. Host Interface Layer (HIL)} --- Strato di portabilit\`a e accesso uniforme ai servizi del sistema operativo host};
+
+    % Interface Sub-Layer
+    \node[layer, fill=atlasgreen!15, minimum height=1.55cm, above=0.25cm of hil] (isl) {};
+    \node[anchor=north west, font=\small\bfseries\color{atlasgreen!70!black}] at ($(isl.north west)+(0.2,-0.1)$) {3. INTERFACE SUB-LAYER --- \emph{``How does it get delivered?''}};
+    \node[subbox, minimum width=4.3cm] at ($(isl.center)+(-4.6,-0.22)$) {\textbf{Protocol Communication}\\(TCP / UDP / Multicast / CoAP / MQTT)};
+    \node[subbox, minimum width=4.3cm] at ($(isl.center)+(0,-0.22)$) {\textbf{Publish / Receive Engine}\\(Trasmissione e ricezione fisica tweet)};
+    \node[subbox, minimum width=4.3cm] at ($(isl.center)+(4.6,-0.22)$) {\textbf{Optional Protocol Bridging}\\(Traduzione tra protocolli eterogenei)};
+
+    % Tweeting Sub-Layer
+    \node[layer, fill=atlasorange!15, minimum height=2.2cm, above=0.25cm of isl] (tsl) {};
+    \node[anchor=north west, font=\small\bfseries\color{atlasorange!80!black}] at ($(tsl.north west)+(0.2,-0.1)$) {4. TWEETING SUB-LAYER (Semantic Interaction Layer) --- \emph{``What do I announce / request?''}};
+    \node[subbox, minimum width=6.5cm] at ($(tsl.center)+(-3.5,0.08)$) {\textbf{Interactions \& Tweeting Engine}\\Formatta annunci in uscita $\bullet$ Parsa tweet in ingresso $\bullet$ Scopre \emph{Thing Mates}};
+    \node[subbox, minimum width=6.5cm] at ($(tsl.center)+(3.5,0.08)$) {\textbf{Security Engine \& Application Runtime}\\Autorizzazione $\bullet$ Interazioni protette $\bullet$ Esecuzione runtime};
+    \node[font=\footnotesize\bfseries, fill=white, draw=atlasorange!80!black, rounded corners=2pt, inner sep=3pt] at ($(tsl.south)+(0,0.32)$) {3 Funzioni Semantiche: \quad [1] \textbf{ANNOUNCE} (Identity, Services, API) \quad $\bullet$ \quad [2] \textbf{DISCOVER} (Thing Mates) \quad $\bullet$ \quad [3] \textbf{ACT} (API Calls \& Mgmt)};
+
+    % DDL Sub-Layer
+    \node[layer, fill=atlasblue!12, minimum height=1.65cm, above=0.25cm of tsl] (ddl) {};
+    \node[anchor=north west, font=\small\bfseries\color{atlasblue!90!black}] at ($(ddl.north west)+(0.2,-0.1)$) {5. DDL SUB-LAYER --- \emph{``What am I? What can I do?''}};
+    \node[subbox, minimum width=4.3cm] at ($(ddl.center)+(-4.6,-0.22)$) {\textbf{IoT-DDL Configuration \& Manager}\\(Parsing schema XML IoT-DDL)};
+    \node[subbox, minimum width=4.3cm] at ($(ddl.center)+(0,-0.22)$) {\textbf{Identity + Entities + Relationships}\\(Metadati, Unbounded Services, Constraints)};
+    \node[subbox, minimum width=4.3cm] at ($(ddl.center)+(4.6,-0.22)$) {\textbf{Generated Service APIs (API Engine)}\\(\emph{Just-in-Time API-ing} da codice C)};
+\end{tikzpicture}
+\caption{Rappresentazione completa layer-by-layer dell'\textbf{Atlas Thing Architecture (Atlas 3.0)} e delle componenti interne dei 3 Sub-Layer sopra l'\emph{Host Interface Layer} e gli \emph{IoT OS Services} (Modulo 9, Slide 9--15).}
+\label{fig:atlas3_layers}
+\end{figure}
+
+L'\textbf{Atlas Thing Architecture (Atlas 3.0)}, progettata in C++ per girare direttamente a bordo del Thing, aggiunge auto-descrizione, interazione semantica e interoperabilit\`a di rete sopra il sistema operativo ospite. Come schematizzato in Figura~\ref{fig:atlas3_layers}, \`e composta da \textbf{2 livelli di base (OS/Host)} e \textbf{3 Sub-Layer architetturali}:
+
+\begin{enumerate}
+    \item \textbf{Livello 1 (Base): IoT OS Services}:
+    Fornisce i servizi nativi della piattaforma ospite: stack di rete (socket TCP/UDP), gestione dei processi/thread, gestione della memoria e driver di basso livello delle interfacce hardware (GPIO, I2C, SPI, ADC). Pu\`o essere un OS completo (Linux su Raspberry Pi/BeagleBone) oppure un RTOS/bare-metal (Arduino).
+    \item \textbf{Livello 2: Host Interface Layer (HIL)}:
+    Strato di astrazione e portabilit\`a (\emph{portability layer}) che isola i tre sub-layer superiori di Atlas dalle specificit\`a del sistema operativo sottostante, permettendo allo stesso codice del middleware Atlas 3.0 di girare su piattaforme hardware diverse.
+    \item \textbf{Livello 3 (Primo Sub-Layer Atlas): Interface Sub-Layer --- \emph{``How does it get delivered?''}}:
+    \`E lo strato rivolto alla rete (\emph{network-facing communication}) che si occupa esclusivamente del trasporto dei messaggi:
+    \begin{itemize}[noitemsep]
+        \item \textbf{Protocol Communication}: gestisce i protocolli di comunicazione (UDP Multicast per il broadcast dei tweet di discovery, TCP Unicast/CoAP/MQTT per le chiamate dirette);
+        \item \textbf{Publish / Receive}: invia sulla rete i tweet formattati dal livello superiore e riceve i pacchetti grezzi dalla rete passandoli al Tweeting Sub-Layer;
+        \item \textbf{Optional Protocol Bridging}: traduce in modo trasparente i pacchetti tra tecnologie di rete differenti (es.\ bridging tra Wi-Fi/Ethernet, BLE, ZigBee/802.15.4).
+    \end{itemize}
+    \item \textbf{Livello 4 (Secondo Sub-Layer Atlas): Tweeting Sub-Layer --- \emph{``What do I announce / request?''}}:
+    \`E il \textbf{livello di interazione semantica} (\emph{semantic interaction layer}) che media tra il DDL Sub-Layer e l'Interface Sub-Layer. Contiene due motori interni:
+    \begin{itemize}[noitemsep]
+        \item \textbf{Interactions \& Tweeting Engine}: costruisce e formatta gli annunci JSON (Tweet) in uscita leggendo i contratti dal DDL Sub-Layer, parsa i tweet in ingresso e mantiene la conoscenza dei \emph{thing mates} scoperti nello Smart Space;
+        \item \textbf{Security Engine \& Application Runtime}: verifica le autorizzazioni, protegge le interazioni tra Thing e coordina l'esecuzione a runtime.
+    \end{itemize}
+    Il Tweeting Sub-Layer realizza tre funzioni chiave:
+    \begin{enumerate}[noitemsep]
+        \item \textbf{ANNOUNCE}: pubblica identit\`a, servizi, relazioni e metadati API del Thing;
+        \item \textbf{DISCOVER}: apprende l'esistenza degli altri Thing nello Smart Space e le loro capacit\`a;
+        \item \textbf{ACT}: interpreta le chiamate API ricevute (\emph{API Calls}) e i comandi di gestione (\emph{Device Management Requests}), inoltrandoli all'API Engine del DDL Sub-Layer.
+    \end{enumerate}
+    \item \textbf{Livello 5 (Terzo Sub-Layer Atlas): DDL Sub-Layer --- \emph{``What am I? What can I do?''}}:
+    \`E lo strato superiore di auto-conoscenza e generazione delle API del Thing. Comprende:
+    \begin{itemize}[noitemsep]
+        \item \textbf{IoT-DDL Configuration \& IoT-DDL Manager}: carica, valida e gestisce la descrizione XML \textbf{IoT-DDL} del dispositivo (aggiornabile anche a runtime);
+        \item \textbf{Identity + Entities}: espone chi \`e il Thing, quali entit\`a fisiche/software contiene, le sue relazioni (\emph{Relationships}), gli \emph{Unbounded Services} e i vincoli di sicurezza (\emph{Constraints});
+        \item \textbf{Generated Service APIs \& API Engine (\emph{Just-in-Time API-ing})}: compila a runtime i frammenti di codice C (\texttt{Service\_Formula}) contenuti nell'IoT-DDL per generare dinamicamente gli endpoint API invocabili dall'esterno.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Da DDL 1.0 a IoT-DDL: Struttura XML e Nuovi Concetti}
+Mentre \textbf{DDL 1.0} (2006/2012) mirava unicamente alla \emph{self-integration} del sensore verso un nodo Edge o Cloud, \textbf{IoT-DDL} (Khaled, Helal, Lindquist, IEEE Access 2018 / SpliTech 2020) introduce \textbf{4 novit\`a architetturali}:
+\begin{enumerate}[noitemsep]
+    \item Supporto alle \textbf{interazioni dirette inter-Thing} (senza dipendere obbligatoriamente da un Edge o dal Cloud);
+    \item Sfruttamento delle \textbf{Relationships} esplicite tra servizi per guidare le interazioni e la programmabilit\`a dello Smart Space;
+    \item Supporto a uno spettro molto pi\`u ampio di categorie di dispositivi (\emph{Hardware, Software, Hybrid; Built-in, Attached, Embedded});
+    \item Evoluzione di SODA in \textbf{Microservizi} tramite \textbf{Just-in-Time API-ing}.
+\end{enumerate}
+
+\subsubsection{I 5 Pilastri dello Schema XML IoT-DDL}
+\begin{enumerate}
+    \item \textbf{Thing Entity}: ogni parte fisica, funzione software o dispositivo ibrido (\emph{built-in, attached o embedded}) dentro l'Atlas Thing, descritta da \texttt{Descriptive\_Metadata} (ID, Name, Owner, Vendor, Category, Type, Description).
+    \item \textbf{Thing Services \& ``Just-in-Time API-ing''}: ogni servizio rappresenta un singolo endpoint API (microservizio) dell'Entity. Dichiara metadati, keyword, tipi/nomi degli input, tipo/descrizione dell'output e una \textbf{\texttt{Service\_Formula}} (frammento di codice C compilato \textbf{a runtime} sul Thing per generare la sua API: \textbf{\emph{Just-in-Time API-ing}}, che evita di cablare le API nel firmware precompilato).
+    \item \textbf{Thing Relationships (Cooperative vs.\ Competitive)}: una relazione tra due o pi\`u servizi pu\`o essere:
+    \begin{itemize}[noitemsep]
+        \item \textbf{Cooperative}: un servizio che \textbf{\texttt{control $\mid$ drive $\mid$ support $\mid$ extend}} l'operazione di un altro servizio (es.\ la sveglia \emph{drives} il tostapane per preparare il toast entro le 7:00 AM; operativamente realizzate come relazioni \emph{Order-based} o \emph{Condition-based});
+        \item \textbf{Competitive}: un servizio che \textbf{\texttt{contest $\mid$ interfere $\mid$ subsume $\mid$ refine}} l'operazione di un altro servizio (es.\ due macchine del caff\`e di produttori diversi nello stesso spazio che competono o si sostituiscono).
+    \end{itemize}
+    \item \textbf{Unbounded Thing Services (UBs)}: rappresentano una componente funzionale identica a un servizio normale, ma che \textbf{richiede uno o pi\`u servizi esterni} nello Smart Space (che potrebbero essere presenti o meno). Un \emph{Unbounded Service} diventa disponibile e utilizzabile solo quando tutti i suoi servizi requisiti trovano \textbf{match} nello spazio (tramite \texttt{Keywords}, \texttt{Vendors}, \texttt{Type} e soglia di similarit\`a, es.\ \texttt{Match Value: 70\%}).
+    \item \textbf{Thing Constraints (Safety in IoT-DDL)}: contribuiscono alla safety globale del sistema attraverso 4 classi di vincoli:
+    \begin{itemize}[noitemsep]
+        \item \textbf{Space Constraints}: limiti ambientali fisici (es.\ temperatura massima, range di umidit\`a, uso indoor/outdoor);
+        \item \textbf{Contextual Constraints}: come i servizi possono essere invocati (es.\ nel blocco \texttt{<API\_Constraints>}: \texttt{Maximum\_NumCalls}, \texttt{Acceptable\_TimeInterval}, \texttt{Acceptable\_FrequencyCalls}, \texttt{Status\_DuringDDLUpdates}, \texttt{Time\_Window}, \texttt{Usage\_Mode}, \texttt{Concurrent});
+        \item \textbf{Temporal Constraints}: fasce orarie di funzionamento e invocabilit\`a del servizio (\texttt{Working: StartTime/EndTime} vs.\ \texttt{Callable: StartTime/EndTime});
+        \item \textbf{Combined Constraints}: combinazione logica dei precedenti.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Atlas Tweet Specifications V1.0 e Flusso End-to-End}
+I ``Tweet'' di Atlas non sono post social, ma \textbf{messaggi JSON strutturati Machine-to-Machine (M2M)} divisi in \textbf{2 famiglie}:
+
+\begin{center}
+\begin{tabular}{p{0.46\textwidth} p{0.46\textwidth}}
+\toprule
+\textbf{1. Information / Broadcast Tweets (Multicast UDP)} & \textbf{2. Directed / Unicast Tweets (Unicast TCP)} \\
+\emph{Annunciano ci\`o che esiste nello Smart Space} & \emph{Richiedono un'azione o restituiscono un risultato} \\
+\midrule
+$\bullet$ \textbf{Identification}: chi \`e il Thing (\texttt{Thing ID}, \texttt{Space ID}, \texttt{Name}, \texttt{Vendor}) & $\bullet$ \textbf{API Call}: invoca un servizio specifico passando gli argomenti \\
+$\bullet$ \textbf{Service}: quale capacit\`a e contratto API offre (\texttt{Name}, \texttt{Type}, \texttt{API}, \texttt{Keywords}) & $\bullet$ \textbf{API Call Result}: restituisce il valore o l'esito dell'esecuzione \\
+$\bullet$ \textbf{Relationship}: come i servizi sono correlati (\texttt{Input1}, \texttt{Input2}, \texttt{type}) & $\bullet$ \textbf{Device Mgmt Command}: aggiorna o riconfigura un Thing a runtime \\
+$\bullet$ \textbf{(Actionable) Keyword}: dati di input contestuali che un'app pu\`o fornire (MAAT) & $\bullet$ \textbf{Device Mgmt Result}: esito del comando di gestione \\
+ & $\bullet$ \textbf{(Actionable) Keyword Binding}: lega un servizio di un Thing a un AKW di un'app \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Flusso Logico End-to-End attraverso i Sub-Layer: \texttt{Advertise $\rightarrow$ Discover $\rightarrow$ Invoke}}
+\begin{enumerate}[noitemsep]
+    \item \textbf{Fase 1 -- ADVERTISEMENT (dall'interno del Thing verso la rete)}:
+    Il \emph{DDL Sub-Layer (+ API Engine)} estrae l'identit\`a e il contratto API dall'IoT-DDL $\rightarrow$ il \emph{Tweeting Sub-Layer} li formatta in tweet \texttt{Identification}, \texttt{Service} e \texttt{Relationship} $\rightarrow$ l'\emph{Interface Sub-Layer} li pubblica in multicast sulla rete $\rightarrow$ il \emph{Peer Thing / Application} li riceve e scopre il dispositivo.
+    \item \textbf{Fase 2 -- API INVOCATION (dalla rete verso l'interno del Thing)}:
+    Il \emph{Peer Thing / Application} invia un tweet unicast \texttt{API Call} (es.\ \texttt{Turn on Light for Duration = 15 min}) $\rightarrow$ l'\emph{Interface Sub-Layer} lo riceve dalla rete $\rightarrow$ il \emph{Tweeting Sub-Layer} lo parsa e ne verifica i permessi col \emph{Security Engine} $\rightarrow$ l'\emph{API Engine} nel \emph{DDL Sub-Layer} esegue la funzione C compilata e restituisce l'\texttt{API Call Result}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]{images/m9_s34_image31.png}\hfill
+    \includegraphics[width=0.48\textwidth]{images/m9_s35_image32.png}
+    \caption{Strumento web \textbf{Atlas IoT-DDL Builder Tool (v1.0)} per la creazione guidata e validata di Entities, Services, Unbounded Services e Relationships (Modulo 9, Slide 34--35).}
+    \label{fig:ddl_builder}
+\end{figure}
+
+\newpage
+% =============================================================================
+\section{Computing Continuum: Architettura Cloud-Edge-Beneath (SODA-CEB / Atlas 2.0) ed E-SODA (Modulo 10.5)}
+% =============================================================================
+
+\subsection{Confronto Evolutivo: Atlas 1.0 vs.\ Atlas 2.0 (SODA-CEB) vs.\ Atlas 3.0}
+Nelle prime slide del Modulo 10.5 (Slide 3--5), le tre generazioni di Atlas vengono messe a confronto tramite le 6 topologie \((a)\dots(f)\) di interazione tra nodi IoT (blu) e IoT App (verdi):
+\begin{itemize}[noitemsep]
+    \item \textbf{Atlas 1.0 (Basic SODA Architecture -- Topologia $(b)$)}: i sensori/nodi parlano direttamente con un singolo gateway/middleware locale dove girano i bundle OSGi e le applicazioni;
+    \item \textbf{Atlas 2.0 (SODA Cloud-Edge-Beneath / SODA-CEB -- Topologia $(d)$)}: introduce il \textbf{Computing Continuum a 3 livelli (Cloud -- Edge -- Beneath)} per scalare a livello di \textbf{Smart City} (decine di milioni o miliardi di sensori), dove le applicazioni risiedono sul Cloud e l'Edge media tra Cloud e Beneath;
+    \item \textbf{Atlas 3.0 (Atlas Thing Architecture / Microservices -- Topologie $(c), (e), (f)$)}: abilita interazioni dirette peer-to-peer e relazioni tra i Thing stessi, anche in combinazione con il Cloud.
+\end{itemize}
+
+\subsection{Il Sistema Cloud-Edge-Beneath (CEB) su Scala Smart City e le Due Sfide Chiave}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=6, trim=1.5cm 1.0cm 1.5cm 2.2cm, clip, width=0.68\textwidth]{10.5.pdf}
+    \caption{Il \textbf{Computing Continuum Cloud-Edge-Beneath (CEB)}: l'Edge \`e un concetto collettivo (\emph{``always Edge, never Edges''}) interposto tra le applicazioni nel Cloud e i nodi del Beneath (Modulo 10.5, Slide 6).}
+    \label{fig:ceb_continuum}
+\end{figure}
+
+Un sistema \textbf{Very Large CEB} (scala Smart City = \emph{At-Scale IoT}) comprende decine di milioni o miliardi di sensori con \emph{real-time sentience} e \emph{real-time closed-loop control} (\emph{Volume, Velocity, Variety}), caratterizzato da \textbf{Continuous Failure Mode} (i sensori muoiono continuamente per guasti o batteria scarica), espansione orizzontale/verticale continua e molteplici stakeholder su infrastrutture federate.
+
+\subsubsection{Perch\'e \`e Necessario l'Edge (Le Forze Architetturali e le 2 Sfide)}
+Se miliardi di dispositivi IoT si connettessero direttamente al Cloud (architettura a 2 soli livelli \emph{IoT--Cloud}), il sistema crollerebbe a causa di due sfide fondamentali:
+\begin{enumerate}
+    \item \textbf{Challenge 1 -- Device/Sensor Energy Challenge}:
+    I nodi sensore hanno batterie limitate (o energy harvesting insufficiente). In una Smart City, lo stesso sensore fisico viene interrogato periodicamente da \textbf{molteplici applicazioni cloud indipendenti} (\emph{classical redundant data acquisition problem}), bruciando rapidamente la batteria del sensore e rendendo i servizi inaffidabili.
+    \item \textbf{Challenge 2 -- Cloud Affordability Challenge}:
+    La ``\emph{cloud attention}'' ha un costo elevato non solo per sensore, ma per \textbf{ogni singolo duty cycle} di ogni sensore: se milioni di sensori inviano dati una volta al minuto, generano \textbf{miliardi di interazioni sensore-cloud al giorno}. Anche se il Cloud \`e elastico, al crescere della Smart City \textbf{le economie di scala del Cloud non reggono pi\`u} e l'auto-scaling diventa economicamente insostenibile per il budget fisso di una citt\`a.
+\end{enumerate}
+
+\subsection{Principi di Ottimizzazione: Sentience-Efficiency, PPE e Doppio Ruolo dell'Edge}
+
+\subsubsection{Sentience-Efficiency e ``Weakening the Streams''}
+Prima ancora di essere \emph{energy-efficient}, un sistema CEB deve essere \textbf{sentience-efficient} (\emph{Sensible Machine Learning -- SML}):
+\begin{itemize}[noitemsep]
+    \item Chiedersi: \emph{``L'acquisizione di questo nuovo dato aggiunge davvero conoscenza utile (entropy gain)?''}
+    \item Se il comportamento di un'applicazione (o il fitting di un modello ML) usando il $50\%$ o il $75\%$ dei dati \`e identico a quello ottenuto col $100\%$ dei dati, il restante $25\text{--}50\%$ dei trasferimenti va eliminato alla radice;
+    \item \textbf{Principio guida (\emph{Weakening the Streams})}: combinare la conoscenza dei \textbf{dati} (dal basso) e delle \textbf{applicazioni} (dall'alto) sull'Edge per minimizzare ogni movimento di dati mantenendo esattamente la stessa logica applicativa.
+\end{itemize}
+
+\subsubsection{Push/Pull Envelopes (PPE) e Frequenza Ottima di Push $f_e^*$}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.43\textwidth]{images/m10_s16_image8.png}\hfill
+    \includegraphics[width=0.53\textwidth]{images/m10_s16_image10.png}
+    \caption{A sinistra: i tre livelli di \textbf{Push/Pull Envelopes (PPE)} tra Cloud, Edge, Sensor Platform e Physical Sensors. A destra: tasso di risparmio energetico ottenuto combinando le ottimizzazioni OPT-1 e OPT-2 (Modulo 10.5, Slide 16).}
+    \label{fig:ppe_envelopes}
+\end{figure}
+
+Un \textbf{Push/Pull Envelope (PPE)} \`e una sequenza multidimensionale che stabilisce in ogni istante: (a) quali sensori sono attivi e (b) quali devono operare in modalit\`a \textbf{Push} (con relativi filtri) e quali in modalit\`a \textbf{Pull}. Come mostrato in Figura~\ref{fig:ppe_envelopes}, esistono 3 PPE coordinati:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Cloud -- Edge PPE};
+    \item \textbf{Edge -- Beneath PPE};
+    \item \textbf{Sensor Platform -- Physical Sensor PPE} (basato su \emph{Sub-Nyquist Sampling}).
+\end{enumerate}
+Il protocollo combina \textbf{Base Pushes + Adaptive (Supplement) Pulls}:
+\begin{itemize}[noitemsep]
+    \item Se il \emph{base push rate} \`e troppo basso $\rightarrow$ servono molti \textbf{Pull} supplementari (molto costosi energeticamente);
+    \item Se il \emph{base push rate} \`e troppo alto $\rightarrow$ i Pull scendono a zero ma esplode il numero di \textbf{unwanted pushes} (push inutili che sprecano batteria);
+    \item La curva del \emph{Total Energy Cost} ha quindi una forma a ``U'' con un punto di minimo globale in corrispondenza dell'\textbf{optimal base push rate $f_e^*$}.
+\end{itemize}
+
+\subsubsection{The Two-Sided Role of the Edge: Data Expert e App Expert}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=18, trim=1.0cm 1.2cm 1.0cm 1.8cm, clip, width=0.86\textwidth]{10.5.pdf}
+    \caption{Il doppio ruolo dell'Edge nei sistemi CEB: \textbf{Data Expert} (verso l'alto, \emph{Data Caching}) e \textbf{App Expert} (verso il basso, \emph{App Caching} come \emph{Satellite Cloud}) (Modulo 10.5, Slide 18).}
+    \label{fig:edge_two_sided}
+\end{figure}
+
+Come illustrato in Figura~\ref{fig:edge_two_sided}, l'Edge non \`e un semplice router, ma svolge un \textbf{ruolo bilaterale}:
+\begin{enumerate}[noitemsep]
+    \item \textbf{IoT to Cloud Apps Gateway (A Data Expert)}: consolida e porta efficientemente i dati dal basso verso le applicazioni $\rightarrow$ abilita il \textbf{Data Caching} sull'Edge;
+    \item \textbf{Cloud Apps to IoT Gateway (An App Expert)}: porta efficientemente la logica applicativa dall'alto verso i dati $\rightarrow$ abilita l'\textbf{App Caching} sull'Edge, trasformando l'Edge in un \textbf{Satellite Cloud} del Cloud principale.
+    \item \textbf{Requisito fondamentale}: affinch\'e le applicazioni cloud possano essere messe in cache sull'Edge in modo pratico, \textbf{le applicazioni devono essere frammentabili (\emph{fragmentable})}.
+\end{enumerate}
+
+\subsection{Architettura Completa SODA-CEB (Atlas 2.0): Spiegazione di Tutti i Layer e di Tutte le Componenti}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=19, trim=1.0cm 1.2cm 1.0cm 1.8cm, clip, width=0.98\textwidth]{10.5.pdf}
+    \caption{Architettura completa a 3 livelli \textbf{SODA Cloud-Edge-Beneath (SODA-CEB / Atlas 2.0)} tratta da Y.\ Xu \& A.\ Helal, \emph{IEEE IoT Journal}, 2016 (Modulo 10.5, Slide 19--23).}
+    \label{fig:soda_ceb_full}
+\end{figure}
+
+L'architettura \textbf{SODA-CEB (Atlas 2.0)} di Figura~\ref{fig:soda_ceb_full} estende SODA su \textbf{3 Layer principali} (\textbf{Beneath Layer}, \textbf{Edge Layer}, \textbf{Cloud Layer}), ciascuno ospitante una ``diramazione'' (\emph{prong}) dell'Atlas Middleware. Analizziamo nel dettaglio ogni singolo blocco di ciascuno dei tre layer.
+
+\subsubsection{1. Beneath Layer (``First Prong'' dell'Atlas Middleware)}
+Il \textbf{Beneath Layer} (evidenziato nella Slide 21 del Modulo 10.5) \`e suddiviso internamente in due sottolivelli:
+\begin{itemize}
+    \item \textbf{A) Physical Layer}:
+    \begin{itemize}[noitemsep]
+        \item \textbf{\texttt{Sensor Devices}}: i trasduttori fisici dispiegati sul campo;
+        \item \textbf{\texttt{DDL Descriptor}}: la descrizione XML scritta in \emph{Device Description Language (DDL)} memorizzata sul sensore/nodo, che viene inviata verso l'alto sia al nodo sensore sia all'Edge per la generazione automatica dei bundle.
+    \end{itemize}
+    \item \textbf{B) Sensor Platform Layer (su ogni \texttt{Atlas Sensor Node})}:
+    Ospita il \textbf{primo ramo (\emph{first prong}) dell'Atlas Middleware} (\textbf{\texttt{Atlas Sensor Plat.\ Mw.}}), responsabile di integrazione del sensore, configurazione, inizializzazione, acquisizione dati, caching locale e controllo del dispositivo. Contiene 5 componenti interne:
+    \begin{enumerate}[noitemsep]
+        \item \textbf{\texttt{Device Descriptor (driver)} \& \texttt{Sensor Ref.}}: rappresentazione runtime locale del sensore fisico collegato alla scheda e driver di acquisizione;
+        \item \textbf{\texttt{Beneath Data Cache}}: cache dati locale a bordo del nodo Atlas per servire letture ravvicinate senza ri-eccitare inutilmente il trasduttore fisico;
+        \item \textbf{\texttt{Beneath App Cache (\dots Event Service)}}: cache applicativa a bordo del nodo sensore che ospita i frammenti di eventi atomici (\emph{Event Services}, es.\ soglie elementari $E = \text{Temp} \in (30,80)$) spinti dall'Edge fin sul nodo tramite l'algoritmo \textbf{AFCA-2};
+        \item \textbf{\texttt{Sensor Plat.\ Optimizer}}: ottimizzatore locale del nodo che regola dinamicamente la frequenza di campionamento fisica (eseguendo l'algoritmo \textbf{AAAS} basato su modello ARMA) e coordina il PPE con l'Edge.
+    \end{enumerate}
+\end{itemize}
+
+\subsubsection{2. Edge Layer (``Second Prong'' dell'Atlas Middleware)}
+L'\textbf{Edge Layer} (evidenziato nella Slide 22 del Modulo 10.5) esegue il \textbf{secondo ramo (\emph{second prong}) dell'Atlas Middleware} (\textbf{\texttt{Atlas Edge Middleware}}) sopra una distribuzione di \textbf{\texttt{OSGi Frameworks}}. Tutte le sue componenti interne sono:
+\begin{enumerate}[noitemsep]
+    \item \textbf{\texttt{Network Manager}} e \textbf{\texttt{Configuration Manager}}: gestiscono la comunicazione bidirezionale (\texttt{Data/Commands}) con gli \emph{Atlas Sensor Nodes} del Beneath Layer e la configurazione dei dispositivi;
+    \item \textbf{\texttt{DDL Processor}} e \textbf{\texttt{DDL Bundle Generator}}: ricevono il \texttt{DDL Descriptor} dal Beneath Layer e \textbf{generano automaticamente una coppia di bundle software OSGi per ciascun sensore}:
+    \begin{itemize}[noitemsep]
+        \item \textbf{1) \texttt{Edge Sensor Service}}: bundle mantenuto ed eseguito localmente sull'\emph{Atlas Edge Middleware};
+        \item \textbf{2) \texttt{Cloud Sensor Service}}: bundle gemello caricato (\emph{uploaded}) verso l'\emph{Atlas Cloud Middleware} nel Cloud Layer!
+    \end{itemize}
+    \item \textbf{\texttt{Sensor Service Bundle Repo}}: repository locale sull'Edge dove vengono archiviati i bundle generati dal \emph{DDL Bundle Generator};
+    \item \textbf{\texttt{Edge Sensor Service}} e \textbf{\texttt{Sensor Service Pass-Through}}: rappresentano i sensori come servizi OSGi sull'Edge e gestiscono il canale di pass-through dei dati/comandi verso i corrispondenti \emph{Cloud Sensor Services};
+    \item \textbf{\texttt{Data Cache} (Edge)}: memorizza sull'Edge i dati acquisiti dai nodi del Beneath Layer; se pi\`u applicazioni o regole richiedono lo stesso dato, l'Edge risponde dalla propria \emph{Data Cache} senza consumare energia sui sensori;
+    \item \textbf{\texttt{App Cache (\dots Event Service)} (Edge)}: ospita ed esegue direttamente sull'Edge i frammenti di applicazione (\emph{Event Services} / sotto-alberi dell'ERT) scaricati dal Cloud tramite l'algoritmo \textbf{AFCA-1};
+    \item \textbf{\texttt{Edge Optimizer}}: motore di ottimizzazione dell'Edge Layer; esegue la permutazione e il cortocircuito dei rami dell'albero degli eventi (\textbf{BPA-Shortcut}), decide quali eventi atomici spingere sul Beneath (\textbf{AFCA-2}) e negozia gli envelope PPE con il Cloud e il Beneath;
+    \item \textbf{\texttt{Web Interface}} e \textbf{\texttt{Atlas API}}: console web di amministrazione dell'Edge e interfaccia API standardizzata.
+\end{enumerate}
+
+\subsubsection{3. Cloud Layer -- OSGi Cloud (``Third Prong'' dell'Atlas Middleware)}
+Il \textbf{Cloud Layer} (evidenziato nella Slide 23 del Modulo 10.5) \`e basato su un \textbf{OSGi Cloud} in cui le applicazioni sono composte da moduli debolmente accoppiati (\emph{OSGi services}) distribuiti su molteplici nodi cloud (\textbf{\texttt{OSGi Frameworks}}). Ospita il \textbf{terzo ramo (\emph{third prong}) del middleware}, che fornisce discovery cloud-wide, configurazione e \emph{``wire-up''} dinamico dei servizi attraverso diversi framework OSGi. \`E diviso in \textbf{due grandi blocchi interni} pi\`u i moduli di orchestrazione globale:
+
+\begin{itemize}
+    \item \textbf{A) \texttt{Atlas Cloud Middleware (ACM)}}:
+    \begin{enumerate}[noitemsep]
+        \item \textbf{\texttt{Cloud Sensor Service} \& \texttt{Cloud Pass-Through}}: i bundle generati dall'Edge e caricati nel Cloud; fungono da proxy cloud dei sensori fisici comunicando con i rispettivi \emph{Edge Sensor Services};
+        \item \textbf{\texttt{Ecosystem Service Registry}}: registro globale del cloud dove tutti i \emph{Cloud Sensor Services}, \emph{Virtual Sensor Services} ed \emph{Event Services} vengono registrati e scoperti per il \emph{wire-up} tra nodi OSGi diversi;
+        \item \textbf{\texttt{Data Cache} (Cloud)}: cache nel cloud delle letture sensoriali provenienti dall'Edge;
+        \item \textbf{\texttt{Service Provision}} e \textbf{\texttt{Service Invocation}}: gestiscono l'allocazione dei servizi sui nodi dell'OSGi Cloud e l'invocazione trasparente (sia locale sullo stesso nodo cloud sia remota tra nodi cloud diversi);
+        \item \textbf{\texttt{ACM Optimizer}}: ottimizzatore del middleware cloud che regola le richieste dati verso l'Edge.
+    \end{enumerate}
+    \item \textbf{B) \texttt{Cloud App Runtime (CAR)}}:
+    \begin{enumerate}[noitemsep]
+        \item \textbf{\texttt{Application}} e \textbf{\texttt{Event Service}}: le applicazioni utente eseguite nel cloud secondo il modello \emph{Event-Driven (ECA rules)};
+        \item \textbf{\texttt{App Cache} (Cloud)}: gestisce i grafi/alberi dei frammenti applicativi e tiene traccia di quali frammenti sono stati delegati in cache sull'Edge;
+        \item \textbf{\texttt{CAR Optimizer}}: profila la frequenza di attivazione degli eventi delle applicazioni e collabora con l'\emph{ACM Optimizer} per selezionare i frammenti da spingere sull'Edge (\textbf{AFCA-1}).
+    \end{enumerate}
+    \item \textbf{C) Componenti di Gestione e Ottimizzazione Globale del Cloud Layer}:
+    \begin{enumerate}[noitemsep]
+        \item \textbf{\texttt{CEB Optimizer}}: supervisore globale che coordina \emph{CAR Optimizer}, \emph{ACM Optimizer}, \emph{Edge Optimizer} e \emph{Sensor Plat.\ Optimizer} lungo l'intero continuum;
+        \item \textbf{\texttt{Monitoring and Metering}}: misura il consumo di risorse cloud, la latenza, il traffico dati Cloud--Edge e i costi operativi;
+        \item \textbf{\texttt{Provisioning Management}}, \textbf{\texttt{Atlas Develop.\ Tool}} e \textbf{\texttt{Service Mgmt.\ Console}}: strumenti cloud per il provisioning dei nodi, lo sviluppo delle applicazioni e l'amministrazione dei servizi.
+    \end{enumerate}
+\end{itemize}
+
+\subsection{Modello Event-Driven su CEB (E-SODA), ERT e i 4 Algoritmi Waterfall}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[page=24, trim=0.8cm 1.2cm 0.8cm 1.8cm, clip, width=0.48\textwidth]{10.5.pdf}\hfill
+    \includegraphics[page=27, trim=1.0cm 1.2cm 1.0cm 1.8cm, clip, width=0.48\textwidth]{10.5.pdf}
+    \caption{A sinistra: \textbf{Event-Driven Application Model (E-SODA)} con regole ECA tra \emph{Atlas Cloud Middleware} e \emph{Cloud App Runtime} (Slide 24). A destra: \textbf{Bi-directional Waterfall Framework} con i 4 algoritmi di ottimizzazione \textbf{AFCA-1, BPA-Shortcut, AFCA-2, AAAS} (Slide 27).}
+    \label{fig:esoda_waterfall}
+\end{figure}
+
+\subsubsection{Architettura del Modello Applicativo Event-Driven (E-SODA)}
+Come mostrato a sinistra in Figura~\ref{fig:esoda_waterfall}, in \textbf{E-SODA} un'applicazione nel \emph{Cloud App Runtime} \`e definita da un insieme di regole \textbf{ECA (\emph{Event -- Condition -- Action}: $\text{ECA rule}_1 \dots \text{ECA rule}_n$)} realizzate dalla composizione di 4 tipi di servizi:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Sensor Sentience Abstractions} (nell'\emph{Atlas Cloud Middleware}): \textbf{\texttt{Cloud Sensor Services}} e \textbf{\texttt{Virtual Sensor Services}} che espongono i dati sensoriali;
+    \item \textbf{\texttt{Event Service}}: si sottoscrive e invoca i \emph{Cloud/Virtual Sensor Services} nell'ACM per valutare un'espressione logica booleana sui valori dei sensori (es.\ $E = \text{Temp} \in (30,80) \rightarrow \text{True/False}$). Quando l'evento diventa \texttt{True}, notifica il \emph{Condition Service};
+    \item \textbf{\texttt{Condition Service}}: verifica condizioni contestuali aggiuntive all'occorrenza dell'evento;
+    \item \textbf{\texttt{Action Service}}: esegue le azioni/attuazioni previste dalla regola ECA.
+\end{enumerate}
+
+\subsubsection{Event Representation Tree (ERT) e Propagazione dei Parametri (Smart Parking)}
+Un evento composito \`e rappresentato come un albero logico \textbf{ERT (\emph{Event Representation Tree})} i cui nodi interni sono operatori booleani $\land$ (\texttt{AND}) e $\lor$ (\texttt{OR}) e le cui foglie sono eventi atomici sui singoli sensori:
+\begin{itemize}[noitemsep]
+    \item \textbf{Esempio Smart Parking (Slide 25)}: l'evento radice \emph{``Parking spot found in some nearby garage''} \`e l'\texttt{OR} ($\lor$) tra \emph{``spot found in nearby garage A''} e \emph{``spot found in nearby garage B''}; ciascuno \`e a sua volta l'\texttt{AND} ($\land$) tra l'evento del sensore GPS (\emph{``garage A is nearby''}) e l'\texttt{OR} ($\lor$) dei sensori dei singoli posti auto (\emph{``parking spot $1, 2, \dots, m$ is empty''});
+    \item \textbf{Propagazione dei vettori di parametri}: affinch\'e l'applicazione sappia \emph{quale} posto e \emph{quale} garage hanno fatto scattare l'evento, i parametri risalgono lungo l'ERT dalle foglie alla radice:
+    \[
+        [\text{parking no}: m] \;\land\; [\text{car location}: x,y] \;\longrightarrow\; [\text{parking no}: m;\; \text{garage location}: x_a,y_a;\; \text{car location}: x,y]
+    \]
+\end{itemize}
+
+\subsubsection{Il Bi-directional Waterfall Framework e i 4 Algoritmi di Ottimizzazione}
+Come illustrato a destra in Figura~\ref{fig:esoda_waterfall} (Xu \& Helal, IEEE CLOUD 2014 / IEEE IoT Journal 2016), l'ottimizzazione opera come una cascata bidirezionale lungo i 7 passi numerati tra Cloud, Edge e Beneath utilizzando \textbf{4 algoritmi complementari}:
+\begin{enumerate}
+    \item \textbf{Per la Cloud Scalability Challenge}:
+    \begin{itemize}[noitemsep]
+        \item \textbf{AFCA-1 (\emph{Application Fragment Caching Algorithm 1}, Cloud $\rightarrow$ Edge)}: analizza l'ERT delle applicazioni nel Cloud e seleziona i sotto-alberi di eventi (\emph{application fragments}) pi\`u selettivi da spostare nella \texttt{App Cache} dell'\textbf{Edge Layer}. In questo modo i dati grezzi dei sensori vengono filtrati sull'Edge e il Cloud viene notificato solo quando l'intero sotto-evento composito diventa \texttt{True}.
+    \end{itemize}
+    \item \textbf{Per la Sensor Energy Challenge}:
+    \begin{itemize}[noitemsep]
+        \item \textbf{BPA-Shortcut (\emph{Branch Permutation \& Shortcut Algorithm}, sull'Edge)}: riordina dinamicamente i rami figli dei nodi $\land$ (\texttt{AND}) e $\lor$ (\texttt{OR}) dell'ERT sull'Edge in base alla probabilit\`a e al costo energetico dei sensori, sfruttando la \textbf{valutazione in cortocircuito (\emph{short-circuit evaluation})}: se il primo ramo economico di un \texttt{AND} \`e \texttt{False} (es.\ il GPS dice che l'auto \`e lontana dal Garage A), l'Edge \textbf{evita completamente di interrogare tutti i sensori dei singoli parcheggi del Garage A};
+        \item \textbf{AFCA-2 (\emph{Application Fragment Caching Algorithm 2}, Edge $\rightarrow$ Beneath)}: spinge gli eventi atomici (foglie dell'ERT, es.\ il controllo di soglia $\text{Temp} \in (30,80)$) dall'Edge gi\`u nella \texttt{Beneath App Cache} del \textbf{Sensor Platform Layer}, cos\`i il nodo sensore trasmette all'Edge solo i cambi del valore booleano dell'evento anzich\'e il flusso continuo di letture numeriche;
+        \item \textbf{AAAS (\emph{Application-Aware Adaptive Sampling Algorithm}, sul Beneath)}: algoritmo eseguito sul \emph{Sensor Platform Layer}, basato su un modello statistico predittivo \textbf{ARMA (\emph{Adaptive Auto-Regressive Moving Average})}, che rallenta dinamicamente la frequenza di campionamento del sensore fisico quando la grandezza varia lentamente o \`e lontana dalla soglia dell'evento.
+    \end{itemize}
+\end{enumerate}
+
+\newpage
+% =============================================================================
+\section{Mobile Apps As Things (MAAT): Software Things e Actionable Keywords (Modulo 10.5)}
+% =============================================================================
+
+\subsection{Il Ruolo delle Mobile App nell'IoT e lo ``User Interaction Deficit''}
+Nel paper \emph{``MAAT: Mobile Apps As Things in the IoT''} (Lindquist, Helal, Khaled et al., \emph{ACM IMWUT}, 2019/2020), l'architettura Atlas 3.0 viene estesa per trasformare le normali applicazioni mobile (Android/iOS) in una nuova classe di \textbf{``Software Things''}:
+\begin{itemize}[noitemsep]
+    \item Include istantaneamente nell'IoT milioni di ``Thing'' potentissimi e ubiqui (gli smartphone degli utenti);
+    \item Risolve lo \textbf{User Interaction Deficit} dell'IoT: molti dispositivi IoT sono \emph{headless} (privi di schermo o interfaccia utente), mentre le app mobile \textbf{offrono sempre per natura una User Interface (UI) ricca}, fungendo da punto di ingresso e interazione naturale per qualunque Smart Space in cui l'utente entra.
+\end{itemize}
+
+\subsection{La Sfida dell'Imprevedibilit\`a: Overlays vs.\ ``Hooks into the Future''}
+Come pu\`o un'app mobile cambiare dinamicamente il proprio comportamento e integrare nella propria UI interazioni con Thing fisici che lo sviluppatore dell'app \textbf{non conosceva a priori}?
+\begin{enumerate}[noitemsep]
+    \item \textbf{Primo approccio (Early Proof of Concept -- Overlays / Pop-ups)}: forzare finestre sovrapposte (\emph{pop-up} o viste separate) sopra l'app quando si entra nello Smart Space. \textbf{Limite grave}: i pop-up sono completamente disgiunti dall'app reale e non possono sfruttare il contesto e le funzionalit\`a interne dell'app.
+    \item \textbf{Approccio MAAT (``Hooks into the Future'')}: lo sviluppatore dell'app inserisce dei ``ganci verso il futuro'' (\emph{Actionable Keywords -- AKW}) elemento per elemento all'interno della UI nativa, indicando quali dati contestuali dell'app possono essere condivisi come input per potenziali categorie di API esterne (es.\ \emph{``L'utente sta guardando un programma TV specifico nella lista: quali API nello Smart Space possono usare \texttt{[ProgramID, ChannelID]}?''}).
+\end{enumerate}
+
+\subsection{Il Primo Prototipo MAAT: The World Cup DVR Scenario (MobiCom 2017)}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.68\textwidth]{images/m10_s32_image16.png}
+    \caption{Architettura del prototipo \textbf{World Cup DVR (MobiCom 2017)}: \emph{Thing A (DVR hardware)} e \emph{Thing B (Android App)} dotati entrambi di \emph{Atlas Architecture} e \emph{IoT-DDL} che interagiscono tramite \emph{Atlas Tweets} (Modulo 10.5, Slide 32).}
+    \label{fig:maat_dvr}
+\end{figure}
+
+Come mostrato in Figura~\ref{fig:maat_dvr}, nel prototipo dimostrativo:
+\begin{itemize}[noitemsep]
+    \item \textbf{Thing A (Hardware DVR Atlas Thing)}: un DVR fisico assemblato con un'antenna TV RCA, un sintonizzatore di rete \emph{HD HomeRun} e due Raspberry Pi (uno con media center \emph{Kodi 17.1} e uno con server DVR \emph{TVHeadend}), governato dall'\emph{Atlas Architecture} e dal proprio file \textbf{IoT-DDL};
+    \item \textbf{Thing B (Software Mobile App Thing)}: un'app Android di guida TV sullo smartphone dell'utente, anch'essa dotata dell'\emph{Atlas Architecture} e del proprio \textbf{IoT-DDL}, che dialoga peer-to-peer con il DVR tramite \textbf{Atlas Tweets}.
+\end{itemize}
+
+\subsection{Architettura e Protocollo degli Actionable Keywords (AKW)}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{images/m10_s34_image19.png}\\[0.3cm]
+    \includegraphics[width=0.88\textwidth]{images/m10_s34_image20.png}
+    \caption{In alto: comparsa graduale del bottone \texttt{WATCH} nell'app \emph{TV Guide} al completamento del binding. In basso: architettura interna e protocollo a 3 messaggi (\texttt{AKW Message $\rightarrow$ AKW Response $\rightarrow$ OnClick API Call}) tra \textbf{Mobile-App-As-Thing} e \textbf{Hardware Thing} (Modulo 10.5, Slide 34).}
+    \label{fig:maat_akw}
+\end{figure}
+
+La Figura~\ref{fig:maat_akw} mostra tutte le componenti interne dei due attori e il protocollo in 3 fasi:
+
+\subsubsection{Componenti Interne dei Due Endpoint}
+\begin{itemize}
+    \item \textbf{Lato \texttt{Mobile-App-As-Thing} (oggetto \texttt{Actionable Keyword})}:
+    \begin{enumerate}[noitemsep]
+        \item \textbf{\texttt{Identifier}}: ID univoco dell'AKW nell'app (es.\ \texttt{myAKW});
+        \item \textbf{\texttt{Input Type}}: formato/tipo dei dati contestuali che l'elemento UI pu\`o fornire (es.\ \texttt{[ProgramID, ChannelID]});
+        \item \textbf{\texttt{List of Keywords}}: parole chiave semantiche associate al dato (es.\ \texttt{TV, Show, Program});
+        \item \textbf{\texttt{UI Context (parent view)}}: la vista contenitore dell'elemento (es.\ la singola card della partita \emph{Game 1 / Game 2 / Game 3});
+        \item \textbf{\texttt{Input Control/Widget}}: il controllo grafico (es.\ un \texttt{Button}) \textbf{inizialmente vuoto (senza etichetta) e nascosto}.
+    \end{enumerate}
+    \item \textbf{Lato \texttt{Hardware Thing / Binding Thing} (oggetto \texttt{Smart Thing})}:
+    \begin{enumerate}[noitemsep]
+        \item \textbf{\texttt{Identifier}}: ID univoco del Thing fisico nello Smart Space;
+        \item \textbf{\texttt{List of Services (APIs)}}: elenco delle API esposte dal Thing (dal suo IoT-DDL);
+        \item \textbf{\texttt{Metadata}}: keyword e descrizioni semantiche dei servizi per valutare il match con gli AKW.
+    \end{enumerate}
+\end{itemize}
+
+\subsubsection{Il Flusso di Binding e Invocazione in 3 Messaggi}
+\begin{enumerate}[noitemsep]
+    \item \textbf{Fase 1 -- \texttt{AKW Message} (Broadcast dall'App allo Smart Space)}:
+    Quando la vista dell'app viene aperta, l'app trasmette un tweet contenente \texttt{AKW Identifier}, \texttt{Input Type} e \texttt{Keywords}.
+    \item \textbf{Fase 2 -- \texttt{AKW Response} (Binding dal Thing fisico all'App)}:
+    Un Thing fisico nello Smart Space valuta il match semantico con i propri servizi, decide di legarsi (\emph{bind}) all'AKW (diventando il \textbf{Binding Thing}) e risponde con:
+    \begin{itemize}[noitemsep]
+        \item \texttt{AKW Identifier} (l'hook a cui si lega);
+        \item \texttt{Thing Identifier} e \texttt{Target Service API} (l'endpoint da invocare);
+        \item \textbf{\texttt{Widget Label}}: l'etichetta testuale da mostrare sul pulsante (es.\ \textbf{\texttt{"WATCH"}} o \textbf{\texttt{"RECORD"}}).
+    \end{itemize}
+    Ricevuta la risposta, il pulsante nell'app \textbf{compare gradualmente} con la label fornita dal Binding Thing (come si vede nei 3 smartphone in alto in Figura~\ref{fig:maat_akw}).
+    \item \textbf{Fase 3 -- \texttt{OnClick $\rightarrow$ API Call} (Unicast dall'App al Binding Thing)}:
+    Quando l'utente preme il pulsante \texttt{WATCH}, l'app estrae i dati contestuali di quell'elemento UI e invia direttamente il tweet \textbf{\texttt{API Call}} (\texttt{Service Identifier} + \texttt{Arguments}) al servizio del Binding Thing.
+\end{enumerate}
+
+\subsection{Strumenti per lo Sviluppatore: Libreria Android e Plugin Android Studio}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{images/m10_s36_image21.png}\\[0.25cm]
+    \includegraphics[width=0.88\textwidth]{images/m10_s36_image22.png}
+    \caption{Plugin \textbf{Android Studio} per MAAT: wizard \emph{Create an ActionableLayout}, motore di ricerca \emph{Find Keywords} su database IoT-DDL, tag XML \texttt{<ActionableLayout>} e callback Java \texttt{onFormatProgram} (Modulo 10.5, Slide 36).}
+    \label{fig:maat_android_studio}
+\end{figure}
+
+Poich\'e l'efficacia del matching dipende fortemente dalla scelta delle keyword, MAAT riduce l'overhead per lo sviluppatore tramite una libreria di viste custom e un \textbf{Plugin per Android Studio} (Figura~\ref{fig:maat_android_studio}):
+\begin{itemize}[noitemsep]
+    \item \textbf{Database IoT-DDL \& \emph{Find Keywords}}: dentro Android Studio lo sviluppatore pu\`o cercare servizi simili (es.\ \texttt{StreamingStick.Record}, \texttt{StreamingStick.Search}, \texttt{FireTV.Find}) ispezionando un database popolato da metadati IoT-DDL reali per scegliere le keyword standard pi\`u appropriate (\texttt{TV}, \texttt{DVR}, \texttt{SmartHome});
+    \item \textbf{Generazione automatica di XML e codice Java}: il wizard genera il layout custom \textbf{\texttt{<ActionableLayout>}} (che avvolge il \texttt{<Button>} nascosto specificando \texttt{app:data\_format}, \texttt{app:keywords} e \texttt{app:onFormat}) e lo scheletro del metodo formatter Java (\texttt{onFormatProgram(View v)}), che impacchetta i dati dell'elemento cliccato in un \texttt{JSONObject} pronto per l'\texttt{API Call}.
+\end{itemize}
+
+\newpage
+% =============================================================================
+\section{Tabella Sinottica Riassuntiva delle Architetture del Corso (Atlas 1.0, 2.0, 3.0, IoTranx, MAAT)}
+% =============================================================================
+
+\begin{longtable}{p{0.16\textwidth} p{0.20\textwidth} p{0.32\textwidth} p{0.24\textwidth}}
+\toprule
+\textbf{Architettura} & \textbf{Paradigma \& Focus} & \textbf{Layer Principali} & \textbf{Componenti Chiave} \\
+\midrule
+\endhead
+\textbf{Atlas 1.0 (Basic SODA)} \newline \emph{Modulo 8} & SOA / SODA, Plug-and-Play, Self-Integration tramite DDL 1.0 e bundle OSGi &
+1.\ \textbf{Physical Layer}\newline
+2.\ \textbf{Node Layer} (3 layer HW + Firmware)\newline
+3.\ \textbf{Services Layer} (OSGi + Atlas Middleware)\newline
+4.\ \textbf{Application Layer} &
+\texttt{DDL 1.0} (\texttt{Signal} vs \texttt{Reading}), \texttt{Device Controller}, \texttt{Command Handler}, \texttt{Onboard Processing Engine}, \texttt{DDL Bundle Generator}, \texttt{Bundle Repo}, \texttt{Virtual Sensor}, \texttt{Phenomena Clouds}, \texttt{Reactivity Engine}, \texttt{SOA IDE} \\
+\midrule
+\textbf{IoTranx} \newline \emph{Modulo 8} & Transazioni Cyber-Fisiche in \emph{Dirty Room} per risolvere ``The Monkey'' (Safety \& Concurrency) &
+1.\ \textbf{Physical Space} (Sensors / Actuators)\newline
+2.\ \textbf{Context Space Layer} (Context Entities $e_i$)\newline
+3.\ \textbf{Transactional Runtime} (Context Lock Protocol) &
+\texttt{Context Envelope} ($D, N, I$), $\text{AI}^2\text{D}$-Safety, \texttt{Free[e]}, parametri $\delta, \sigma, \tau, \theta$, \texttt{View Lock} $\text{vl}[e](\delta)$, \texttt{Update Lock} $\text{wl}[e](d,\sigma,\tau,\theta)$, Matrice di Compatibilit\`a \\
+\midrule
+\textbf{Atlas 3.0 (Thing Architecture)} \newline \emph{Modulo 9} & Microservizi decentralizzati (no ESB), interazioni dirette inter-Thing, \emph{Just-in-Time API-ing} &
+1.\ \textbf{IoT OS Services}\newline
+2.\ \textbf{Host Interface Layer}\newline
+3.\ \textbf{Interface Sub-Layer}\newline
+4.\ \textbf{Tweeting Sub-Layer}\newline
+5.\ \textbf{DDL Sub-Layer} &
+\texttt{IoT-DDL} (Entities, Services, Cooperative/Competitive Relationships, Unbounded Services, Constraints), \texttt{API Engine}, \texttt{Tweeting Engine} (\emph{Announce, Discover, Act}), \texttt{Security Engine}, \texttt{Protocol Bridging} \\
+\midrule
+\textbf{Atlas 2.0 (SODA-CEB \& E-SODA)} \newline \emph{Modulo 10.5} & Computing Continuum a 3 livelli su scala Smart City, Sentience-Efficiency, Event-Driven (ECA) &
+1.\ \textbf{Beneath Layer} (Physical + Sensor Platform -- \emph{1st Prong})\newline
+2.\ \textbf{Edge Layer} (OSGi Edge -- \emph{2nd Prong})\newline
+3.\ \textbf{Cloud Layer} (OSGi Cloud: ACM + CAR -- \emph{3rd Prong}) &
+\texttt{Beneath Data/App Cache}, \texttt{DDL Bundle Generator} (coppia \texttt{Edge} + \texttt{Cloud Sensor Service}), \texttt{Edge Data/App Cache}, \texttt{Ecosystem Service Registry}, \texttt{ERT}, \texttt{PPE} ($f_e^*$), \texttt{AFCA-1}, \texttt{BPA-Shortcut}, \texttt{AFCA-2}, \texttt{AAAS (ARMA)} \\
+\midrule
+\textbf{MAAT} \newline \emph{Modulo 10.5} & Mobile Apps As Things (Software Things) per colmare lo \emph{User Interaction Deficit} &
+1.\ \textbf{Mobile-App-As-Thing} (UI + Atlas Runtime + IoT-DDL)\newline
+2.\ \textbf{Smart Space Tweet Channel}\newline
+3.\ \textbf{Hardware Binding Thing} &
+\texttt{Actionable Keywords (AKW)} (``Hooks into the Future''), \texttt{AKW Message}, \texttt{AKW Response} (con \texttt{Widget Label} e \texttt{Target Service API}), \texttt{<ActionableLayout>}, Plugin Android Studio \\
+\bottomrule
+\end{longtable}
+
+\end{document}

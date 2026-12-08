@@ -1,0 +1,11 @@
+{
+  "port": 5000,
+  "atlas_working_dir": "./apps",
+  "atlas_multicast_ip": "232.1.1.1",
+  "atlas_tweet_port": 1235,
+  "atlas_thing_ip": "192.168.8.225",
+  "atlas_thing_tcp_port": 6668,
+  "space_id": "VSS",
+  "thing_id": "RPi_1",
+  "simulation_fallback": true
+}

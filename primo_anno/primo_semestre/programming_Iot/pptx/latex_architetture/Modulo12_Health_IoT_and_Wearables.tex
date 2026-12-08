@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{geometry}
+\geometry{margin=2.1cm}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{atlasblue}{RGB}{0, 86, 179}
+\definecolor{boxbg}{RGB}{238, 246, 255}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=atlasblue,
+    urlcolor=atlasblue,
+    pdftitle={Modulo 12 - Health IoT and Wearables},
+    pdfauthor={B8019 - Programming the Internet of Things M}
+}
+
+\newcommand{\keybox}[2]{%
+    \vspace{0.2cm}
+    \noindent\fcolorbox{atlasblue}{boxbg}{%
+        \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+            \textbf{\textcolor{atlasblue}{#1}}\\[2pt]
+            #2
+        }%
+    }
+    \vspace{0.2cm}
+}
+
+\title{%
+    \vspace{-1cm}
+    {\Large \textbf{ALMA MATER STUDIORUM -- UNIVERSIT\`A DI BOLOGNA}}\\
+    {\normalsize B8019 -- Programming the Internet of Things M (Prof.\ Abdelsalam ``Sumi'' Helal)}\\[0.45cm]
+    \rule{\linewidth}{0.5mm}\\[0.25cm]
+    {\LARGE \textbf{Modulo 12: Health IoT and Wearables}}\\[0.15cm]
+    {\normalsize Riassunto Completo per l'Esame (Tassonomia FDA, 4 Requisiti, Matrice per Tier, Atlas RIDE e IoTility)}
+    \rule{\linewidth}{0.5mm}
+}
+\author{A.A.\ 2026/2027}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+
+\noindent\textbf{Materiale di riferimento:} W.\ Lindquist \& A.\ Helal, \emph{``Requirements and Evaluation of High IoTility Health Device Ecosystem''} (IEEE TETC); A.\ Khaled, W.\ Lindquist, A.\ Helal, \emph{``Demo Abstract: DIY Health IoT Apps''} (ACM SenSys 2018).
+
+% =============================================================================
+\section{IoT vs.\ Health-IoT: Cosa Cambia?}
+% =============================================================================
+L'Health-IoT pone sfide specifiche che l'IoT generico non affronta direttamente:
+\begin{itemize}[noitemsep]
+    \item \textbf{Uso corretto e sicuro}: come assicurare che il dispositivo sia indossato e usato correttamente dall'utente?
+    \item \textbf{Presentazione dei risultati}: come comunicare letture sanitarie in modo comprensibile e accessibile?
+    \item \textbf{Validazione e condivisione clinica}: come validare i dati e condividerli con medici/ospedali (cartella clinica elettronica \textbf{EHR})?
+    \item \textbf{Accessibilit\`a}: come soddisfare un'ampia gamma di bisogni di accessibilit\`a (anziani, disabilit\`a visive/motorie)?
+    \item \textbf{Gestione multi-dispositivo}: come evitare che l'utente debba gestire decine di app proprietarie, login e silo di dati separati?
+    \item \textbf{Privacy e propriet\`a dei dati}: come garantire controllo e sicurezza senza attrito?
+    \item \textbf{Standard differenziati}: non tutti i dispositivi devono rispettare lo stesso livello di rigore normativo $\rightarrow$ \textbf{Classificazione a 3 Tier (FDA)}.
+\end{itemize}
+
+% =============================================================================
+\section{Classificazione a 3 Livelli (\emph{Three-Tier Classification} -- FDA)}
+% =============================================================================
+I confini tra i tre livelli si stanno assottigliando (\emph{``The lines are blurring''}, es.\ Apple Watch con ECG per fibrillazione atriale, Kardia, Withings Sleep/Thermo, Abbott Freestyle Libre 14, Medtronic hybrid closed-loop, UCSF bioartificial kidney), ma la FDA li classifica in base al \textbf{rischio potenziale} per l'utente e alle \textbf{pretese diagnostiche}:
+
+\begin{center}
+\begin{tabular}{p{0.19\textwidth} p{0.11\textwidth} p{0.40\textwidth} p{0.22\textwidth}}
+\toprule
+\textbf{Tier} & \textbf{FDA} & \textbf{Scopo \& Caratteristiche} & \textbf{Esempi} \\
+\midrule
+\textbf{1.\ Wellness Devices} & \textbf{Class I} \newline \emph{(basso rigore)} & Stile di vita generale (fitness, dieta, sonno); \textbf{nessuna diagnosi}; focus su semplicit\`a d'uso e misure semplici. & Fitness band (passi, calorie), materassino sonno Withings, bilancia smart. \\
+\midrule
+\textbf{2.\ Personal Health Devices} & \textbf{Class II} & Uso domestico/personale per \textbf{self-screening, consapevolezza e self-care} (spingono l'utente a consultare il sistema sanitario). Intersecano i dispositivi medicali ma con accuratezza inferiore e spesso \textbf{non riconosciuti come cartella clinica ufficiale}. & Misuratore pressione BLE, pulsiossimetro, termometro contactless, Apple Watch ECG, Kardia. \\
+\midrule
+\textbf{3.\ Medical Health Devices} & \textbf{Class III} \newline \emph{(massimo rigore)} & Usati direttamente per \textbf{diagnosi e trattamento} da professionisti sanitari; errori = grave rischio clinico. Spesso prescritti o di propriet\`a dell'ospedale (\textbf{pagati dal sistema sanitario}, non dal paziente) e \textbf{autonomi} (funzionano senza dipendere da app su smartphone). & Pacemaker cardiaco, pompa insulina hybrid closed-loop (Medtronic + Dexcom CGM), rene bioartificiale UCSF. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =============================================================================
+\section{I 4 Requisiti Specifici dell'Health-IoT}
+% =============================================================================
+
+\subsection{1.\ Safe Use (Uso Sicuro e Corretto)}
+Capacit\`a di garantire un uso corretto, sicuro e interazioni affidabili con l'utente finale:
+\begin{itemize}[noitemsep]
+    \item Il dispositivo deve \textbf{monitorare come l'utente lo sta utilizzando} per proteggerlo e accettare solo usi corretti;
+    \item \textbf{Dispositivi attuatori}: devono integrare salvaguardie (\emph{safeguards}) per non ferire l'utente n\'e danneggiare il proprio hardware;
+    \item \textbf{Dispositivi sensori}: devono rilevare e filtrare autonomamente rumore e letture errate;
+    \item \textbf{Esempi dalle slide}: (1) misuratore di pressione da braccio con \emph{audio/video cues} per regolare il bracciale; (2) misuratore da polso Omron con \emph{cuore blu luminoso (reward)} quando il polso \`e all'altezza corretta del cuore; (3) ECG Kardia con la \textbf{Signal Strength Metaphor} (tacche di segnale per confermare un buon contatto delle dita).
+\end{itemize}
+
+\subsection{2.\ Democratization (Democratizzazione)}
+Migliora la gestibilit\`a degli asset Health-IoT da parte del proprietario, promuovendo compatibilit\`a, interoperabilit\`a e superamento del \emph{vendor lock-in} (\emph{``Use my devices and I own your data''} $\rightarrow$ \emph{``I am free to aggregate whatever devices I deem appropriate, I own my data, and I create my own Health IoT apps''}).
+
+\textbf{I 4 elementi della Democratization:}
+\begin{enumerate}[noitemsep]
+    \item \textbf{Tools for DIY Health Apps \& Device Aggregation}: strumenti per consentire a utenti non tecnici (\emph{lay users}) di creare app sanitarie su smartphone aggregando dispositivi eterogenei. Nel demo \textbf{ACM SenSys 2018} basato su \textbf{Atlas Thing Architecture}, \textbf{IoT-DDL}, \textbf{MAAT} e \textbf{Atlas RIDE} (\emph{Runtime and Dev Environment} con \emph{On-Cloud App Generator}) e sensori BLE \emph{MySignals}:
+    \begin{itemize}[noitemsep]
+        \item \emph{Demo 1}: RIDE rileva una relazione tra 2 dispositivi sanitari (es.\ termometro + pulsiossimetro BLE) e l'utente crea una nuova app;
+        \item \emph{Demo 2}: un'app sanitaria si aspetta un input manuale dall'utente; RIDE rileva una relazione con una bilancia BLE e riprogramma l'app per ricevere l'input direttamente dal dispositivo.
+    \end{itemize}
+    \item \textbf{User Interfaces of the User's Choice}: poich\'e molti dispositivi hanno UI assenti, povere o inaccessibili, l'utente deve poter interagire attraverso un'interfaccia familiare/accessibile a sua scelta;
+    \item \textbf{Data Channeling (``Crossing the line'')}: consentire al cittadino di inserire ufficialmente i dati dei propri dispositivi personali nella propria \textbf{EHR} (cartella clinica elettronica), senza che solo ospedali/cliniche decidano cosa pu\`o entrarvi;
+    \item \textbf{Full Ownership \& Control of Health Data}: pieno controllo e propriet\`a dei dati sanitari (es.\ iniziativa \textbf{SOLID} di Tim Berners-Lee \& Open Data Institute).
+\end{enumerate}
+\emph{Nota sul Medical Tier}: nei dispositivi \textbf{Class III} la democratizzazione non \`e prioritaria (e spesso giustamente limitata), poich\'e il dispositivo \`e generalmente di propriet\`a dell'ospedale/clinica.
+
+\subsection{3.\ IoTility (Utilit\`a Collettiva nell'Ecosistema)}
+\`E la capacit\`a di \textbf{aumentare l'utilit\`a collettiva} di un gruppo di dispositivi Health-IoT sfruttando la loro connettivit\`a reciproca (con altri dispositivi sanitari o con lo smartphone). Supporta e potenzia la \emph{Democratization}, risultando cruciale nei tier \emph{Wellness} e \emph{Personal Health} (mentre i dispositivi \emph{Medical} sono tendenzialmente autonomi/\emph{self-contained}).
+
+\textbf{I 4 elementi di IoTility:}
+\begin{enumerate}[noitemsep]
+    \item \textbf{Meaningful Interactions}: interazioni semanticamente ricche tra dispositivi (indicative, explanative, instructive);
+    \item \textbf{Proxy Interfacing}: usare un altro dispositivo con UI migliore o aumentata (es.\ smartphone/TV) come interfaccia per un sensore privo di schermo;
+    \item \textbf{Notifications \& Reminders (\emph{Humans in the loop})}: coinvolgere attivamente paziente o caregiver al momento opportuno;
+    \item \textbf{Incentivization (\emph{Persuasion})}: meccanismi di persuasione/motivazione per sostenere l'aderenza nel tempo.
+\end{enumerate}
+
+\subsection{4.\ User Identity \& Privacy}
+Cruciale quando i dati sanitari sono generati per o condivisi con medici e terze parti (tier \emph{Personal Health} e soprattutto \emph{Medical}):
+\begin{itemize}[noitemsep]
+    \item Conformit\`a obbligatoria alle normative sulla privacy sanitaria (\textbf{HIPAA} negli USA, \textbf{GDPR} in Europa);
+    \item I dati devono essere \textbf{affidabili (\emph{trusted}), autenticati rispetto all'utente e protetti} durante il transito tra Thing, Smart Space ed ecosistemi.
+\end{itemize}
+
+% =============================================================================
+\section{Matrice di Importanza dei Requisiti per Tier}
+% =============================================================================
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Requisito Health-IoT} & \textbf{Wellness (Class I)} & \textbf{Personal Health (Class II)} & \textbf{Medical (Class III)} \\
+\midrule
+\textbf{Democratization} & $\checkmark\checkmark$ & $\checkmark\checkmark\checkmark$ & $\checkmark$ \\
+\textbf{Safe Use} & $\checkmark$ & $\checkmark\checkmark$ & $\checkmark\checkmark\checkmark$ \\
+\textbf{Device \emph{IoTility}} & $\checkmark\checkmark$ & $\checkmark\checkmark\checkmark$ & $\checkmark$ \\
+\textbf{User Identity \& Privacy} & $\checkmark$ & $\checkmark\checkmark$ & $\checkmark\checkmark\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\keybox{Pattern chiave da ricordare all'esame}{%
+\begin{itemize}[noitemsep]
+    \item \textbf{Democratization} e \textbf{Device IoTility} raggiungono il picco ($\checkmark\checkmark\checkmark$) nel \textbf{Personal Health (Class II)} e scendono al minimo ($\checkmark$) nel \textbf{Medical (Class III)}, dove i dispositivi sono gestiti clinicamente e tendenzialmente autonomi.
+    \item \textbf{Safe Use} e \textbf{User Identity \& Privacy} crescono monotonicamente con il rischio clinico: $\checkmark$ (Wellness) $\rightarrow$ $\checkmark\checkmark$ (Personal Health) $\rightarrow$ $\checkmark\checkmark\checkmark$ (Medical).
+\end{itemize}
+}
+
+% =============================================================================
+\section{Architettura, Costo Energetico e Domande di Riflessione}
+% =============================================================================
+\begin{itemize}[noitemsep]
+    \item \textbf{Feasibility Study -- Energy Cost of Democratization}: democratizzare un wearable (esporre descrizioni IoT-DDL, inviare tweet, interagire con altri Thing) comporta un \textbf{overhead energetico} sulla batteria che va misurato e ottimizzato.
+    \item \textbf{Requisiti potenzialmente mancanti}: calibrazione/accuratezza clinica certificata nel tempo, interoperabilit\`a con standard clinici (es.\ HL7/FHIR), efficienza energetica/autonomia e spiegabilit\`a degli alert clinici.
+    \item \textbf{Progettare l'Incentivization in modo agnostico}: disaccoppiare il motore di incentivazione dal singolo dispositivo/area medica/modello di pagamento, modellandolo come un servizio/livello separato guidato da eventi astratti di aderenza (obiettivi, streak, badge o premi assicurativi configurabili via regole/policy).
+\end{itemize}
+
+\end{document}
