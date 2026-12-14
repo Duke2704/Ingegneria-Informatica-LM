@@ -1,0 +1,3011 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Sistemi di Elaborazione Accelerata — Modulo 1 (Appunti Completi)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 15mm 18mm 15mm;
+  }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: #1f2937;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  h1 {
+    font-size: 19pt;
+    color: #0f172a;
+    border-bottom: 2.5px solid #2563eb;
+    padding-bottom: 6px;
+    margin-top: 24px;
+    page-break-before: always;
+    break-before: page;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  body > h1:first-of-type {
+    page-break-before: auto;
+    break-before: auto;
+    font-size: 21pt;
+    border-bottom: 3px solid #1d4ed8;
+  }
+  h2 {
+    font-size: 13.5pt;
+    color: #1e3a8a;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 3px;
+    margin-top: 20px;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 11.2pt;
+    color: #0f172a;
+    margin-top: 14px;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  h4 {
+    font-size: 10.2pt;
+    color: #334155;
+    margin-top: 10px;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  p, li {
+    orphans: 3;
+    widows: 3;
+  }
+  a {
+    color: #1d4ed8;
+    text-decoration: none;
+    word-break: break-word;
+  }
+  blockquote {
+    margin: 12px 0;
+    padding: 8px 14px;
+    background: #f1f5f9;
+    border-left: 4px solid #2563eb;
+    color: #334155;
+    font-size: 9.4pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  code {
+    font-family: Consolas, "Cascadia Code", "Courier New", monospace;
+    font-size: 8.6pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 6px;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 8.2pt;
+    line-height: 1.4;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px 0;
+    font-size: 8.3pt;
+    line-height: 1.35;
+    page-break-inside: auto;
+    table-layout: auto;
+  }
+  thead {
+    display: table-header-group;
+  }
+  tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  th {
+    background: #1e3a8a;
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 5px 7px;
+    border: 1px solid #1e3a8a;
+  }
+  td {
+    padding: 5px 7px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+    word-break: break-word;
+  }
+  tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  figure {
+    margin: 10px auto 14px auto;
+    text-align: center;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  figure img {
+    max-width: 90%;
+    max-height: 112mm;
+    width: auto;
+    height: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+  figcaption {
+    font-size: 8.4pt;
+    color: #475569;
+    font-style: italic;
+    margin-top: 4px;
+  }
+  .math-display {
+    margin: 10px 0;
+    text-align: center;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    margin: 16px 0;
+  }
+</style>
+</head>
+<body>
+<h1 id="sistemi-di-elaborazione-accelerata-modulo-1-appunti-completi">Sistemi di Elaborazione Accelerata — Modulo 1 (Appunti Completi)</h1>
+<p><strong>Corso:</strong> Sistemi di Elaborazione Accelerata, Modulo 1<br />
+<strong>Anno Accademico:</strong> 2026/2027<br />
+<strong>Docente:</strong> Prof. Stefano Mattoccia — Università di Bologna  </p>
+<blockquote>
+<p><strong>Nota editoriale:</strong> Questo documento raccoglie e spiega in modo organico, rigoroso e completo <strong>tutti</strong> gli argomenti trattati nei cinque pacchetti di slide del Modulo 1 (302 slide complessive), includendo le immagini originali estratte dalle slide, tutte le tabelle, i codici sorgenti, i benchmark, i collegamenti esterni e lo svolgimento completo degli esercizi e delle domande di riflessione. Dove nelle slide originali sono presenti piccoli refusi di battitura, il contenuto è riportato fedelmente accompagnato da una breve nota chiarificatrice.</p>
+</blockquote>
+<hr />
+<h2 id="indice-generale">Indice Generale</h2>
+<ol>
+<li><a href="#parte-1--memorie-e-cache">Parte 1 — Memorie e Cache</a><ul>
+<li><a href="#11-gerarchia-delle-memorie-e-divario-cpumemoria">1.1 Gerarchia delle memorie e divario CPU–Memoria</a></li>
+<li><a href="#12-static-ram-sram-vs-dynamic-ram-dram">1.2 Static RAM (SRAM) vs Dynamic RAM (DRAM)</a></li>
+<li><a href="#13-layout-e-organizzazione-interna-di-una-dram">1.3 Layout e organizzazione interna di una DRAM</a></li>
+<li><a href="#14-introduzione-alle-memorie-cache-e-principio-di-località">1.4 Introduzione alle memorie Cache e principio di località</a></li>
+<li><a href="#15-architetture-di-cache-fully-associative-direct-mapped-e-set-associative">1.5 Architetture di Cache: Fully-Associative, Direct-Mapped e Set-Associative</a></li>
+<li><a href="#16-politiche-di-rimpiazzamento-bit-di-stato-le-3-c-e-cache-multilivello">1.6 Politiche di rimpiazzamento, bit di stato, le 3 "C" e cache multilivello</a></li>
+<li><a href="#17-casi-di-studio-fetch-del-codice-vettori-matrici-e-moltiplicazione-tra-matrici">1.7 Casi di studio: Fetch del codice, Vettori, Matrici e Moltiplicazione tra Matrici</a></li>
+</ul>
+</li>
+<li><a href="#parte-2--principles-of-image-acquisition-and-3d-sensing">Parte 2 — Principles of Image Acquisition and 3D Sensing</a><ul>
+<li><a href="#21-introduzione-telecamere-e-pixel">2.1 Introduzione, telecamere e pixel</a></li>
+<li><a href="#22-rolling-shutter-vs-global-shutter">2.2 Rolling Shutter vs Global Shutter</a></li>
+<li><a href="#23-spettro-elettromagnetico-percezione-del-colore-e-tipologie-di-sensori">2.3 Spettro elettromagnetico, percezione del colore e tipologie di sensori</a></li>
+<li><a href="#24-filtro-di-bayer-debayering-demosaicing-ed-esercizio-svolto">2.4 Filtro di Bayer, deBayering (demosaicing) ed esercizio svolto</a></li>
+<li><a href="#25-event-cameras">2.5 Event Cameras</a></li>
+<li><a href="#26-3d-sensing-stereo-vision-active-stereo-triangulation-e-time-of-flight-tof">2.6 3D Sensing: Stereo Vision, Active Stereo Triangulation e Time-of-Flight (ToF)</a></li>
+</ul>
+</li>
+<li><a href="#parte-3--field-programmable-gate-array-fpga">Parte 3 — Field Programmable Gate Array (FPGA)</a><ul>
+<li><a href="#31-introduzione-ed-evoluzione-storica-delle-fpga">3.1 Introduzione ed evoluzione storica delle FPGA</a></li>
+<li><a href="#32-architettura-interna-clb-slice-logic-cell-lut-bram-dsp-e-io">3.2 Architettura interna: CLB, Slice, Logic Cell, LUT, BRAM, DSP e I/O</a></li>
+<li><a href="#33-tecnologie-di-configurazione-e-confronto-tra-famiglie-commerciali">3.3 Tecnologie di configurazione e confronto tra famiglie commerciali</a></li>
+<li><a href="#34-frequenza-di-clock-data-rate-video-blanking-e-parallelismo">3.4 Frequenza di clock, data rate video, blanking e parallelismo</a></li>
+<li><a href="#35-flussi-di-progettazione-hdl-hls-soft-core-cpu-soc-fpga-ed-evaluation-boards">3.5 Flussi di progettazione: HDL, HLS, Soft-core CPU, SoC FPGA ed Evaluation Boards</a></li>
+<li><a href="#36-caso-applicativo-convoluzione-di-immagini-in-streaming-su-fpga-axi4-stream-pipelining-e-hls">3.6 Caso applicativo: Convoluzione di immagini in streaming su FPGA (AXI4-Stream, Pipelining e HLS)</a></li>
+</ul>
+</li>
+<li><a href="#parte-4--dealing-with-real-numbers">Parte 4 — Dealing with Real Numbers</a><ul>
+<li><a href="#41-precision-vs-accuracy">4.1 Precision vs Accuracy</a></li>
+<li><a href="#42-rappresentazione-fixed-point">4.2 Rappresentazione Fixed-Point</a></li>
+<li><a href="#43-rappresentazione-floating-point-ulp-ed-errori-di-arrotondamento">4.3 Rappresentazione Floating-Point, ULP ed errori di arrotondamento</a></li>
+<li><a href="#44-numeri-subnormal-valori-speciali-e-operazioni-floating-point">4.4 Numeri Subnormal, valori speciali e operazioni Floating-Point</a></li>
+<li><a href="#45-mac-vs-fma-insidie-del-floating-point-e--ffast-math">4.5 MAC vs FMA, insidie del Floating-Point e <code>-ffast-math</code></a></li>
+<li><a href="#46-lo-standard-ieee-754-e-larrotondamento-round-to-even-bit-g-r-s">4.6 Lo standard IEEE 754 e l'arrotondamento Round-to-Even (bit G, R, S)</a></li>
+</ul>
+</li>
+<li><a href="#parte-5--single-instruction-multiple-data-simd">Parte 5 — Single Instruction Multiple Data (SIMD)</a><ul>
+<li><a href="#51-da-sisd-e-pipelining-al-paradigma-simd">5.1 Da SISD e Pipelining al paradigma SIMD</a></li>
+<li><a href="#52-evoluzione-delle-estensioni-simd-x86-arm-e-risc-v">5.2 Evoluzione delle estensioni SIMD: x86, ARM e RISC-V</a></li>
+<li><a href="#53-intrinsics-tipi-sse-gestione-memoria-allineamento-cache-e-performance-counters">5.3 Intrinsics, tipi SSE, gestione memoria, allineamento, cache e performance counters</a></li>
+<li><a href="#54-manipolazione-dati-nei-registri-confronti-maschere-e-programmazione-branchless">5.4 Manipolazione dati nei registri, confronti, maschere e programmazione branchless</a></li>
+<li><a href="#55-aritmetica-simd-saturazione-operazioni-orizzontali-sad-e-moltiplicazioni">5.5 Aritmetica SIMD, saturazione, operazioni orizzontali, SAD e moltiplicazioni</a></li>
+<li><a href="#56-caso-di-studio-somma-degli-elementi-di-un-array-di-byte-unsigned">5.6 Caso di studio: somma degli elementi di un array di byte unsigned</a></li>
+<li><a href="#57-intrinseci-universali-ed-esercizi-svolti">5.7 Intrinseci universali ed esercizi svolti</a></li>
+<li><a href="#58-appendice-overflow-su-4-bit-somme-e-sottrazioni-unsigned-e-signed">5.8 Appendice: Overflow su 4 bit (somme e sottrazioni unsigned e signed)</a></li>
+</ul>
+</li>
+</ol>
+<hr />
+<h1 id="parte-1-memorie-e-cache">Parte 1 — Memorie e Cache</h1>
+<p><em>(Riferimento: <code>1.1 - Memorie e Cache.pdf</code>, 44 slide)</em></p>
+<h2 id="11-gerarchia-delle-memorie-e-divario-cpumemoria">1.1 Gerarchia delle memorie e divario CPU–Memoria</h2>
+<p>In un moderno sistema di elaborazione non esiste una singola tecnologia di memoria in grado di offrire contemporaneamente massima velocità, massima capacità e minimo costo per bit. Per questo motivo i calcolatori impiegano una <strong>gerarchia delle memorie</strong>, organizzata in livelli con caratteristiche complementari in termini di <strong>capacità</strong>, <strong>tempo di accesso</strong> e <strong>costo per bit</strong>.</p>
+<figure><img src="images/01_mem_p002.png" alt="Gerarchia delle memorie" /><figcaption>Gerarchia delle memorie</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Livello gerarchico</th>
+<th>Tecnologia</th>
+<th>Capacità tipica</th>
+<th>Tempo di accesso tipico</th>
+<th>Costo per bit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU (Registri)</td>
+<td>Registri on-chip</td>
+<td><span class="math-inline">\(\approx 100\text{ byte}\)</span></td>
+<td><span class="math-inline">\(\approx 1\text{ ns}\)</span></td>
+<td>Altissimo (massimo)</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>SRAM (Static RAM)</td>
+<td><span class="math-inline">\(\approx \text{KB} / \text{MB}\)</span></td>
+<td><span class="math-inline">\(\approx 10\text{ ns}\)</span></td>
+<td>Alto</td>
+</tr>
+<tr>
+<td>Memoria centrale</td>
+<td>DRAM (Dynamic RAM)</td>
+<td><span class="math-inline">\(\approx \text{GB}\)</span></td>
+<td><span class="math-inline">\(\approx 50\text{ ns}\)</span></td>
+<td>Medio</td>
+</tr>
+<tr>
+<td>Memoria di massa (SSD)</td>
+<td>Memoria Flash (SSD)</td>
+<td><span class="math-inline">\(\approx \text{TB}\)</span></td>
+<td><span class="math-inline">\(\approx 50\ \mu\text{s}\)</span></td>
+<td>Basso</td>
+</tr>
+<tr>
+<td>Memoria di massa (HDD)</td>
+<td>Hard-Disk magnetico</td>
+<td><span class="math-inline">\(\approx \text{TB}\)</span></td>
+<td><span class="math-inline">\(\approx 5\text{ ms}\)</span></td>
+<td>Minimo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="il-divario-prestazionale-tra-cpu-e-memoria">Il divario prestazionale tra CPU e Memoria</h3>
+<p>Idealmente, la CPU dovrebbe poter accedere alla memoria alla stessa velocità con cui elabora i dati. Tuttavia, a partire dagli anni '80, la frequenza delle CPU è cresciuta a un ritmo di circa <strong>+60%/anno</strong>, mentre la velocità di accesso alla memoria centrale DRAM è cresciuta solo di circa <strong>+9%/anno</strong>.</p>
+<p>Intorno al 2005 la crescita della frequenza dei singoli core ha incontrato il cosiddetto <strong>Frequency wall</strong> (limiti termici e di dissipazione di potenza), spingendo l'industria verso architetture <strong>multicore</strong>. Nonostante il rallentamento della frequenza di clock, il divario tra prestazioni di calcolo della CPU e latenza della RAM è rimasto enorme e continua a rappresentare uno dei principali colli di bottiglia dei sistemi di elaborazione.</p>
+<figure><img src="images/01_mem_p003.png" alt="Confronto prestazioni CPU vs Memoria" /><figcaption>Confronto prestazioni CPU vs Memoria</figcaption></figure>
+<hr />
+<h2 id="12-static-ram-sram-vs-dynamic-ram-dram">1.2 Static RAM (SRAM) vs Dynamic RAM (DRAM)</h2>
+<p>Esistono due tecnologie principali per realizzare dispositivi di memoria RAM (Random Access Memory):</p>
+<ol>
+<li><strong>Static RAM (SRAM):</strong><ul>
+<li>L'elemento base per memorizzare un singolo bit è un <strong>latch</strong> (tipicamente realizzato con <strong>6 transistor</strong>, concettualmente analogo a un latch SR con due porte NOR incrociate con ingressi <span class="math-inline">\(R, S\)</span> e uscite <span class="math-inline">\(Q, \bar{Q}\)</span>).</li>
+<li>Mantiene l'informazione stabilmente finché è presente alimentazione, senza bisogno di operazioni periodiche di rigenerazione.</li>
+</ul>
+</li>
+<li><strong>Dynamic RAM (DRAM):</strong><ul>
+<li>L'elemento base per memorizzare un singolo bit è costituito da <strong>1 condensatore e 1 transistor</strong>.</li>
+<li>L'informazione binaria è rappresentata dalla <strong>quantità di carica elettrica</strong> immagazzinata nel condensatore (<code>1</code> = condensatore carico, <code>0</code> = condensatore scarico).</li>
+<li>Poiché il condensatore ha una capacità molto piccola e immagazzina poche cariche, tende a scaricarsi velocemente per correnti di dispersione (<em>leakage</em>): per non perdere i dati è indispensabile un <strong>refresh periodico</strong> (più volte al secondo) realizzato tramite un apposito circuito che legge e rigenera continuamente la carica in ciascun condensatore.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="images/01_mem_p004.png" alt="SRAM vs DRAM: celle elementari" /><figcaption>SRAM vs DRAM: celle elementari</figcaption></figure>
+<figure><img src="images/01_mem_p005.png" alt="Confronto area per bit tra SRAM e DRAM" /><figcaption>Confronto area per bit tra SRAM e DRAM</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Caratteristica</th>
+<th>SRAM (Static RAM)</th>
+<th>DRAM (Dynamic RAM)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elemento base (1 bit)</td>
+<td>Latch (es. 6 transistor)</td>
+<td>1 condensatore + 1 transistor</td>
+</tr>
+<tr>
+<td>Densità / Area per bit</td>
+<td>Bassa (circa 6× l'area di una DRAM)</td>
+<td>Molto elevata (es. 1/6 dei transistor a parità di area)</td>
+</tr>
+<tr>
+<td>Costo per bit</td>
+<td>Elevato</td>
+<td>Favorevole (molto più basso)</td>
+</tr>
+<tr>
+<td>Tempo di accesso</td>
+<td>Molto veloce (es. <span class="math-inline">\(\approx 10\text{ ns}\)</span>)</td>
+<td>Più lenta (es. <span class="math-inline">\(10\times\)</span> rispetto a SRAM, <span class="math-inline">\(50+\text{ ns}\)</span>)</td>
+</tr>
+<tr>
+<td>Refresh periodico</td>
+<td>Non necessario</td>
+<td>Indispensabile (più volte al secondo tramite circuito dedicato)</td>
+</tr>
+<tr>
+<td>Consumo per bit</td>
+<td>Più alto</td>
+<td>Favorevole, nonostante la necessità del refresh periodico</td>
+</tr>
+<tr>
+<td>Impiego tipico</td>
+<td>Memorie Cache (L1, L2, L3)</td>
+<td>Memoria centrale (RAM di sistema)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="considerazioni-architetturali">Considerazioni architetturali</h3>
+<p>Idealmente si vorrebbero memorie contemporaneamente <strong>capienti</strong> (come le DRAM) e <strong>veloci</strong> (come le SRAM). Tuttavia, l'elevata latenza delle DRAM (<span class="math-inline">\(50+\text{ ns}\)</span>) costringe la CPU a introdurre numerosi <strong>cicli di WAIT</strong> (stallo). La strategia adottata per superare questa limitazione consiste nell'interporre una veloce memoria <strong>cache in tecnologia SRAM</strong> tra la CPU e la DRAM. Prima di comprendere il funzionamento della cache, è però fondamentale analizzare come è organizzata internamente una DRAM.</p>
+<hr />
+<h2 id="13-layout-e-organizzazione-interna-di-una-dram">1.3 Layout e organizzazione interna di una DRAM</h2>
+<h3 id="layout-a-moduli-paralleli">Layout a moduli paralleli</h3>
+<p>Le CPU moderne dispongono di bus dati molto ampi (es. <strong>64 bit</strong>) e di bus indirizzi con più di 32 linee (es. <strong>36 bit</strong>). Per incrementare la capacità di trasferimento dati, un modulo di memoria è composto da più dispositivi DRAM a <strong>8 bit</strong> operanti in parallelo.</p>
+<ul>
+<li><strong>Esempio:</strong> una memoria da <strong>16 GB</strong> può essere costruita combinando <strong>8 chip (moduli) da 2 GB</strong>, ciascuno dotato di un bus dati a 8 bit: in questo modo ogni accesso trasferisce contemporaneamente <span class="math-inline">\(8 \times 8 = 64\text{ bit}\)</span>.</li>
+<li>Risorsa video di approfondimento citata nelle slide: https://youtu.be/7J7X7aZvMXQ?si=5QPrKxwYVjURjbAt</li>
+</ul>
+<figure><img src="images/01_mem_p007.png" alt="Layout di un modulo DRAM da 16 GB" /><figcaption>Layout di un modulo DRAM da 16 GB</figcaption></figure>
+<h3 id="elemento-di-memoria-dram-e-decadimento-della-carica">Elemento di memoria DRAM e decadimento della carica</h3>
+<p>In una memoria DDR/DRAM ogni singolo bit è conservato come carica nel condensatore. Come mostrato nei grafici della carica in funzione del tempo <span class="math-inline">\(t\)</span>, lo stato logico <code>1</code> decade progressivamente nel tempo e deve essere periodicamente rigenerato dal circuito di refresh prima che scenda sotto la soglia di lettura; lo stato <code>0</code> corrisponde invece a condensatore scarico.</p>
+<figure><img src="images/01_mem_p008.png" alt="Elemento di memoria in una DRAM" /><figcaption>Elemento di memoria in una DRAM</figcaption></figure>
+<h3 id="organizzazione-interna-di-un-dispositivo-dram-da-2-gb">Organizzazione interna di un dispositivo DRAM da 2 GB</h3>
+<p>Consideriamo uno dei chip da <strong>2 GB</strong> (<span class="math-inline">\(2^{31}\text{ byte}\)</span>, quindi indirizzabile con un indirizzo a <strong>31 bit</strong>). La decodifica dell'indirizzo avviene in tre stadi gerarchici:</p>
+<ol>
+<li><strong>Selezione del Banco (Bank) — 5 bit più significativi:</strong><ul>
+<li>La memoria da 2 GB è suddivisa in <strong>32 banchi</strong> (<em>bank</em>, <span class="math-inline">\(2^5 = 32\)</span>).</li>
+<li>I <strong>5 bit più significativi</strong> dell'indirizzo a 31 bit alimentano il <strong>Bank Decoder</strong> (decodifica di primo livello), selezionando il banco desiderato.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="images/01_mem_p009.png" alt="Organizzazione DRAM 1/4: Banchi" /><figcaption>Organizzazione DRAM 1/4: Banchi</figcaption></figure>
+<ol start="2">
+<li><strong>Selezione della Riga (Row) — 16 bit successivi:</strong><ul>
+<li>All'interno di ciascun banco, le celle sono disposte in una matrice di <strong><span class="math-inline">\(65\,536\)</span> righe</strong> (<span class="math-inline">\(2^{16}\)</span>), selezionate dai <strong>16 bit successivi</strong> tramite il <strong>Row Decoder</strong>.</li>
+<li>Ogni riga contiene <strong><span class="math-inline">\(1024 \times 8 = 8192\text{ bit}\)</span></strong> (ossia 1024 byte).</li>
+<li><strong>Fase critica:</strong> individuare e predisporre l'accesso ai dati della riga selezionata (<em>row open</em> / attivazione della riga) è la <strong>fase più lenta</strong> dell'intero accesso alla DRAM (non solo a causa della dimensione del decoder a 16 bit, ma anche per la fisica di lettura/precarica delle celle capacitive).</li>
+</ul>
+</li>
+</ol>
+<figure><img src="images/01_mem_p010.png" alt="Organizzazione DRAM 2/4: Righe" /><figcaption>Organizzazione DRAM 2/4: Righe</figcaption></figure>
+<ol start="3">
+<li><strong>Selezione della Colonna (Column) e accessi Burst — 10 bit meno significativi:</strong><ul>
+<li>I rimanenti <strong>10 bit</strong> dell'indirizzo selezionano una delle <span class="math-inline">\(1024\)</span> colonne (<span class="math-inline">\(0 \dots 1023\)</span>) tramite un <strong>Column Multiplexer</strong> (realizzato fisicamente con dei <em>transceiver</em> bidirezionali) che porta il byte selezionato sul bus <code>D[7..0]</code>.</li>
+<li><strong>Accessi Burst:</strong> una volta che la riga è stata aperta (<em>row open</em>), le fasi lente precedenti non vanno ripetute; è quindi possibile accedere molto rapidamente a dati multipli consecutivi nella stessa riga generando automaticamente gli indirizzi di colonna. Gli accessi <strong>burst</strong> sono il meccanismo fondamentale che permette di riempire rapidamente le linee di cache (<strong>line-fill</strong>).</li>
+</ul>
+</li>
+</ol>
+<figure><img src="images/01_mem_p011.png" alt="Organizzazione DRAM 3/4: Colonne e Burst" /><figcaption>Organizzazione DRAM 3/4: Colonne e Burst</figcaption></figure>
+<ol start="4">
+<li><strong>Priorità alla CPU e Line-fill in background:</strong><ul>
+<li>Quando la CPU richiede un determinato byte/dato (evidenziato in verde nello schema), la <strong>priorità assoluta</strong> è reperire subito quel dato e inviarlo immediatamente alla CPU (<em>critical word first</em>), così da sbloccarla e farle proseguire il proprio lavoro senza ulteriori attese.</li>
+<li>Successivamente, <strong>in background e senza l'intervento diretto della CPU</strong>, il sistema esegue un <strong>line-fill</strong> trasferendo in burst tutti gli altri dati contigui appartenenti alla stessa linea di cache, sfruttando il principio di località nell'ipotesi che verranno utilizzati a breve.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="images/01_mem_p012.png" alt="Organizzazione DRAM 4/4: Priorità CPU e Line-fill in background" /><figcaption>Organizzazione DRAM 4/4: Priorità CPU e Line-fill in background</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Campo dell'indirizzo (31 bit per chip da 2 GB)</th>
+<th>Numero di bit</th>
+<th>Numero di elementi indirizzati</th>
+<th>Circuito di decodifica</th>
+<th>Caratteristica temporale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bank (bit più significativi)</td>
+<td>5 bit</td>
+<td>32 banchi</td>
+<td>Bank Decoder</td>
+<td>Decodifica di livello banco</td>
+</tr>
+<tr>
+<td>Row (bit intermedi)</td>
+<td>16 bit</td>
+<td>65\,536 righe (da 1024 B = 8192 bit)</td>
+<td>Row Decoder</td>
+<td><strong>Fase più lenta</strong> (<em>row open</em>)</td>
+</tr>
+<tr>
+<td>Column (bit meno significativi)</td>
+<td>10 bit</td>
+<td>1024 colonne (da 8 bit ciascuna)</td>
+<td>Column Multiplexer (transceiver)</td>
+<td><strong>Molto veloce</strong>; abilita accessi <em>burst</em></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="14-introduzione-alle-memorie-cache-e-principio-di-localita">1.4 Introduzione alle memorie Cache e principio di località</h2>
+<h3 id="il-memory-wall-e-il-ruolo-della-cache">Il Memory Wall e il ruolo della Cache</h3>
+<p>Una CPU che non riesce ad accedere rapidamente ai dati rimane bloccata in attesa (<strong>WAIT</strong>): una memoria lenta abbatte drasticamente l'efficienza computazionale. Questo fenomeno è noto come <strong>Memory wall</strong>. Le <strong>cache</strong> sono memorie piccole e veloci in tecnologia <strong>SRAM</strong> interposte tra la CPU e la memoria centrale <strong>DRAM</strong> per abbattere il memory wall e far apparire la memoria centrale quasi veloce come una SRAM.</p>
+<figure><img src="images/01_mem_p015.png" alt="Memory wall e cache SRAM tra CPU e RAM" /><figcaption>Memory wall e cache SRAM tra CPU e RAM</figcaption></figure>
+<h3 id="il-principio-di-localita">Il principio di località</h3>
+<p>Per decidere quale piccolo sottoinsieme dei dati in RAM mantenere nella cache SRAM, si sfruttano due proprietà empiriche fondamentali dei programmi:</p>
+<ul>
+<li><strong>Località spaziale (<em>Spatial Locality</em>):</strong> se il programma accede a un dato a un certo indirizzo di memoria, è altamente probabile che a breve acceda anche a dati collocati a indirizzi contigui o vicini.<ul>
+<li><em>Esempi:</em> prelievo sequenziale del codice macchina, scansione di elementi consecutivi di un array.</li>
+</ul>
+</li>
+<li><strong>Località temporale (<em>Temporal Locality</em>):</strong> se il programma accede a un determinato dato, è altamente probabile che in un istante successivo acceda nuovamente allo stesso dato.<ul>
+<li><em>Esempi:</em> istruzioni all'interno di un ciclo (<code>loop</code>), funzioni chiamate frequentemente, variabili di controllo o elementi di un array riutilizzati più volte.</li>
+</ul>
+</li>
+</ul>
+<h3 id="funzionamento-dellaccesso-in-presenza-di-cache">Funzionamento dell'accesso in presenza di Cache</h3>
+<p>Una cache è una <strong>memoria associativa</strong> (memorizza sia gli <strong>indirizzi</strong> sia i relativi <strong>dati</strong>) organizzata in <strong>linee</strong> (<em>cache lines</em>) di lunghezza costante (es. 64 o 256 byte). Ogni linea conserva l'indirizzo base dei dati contigui che ospita (esclusi i bit meno significativi necessari a identificare il singolo byte all'interno della linea).</p>
+<p>Il processo di accesso è orchestrato dal <strong>controller della memoria</strong>, che analizza indirizzi e segnali di controllo e invia la richiesta ai dispositivi di memoria, incluse le cache:</p>
+<ul>
+<li><strong>Cache Hit:</strong> l'indirizzo richiesto è presente in cache. L'accesso avviene direttamente alla velocità della SRAM (nessun accesso alla DRAM).</li>
+<li><strong>Cache Miss:</strong> l'indirizzo non è presente in cache. Si accede alla memoria di livello inferiore (più lenta) per reperire il dato richiesto e, confidando nel principio di località, si esegue un trasferimento <strong>burst</strong> per caricare l'intera linea in cache (<strong>line-fill</strong>).</li>
+</ul>
+<figure><img src="images/01_mem_p017.png" alt="Accesso alla memoria in presenza di cache" /><figcaption>Accesso alla memoria in presenza di cache</figcaption></figure>
+<hr />
+<h2 id="15-architetture-di-cache-fully-associative-direct-mapped-e-set-associative">1.5 Architetture di Cache: Fully-Associative, Direct-Mapped e Set-Associative</h2>
+<p>Esistono tre architetture fondamentali per organizzare l'associazione tra gli indirizzi di memoria principale e le linee di cache.</p>
+<h3 id="1-cache-fully-associative">1. Cache Fully-Associative</h3>
+<p>In una cache <strong>fully-associative</strong>, un qualsiasi blocco di memoria può essere collocato in <strong>qualunque linea libera</strong> della cache, senza alcun vincolo di posizione.</p>
+<ul>
+<li>Poiché la linea cercata potrebbe trovarsi ovunque, per mantenere l'accesso veloce è necessario confrontare l'indirizzo richiesto con l'indirizzo di <strong>tutte le linee simultaneamente</strong>, usando <strong>un comparatore dedicato per ogni linea</strong>.</li>
+<li>Se ogni linea contiene <span class="math-inline">\(2^K\)</span> byte, i <span class="math-inline">\(K\)</span> bit meno significativi dell'indirizzo costituiscono l'<strong>Offset</strong> (individuano il singolo byte dentro la linea), mentre tutti i bit restanti formano il <strong>TAG</strong>.</li>
+<li><strong>Esempio numerico (slide 20):</strong><ul>
+<li>CPU con bus indirizzi a <strong>36 bit</strong> (<code>A35..A0</code>).</li>
+<li>Cache da <strong>128 KB</strong> organizzata in <strong>512 linee</strong> da <strong>256 byte</strong> (<span class="math-inline">\(256 = 2^8 \implies K = 8\)</span>).</li>
+<li><strong>Offset:</strong> <span class="math-inline">\(K = 8\text{ bit}\)</span> (<code>A7..A0</code>).</li>
+<li><strong>TAG:</strong> <span class="math-inline">\(36 - 8 = 28\text{ bit}\)</span> (<code>A35..A8</code>).</li>
+<li><strong>Hardware richiesto:</strong> <strong>512 comparatori a 28 bit</strong> operanti in parallelo.</li>
+</ul>
+</li>
+<li><strong>Svantaggio:</strong> quando tutte le linee sono occupate, per il principio di località temporale bisognerebbe rimuovere la linea presente da più tempo (o usata meno di recente), il che richiede contatori e ulteriore logica di confronto. L'elevato costo e consumo dei numerosi comparatori rende le cache fully-associative poco utilizzate (salvo piccole strutture specializzate come i TLB).</li>
+</ul>
+<figure><img src="images/01_mem_p019.png" alt="Cache Fully-Associative" /><figcaption>Cache Fully-Associative</figcaption></figure>
+<h3 id="2-cache-direct-mapped">2. Cache Direct-Mapped</h3>
+<p>Nella cache <strong>direct-mapped</strong>, gli <span class="math-inline">\(m\)</span> bit meno significativi del TAG vengono estratti per formare l'<strong>INDEX</strong>, che identifica <strong>univocamente</strong> l'unica linea di cache in cui quell'indirizzo può essere memorizzato.</p>
+<ul>
+<li><strong>Esempio numerico (slide 22):</strong><ul>
+<li>CPU a <strong>36 bit</strong>, cache da <strong>128 KB</strong> con <strong>512 linee</strong> da <strong>256 byte</strong> (<span class="math-inline">\(512 = 2^9\)</span>).</li>
+<li><strong>Offset:</strong> <span class="math-inline">\(8\text{ bit}\)</span> (<code>A7..A0</code>).</li>
+<li><strong>INDEX:</strong> <span class="math-inline">\(m = 9\text{ bit}\)</span> (<code>A16..A8</code>), inviati a un <strong>Decoder a 9 bit</strong>.</li>
+<li><strong>TAG:</strong> <span class="math-inline">\(36 - 8 - 9 = 19\text{ bit}\)</span> (<code>A35..A17</code>).</li>
+</ul>
+</li>
+<li><strong>Pro:</strong> richiede <strong>1 solo decoder</strong> e <strong>1 solo comparatore</strong> (estremamente semplice, veloce ed economica); non si pone mai il problema di scegliere quale linea rimpiazzare.</li>
+<li><strong>Contro:</strong> <strong>poco flessibile</strong> — indirizzi diversi che condividono lo stesso INDEX collidono continuamente sulla stessa linea (<em>conflict miss</em>), anche se il resto della cache è vuoto.</li>
+</ul>
+<figure><img src="images/01_mem_p022.png" alt="Cache Direct-Mapped" /><figcaption>Cache Direct-Mapped</figcaption></figure>
+<h3 id="3-cache-set-associative-a-mathblock_41-vie">3. Cache Set-Associative a <span class="math-inline">\(V\)</span> vie</h3>
+<p>Le cache <strong>set-associative</strong> combinano i vantaggi delle due strategie precedenti:</p>
+<ul>
+<li>Come nelle direct-mapped, l'<strong>INDEX</strong> (decodificato da 1 solo decoder) individua univocamente un insieme (<strong>set</strong> / riga).</li>
+<li>Tuttavia, per ogni set esistono <strong><span class="math-inline">\(V\)</span> vie (linee)</strong> parallele (es. <span class="math-inline">\(V = 4\)</span> vie nell'esempio delle slide).</li>
+<li>Mantenendo invariati i parametri dell'esempio precedente (INDEX a 9 bit, TAG a 19 bit, linee da 256 byte) con <span class="math-inline">\(V = 4\)</span>, la capacità totale della cache aumenta di un fattore <span class="math-inline">\(V\)</span> (<span class="math-inline">\(128\text{ KB} \times 4 = 512\text{ KB}\)</span>).</li>
+<li><strong>Pro:</strong> richiede sempre <strong>1 solo decoder</strong> ed è molto più flessibile di una direct-mapped (riduce drasticamente le collisioni).</li>
+<li><strong>Contro:</strong> più complessa della direct-mapped perché richiede <strong><span class="math-inline">\(V\)</span> comparatori</strong> in parallelo e una politica di rimpiazzamento per decidere quale delle <span class="math-inline">\(V\)</span> vie sostituire quando il set è pieno.</li>
+</ul>
+<figure><img src="images/01_mem_p023.png" alt="Cache Set-Associative a V vie" /><figcaption>Cache Set-Associative a V vie</figcaption></figure>
+<h3 id="tabella-riassuntiva-delle-architetture-di-cache-esempio-cpu-36-bit-linee-da-256-b">Tabella riassuntiva delle architetture di Cache (esempio CPU 36 bit, linee da 256 B)</h3>
+<table>
+<thead>
+<tr>
+<th>Architettura</th>
+<th>Offset</th>
+<th>INDEX</th>
+<th>TAG</th>
+<th>Numero Decoder</th>
+<th>Numero Comparatori</th>
+<th>Scelta linea da rimpiazzare</th>
+<th>Flessibilità / Collisioni</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fully-Associative (512 linee, 128 KB)</td>
+<td>8 bit</td>
+<td>0 bit</td>
+<td>28 bit</td>
+<td>0</td>
+<td>512 (a 28 bit)</td>
+<td>Necessaria su tutte le 512 linee</td>
+<td>Massima (nessuna collisione per index)</td>
+</tr>
+<tr>
+<td>Direct-Mapped (512 linee, 128 KB)</td>
+<td>8 bit</td>
+<td>9 bit</td>
+<td>19 bit</td>
+<td>1 (9 bit)</td>
+<td>1 (a 19 bit)</td>
+<td>Non necessaria (linea univoca)</td>
+<td>Minima (alte collisioni a parità di INDEX)</td>
+</tr>
+<tr>
+<td>Set-Associative (<span class="math-inline">\(V=4\)</span>, 512 set, 512 KB)</td>
+<td>8 bit</td>
+<td>9 bit</td>
+<td>19 bit</td>
+<td>1 (9 bit)</td>
+<td>4 (a 19 bit)</td>
+<td>Necessaria tra le <span class="math-inline">\(V=4\)</span> vie del set</td>
+<td>Alta (ottimo compromesso costo/prestazioni)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="16-politiche-di-rimpiazzamento-bit-di-stato-le-3-c-e-cache-multilivello">1.6 Politiche di rimpiazzamento, bit di stato, le 3 "C" e cache multilivello</h2>
+<h3 id="politiche-di-rimpiazzamento">Politiche di rimpiazzamento</h3>
+<p>Quando un set (o l'intera cache fully-associative) è pieno e occorre caricare una nuova linea, la scelta della linea vittima (problema inesistente nelle direct-mapped) può seguire varie strategie:</p>
+<ul>
+<li><strong>Random:</strong> scelta casuale; estremamente semplice da implementare in hardware ma sorprendentemente efficace nella pratica.</li>
+<li><strong>LRU (<em>Least Recently Used</em>):</strong> rimpiazza la linea usata meno di recente, tracciata tramite contatori o strutture di stato (coerente con il principio di località temporale).</li>
+<li>Altre varianti (es. Pseudo-LRU, FIFO, ecc.).</li>
+</ul>
+<h3 id="bit-di-stato-in-ogni-linea-di-cache">Bit di stato in ogni linea di cache</h3>
+<p>Oltre al TAG e ai dati, ogni linea di cache memorizza metadati di controllo fondamentali:</p>
+<ul>
+<li><strong>Dirty bit:</strong> indica se la linea è stata modificata dalla CPU rispetto alla copia presente nel livello inferiore (nelle cache <em>write-back</em>). Se il dirty bit è <code>0</code>, al momento del rimpiazzamento la linea può essere semplicemente sovrascritta senza doverla riscrivere nel livello gerarchico inferiore.</li>
+<li><strong>Invalid bit (o Valid bit):</strong> indica se la linea contiene dati validi. All'accensione o dopo un'invalidazione evita che la CPU utilizzi dati mai caricati e quindi privi di significato.</li>
+</ul>
+<h3 id="le-3-c-dei-cache-miss">Le 3 "C" dei Cache Miss</h3>
+<p>I fenomeni che causano un cache miss vengono classicamente classificati in tre categorie (le <strong>3 "C"</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>Categoria di Miss</th>
+<th>Definizione e causa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compulsory</strong> (<em>cold start</em> / <em>first-reference misses</em>)</td>
+<td>Si verifica al <strong>primo accesso</strong> assoluto a qualunque blocco (linea) di memoria che non è mai stato caricato in cache. È inevitabile a meno di prefetching.</td>
+</tr>
+<tr>
+<td><strong>Capacity</strong></td>
+<td>La cache non è abbastanza grande da contenere tutti i blocchi necessari all'esecuzione del programma: il <strong>working set</strong> supera la capacità dell'intera cache, per cui un blocco viene scartato e poi richiamato subito dopo.</td>
+</tr>
+<tr>
+<td><strong>Conflict</strong> (<em>collision misses</em>)</td>
+<td>Dovuto alle restrizioni di posizionamento delle cache non fully-associative (direct-mapped o set-associative): un numero di blocchi contemporaneamente utilizzati con lo <strong>stesso INDEX</strong> supera l'associatività <span class="math-inline">\(V\)</span>, costringendo a scartare blocchi che serviranno immediatamente dopo anche se esistono linee libere in altri set.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cache-a-piu-livelli-l1-l2-l3">Cache a più livelli (L1, L2, L3)</h3>
+<p>Nei processori reali sono integrati direttamente sul chip più livelli di cache (<strong>L1</strong>, <strong>L2</strong>, <strong>L3</strong>) tra la CPU e la RAM:</p>
+<ul>
+<li>I livelli superiori (più vicini alla CPU, es. L1) sono più piccoli e più veloci e contengono tipicamente un sottoinsieme delle informazioni presenti nei livelli inferiori (più grandi ma più lenti).</li>
+<li>La presenza di più copie degli stessi dati in diversi livelli (e tra diversi core) introduce problemi di <strong>coerenza della cache</strong>, gestiti da appositi protocolli hardware (es. MESI/MOESI).</li>
+<li>Nei sistemi <strong>multicore</strong>, la cache di livello più basso (tipicamente <strong>L3</strong>, o L2 in architetture come Apple M2) è <strong>condivisa (<em>shared</em>)</strong> tra tutti i core.</li>
+</ul>
+<figure><img src="images/01_mem_p026.png" alt="Cache a più livelli L1, L2, L3" /><figcaption>Cache a più livelli L1, L2, L3</figcaption></figure>
+<hr />
+<h2 id="17-casi-di-studio-fetch-del-codice-vettori-matrici-e-moltiplicazione-tra-matrici">1.7 Casi di studio: Fetch del codice, Vettori, Matrici e Moltiplicazione tra Matrici</h2>
+<h3 id="caso-di-studio-i-fetch-del-codice">Caso di studio I: Fetch del codice</h3>
+<p>Le istruzioni di un programma vengono prelevate dalla memoria a <strong>indirizzi consecutivi</strong>. Questo andamento regolare viene interrotto solo da salti condizionati o incondizionati (come le chiamate a funzione <code>JAL</code> e i ritorni <code>J R31</code>) o da interrupt; tuttavia, anche dopo aver modificato il Program Counter (PC), l'esecuzione riprende sequenzialmente dal nuovo indirizzo. Sia la località spaziale sia quella temporale risultano quindi molto forti; per questo motivo le CPU adottano tipicamente una <strong>cache istruzioni (I-cache)</strong> separata dalla <strong>cache dati (D-cache)</strong>.</p>
+<p>Considerando un singolo livello di cache (slide 28):</p>
+<ol>
+<li>Fetch a indirizzo <code>x</code> (<code>Istr. #1</code>): <strong>Miss</strong> → <em>line-fill</em> che porta in cache <code>I#1</code>, <code>#2</code>, <code>JAL</code>, <code>#4</code>.</li>
+<li><code>x+4</code> (<code>#2</code>): <strong>Hit</strong>.</li>
+<li><code>x+8</code> (<code>function() - JAL</code>): <strong>Hit</strong> (salta a <code>y</code>).</li>
+<li><code>y</code> (<code>Istr. #100</code>): <strong>Miss</strong> → <em>line-fill</em> che porta in cache <code>#100</code>, <code>#101</code>, <code>J R31</code>.</li>
+<li><code>y+4</code> (<code>#101</code>): <strong>Hit</strong>.</li>
+<li><code>y+8</code> (<code>return - J R31</code>): <strong>Hit</strong> (ritorna a <code>x+12</code>).</li>
+<li><code>x+12</code> (<code>Istr. #4</code>): <strong>Hit</strong> (era già stata caricata nel primo line-fill!).</li>
+</ol>
+<figure><img src="images/01_mem_p028.png" alt="Caso di studio I: Fetch del codice" /><figcaption>Caso di studio I: Fetch del codice</figcaption></figure>
+<blockquote>
+<p><strong>Domanda aperta della slide 28:</strong> <em>Esiste un modo (ragionevole) di scrivere codice per rendere inefficace la presenza di una cache?</em><br />
+<strong>Risposta:</strong> In un programma ben strutturato è difficile rendere del tutto inefficace la I-cache, perché le istruzioni dentro ogni blocco base sono comunque contigue. Tuttavia, si può degradare sensibilmente l'efficacia della I-cache scrivendo codice con <strong>chiamate a funzioni piccolissime sparse in indirizzi distanti</strong> (o con chiamate indirette/virtuali molto frequenti), oppure eseguendo un <strong>loop unrolling eccessivo</strong> che fa superare al codice del ciclo la capacità della L1 I-cache (<em>capacity miss</em>), o ancora causando <em>conflict miss</em> posizionando funzioni richiamate alternativamente su indirizzi che mappano sullo stesso INDEX.</p>
+</blockquote>
+<h3 id="memorizzazione-di-vettori-e-matrici-in-memoria">Memorizzazione di vettori e matrici in memoria</h3>
+<ul>
+<li><strong>Vettori (slide 29):</strong> elementi consecutivi di un array sono memorizzati a indirizzi consecutivi (<code>x, x+1, x+2, ...</code>). L'<strong>allineamento dei dati in memoria</strong> è cruciale per le prestazioni e, in alcune architetture (come il processore didattico <strong>DLX</strong>), è addirittura indispensabile per eseguire accessi corretti.</li>
+<li><strong>Matrici (slide 30):</strong> in C/C++ le matrici sono memorizzate in <strong>row-major order</strong> <em>(nota: la slide riporta il refuso "raw major order")</em>: a partire dalla prima riga, tutti gli elementi di una riga vengono collocati a indirizzi consecutivi, seguiti immediatamente dagli elementi della seconda riga e così via. Ad esempio, per una matrice di byte con 16 colonne, la riga 0 occupa gli indirizzi <code>x..x+15</code>, la riga 1 occupa <code>x+16..x+31</code>, la riga 2 inizia a <code>x+32</code>, la riga 3 a <code>x+48</code>.</li>
+</ul>
+<figure><img src="images/01_mem_p030.png" alt="Memorizzazione delle matrici in Row Major Order" /><figcaption>Memorizzazione delle matrici in Row Major Order</figcaption></figure>
+<h3 id="caso-di-studio-ii-accesso-a-un-vettore">Caso di studio II: Accesso a un vettore</h3>
+<p>Scandendo un vettore sequenzialmente dall'elemento <code>0</code> a <code>N-1</code>, si verifica un <strong>Miss</strong> (con conseguente <em>line-fill</em>) solo sul primo elemento di ciascuna linea di cache, seguito da una serie di <strong>Hit</strong> per tutti gli altri elementi già caricati nella stessa linea.</p>
+<blockquote>
+<p><strong>Domanda aperta della slide 31:</strong> <em>Nel caso di vettori sarebbe facile scrivere del codice che rende meno efficace lo sfruttamento della cache. Come?</em><br />
+<strong>Risposta:</strong> È facilissimo: basta accedere al vettore con uno <strong>stride (passo) grande</strong>, maggiore o uguale alla dimensione di una linea di cache (es. <code>a[i * 64]</code> su array di byte con linee da 64 B), oppure con <strong>accessi casuali</strong> (es. tramite indici indiretti o <em>pointer chasing</em> su liste collegate allocate sparsamente). In tal modo ogni accesso genera un cache miss e si spreca l'intera banda del <em>line-fill</em>.</p>
+</blockquote>
+<h3 id="caso-di-studio-iii-accesso-a-una-matrice-per-righe-vs-per-colonne">Caso di studio III: Accesso a una matrice (per righe vs per colonne)</h3>
+<p>Assumendo per semplicità che una riga della matrice abbia la stessa dimensione di una linea di cache:</p>
+<ul>
+<li><strong>Accesso per righe (slide 34):</strong> il primo elemento di ogni riga genera un <strong>Miss</strong> (<em>line-fill</em> dell'intera riga), mentre tutti i restanti elementi della stessa riga generano <strong>Hit</strong>. Ottimo sfruttamento della località spaziale.</li>
+<li><strong>Accesso per colonne (slide 35):</strong> ogni elemento della colonna appartiene a una riga diversa, quindi genera un <strong>Miss</strong> (e un <em>line-fill</em> quasi del tutto inutilizzato). Poiché il numero di linee di cache è <strong>finito</strong>, se il numero di righe della matrice supera il numero di linee disponibili in cache, prima di completare la prima colonna le prime righe vengono <strong>espulse</strong> (<em>eviction</em>) per far spazio alle nuove; passando alla seconda colonna si verificano di nuovo solo <strong>Miss</strong> (<em>thrashing</em> continuo).</li>
+</ul>
+<figure><img src="images/01_mem_p034.png" alt="Accesso a una matrice per righe" /><figcaption>Accesso a una matrice per righe</figcaption></figure>
+<h3 id="caso-di-studio-iv-moltiplicazione-tra-matrici">Caso di studio IV: Moltiplicazione tra matrici</h3>
+<p>La moltiplicazione tra matrici è un'operazione fondamentale in molti ambiti (primo fra tutti l'<strong>Intelligenza Artificiale</strong>), ma diventa critica per le cache quando le matrici sono grandi.</p>
+<p>Date due matrici <span class="math-inline">\(A[M \times N]\)</span> e <span class="math-inline">\(B[N \times P]\)</span>, il prodotto <span class="math-inline">\(C[M \times P]\)</span> <em>(nota: la slide 36 contiene i refusi <code>B[§NxP]</code> e <code>C[MxN]</code> al posto di <code>B[NxP]</code> e <code>C[MxP]</code>)</em> è definito come:</p>
+<p><div class="math-display">\[C[i][j] = \sum_{k=0}^{N-1} A[i][k] \cdot B[k][j]\]</div></p>
+<h4 id="1-versione-base-ijk">1. Versione base (<code>IJK</code>)</h4>
+<pre><code class="language-c">for (int i = 0; i &lt; M; i++)
+    for (int j = 0; j &lt; P; j++)
+        for (int k = 0; k &lt; N; k++)
+            C[i][j] += A[i][k] * B[k][j];
+</code></pre>
+<p>In questa versione, al variare del ciclo più interno <code>k</code>, la matrice <code>A</code> viene letta per righe (cache-friendly), ma la matrice <code>B</code> viene letta <strong>per colonne</strong> (<code>B[k][j]</code>). Se l'intera matrice <code>B</code> non riesce a stare in cache, si verificano continui <strong>capacity miss</strong>.</p>
+<h4 id="2-ottimizzazione-tramite-loop-interchange-ikj">2. Ottimizzazione tramite Loop Interchange (<code>IKJ</code>)</h4>
+<p>Invertendo i due cicli più interni (<code>k</code> e <code>j</code>), i valori di <code>C</code> vengono accumulati progressivamente accedendo sia a <code>B[k][j]</code> sia a <code>C[i][j]</code> <strong>per righe</strong>, mentre <code>A[i][k]</code> rimane costante nel ciclo interno. Il <em>working set</em> attivo si riduce drasticamente e la cache viene sfruttata molto meglio:</p>
+<pre><code class="language-c">for (int i = 0; i &lt; M; i++)
+    for (int k = 0; k &lt; N; k++)
+        for (int j = 0; j &lt; P; j++)
+            C[i][j] += A[i][k] * B[k][j];
+</code></pre>
+<h4 id="benchmark-dei-6-possibili-ordini-dei-cicli-slide-40">Benchmark dei 6 possibili ordini dei cicli (slide 40)</h4>
+<p>Test eseguito su <strong>MacBook Air M2</strong>, compilato con <code>gcc -O0</code> (nessuna ottimizzazione del compilatore):</p>
+<table>
+<thead>
+<tr>
+<th>Ordine dei cicli (<em>Loop order</em>)</th>
+<th>Tempo di esecuzione <code>[sec]</code></th>
+<th>Note sull'accesso in memoria nel ciclo interno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IJK</code></td>
+<td>5.1</td>
+<td><code>B</code> acceduta per colonne (peggiore)</td>
+</tr>
+<tr>
+<td><code>IKJ</code></td>
+<td>3.6</td>
+<td><code>B</code> e <code>C</code> accedute per righe (migliore)</td>
+</tr>
+<tr>
+<td><code>KIJ</code></td>
+<td>3.6</td>
+<td><code>B</code> e <code>C</code> accedute per righe (migliore)</td>
+</tr>
+<tr>
+<td><code>KJI</code></td>
+<td>3.7</td>
+<td><code>A</code> e <code>C</code> accedute per colonne, ma <code>B[k][j]</code> fisso</td>
+</tr>
+<tr>
+<td><code>JKI</code></td>
+<td>3.7</td>
+<td><code>A</code> e <code>C</code> accedute per colonne, ma <code>B[k][j]</code> fisso</td>
+</tr>
+<tr>
+<td><code>JIK</code></td>
+<td>5.1</td>
+<td><code>B</code> acceduta per colonne (peggiore)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="3-ottimizzazione-tramite-loop-tiling-o-loop-blocking">3. Ottimizzazione tramite Loop Tiling (o Loop Blocking)</h4>
+<p>Una strategia ancora più efficace consiste nel suddividere le matrici in sotto-blocchi (<em>tile</em> / <em>block</em>) di dimensioni tali da stare comodamente nella cache L1, riducendo il <em>working set</em> ai soli dati del blocco corrente. Si introducono tre cicli esterni sui blocchi (<code>iB, jB, kB</code>) e tre cicli interni (<code>i, j, k</code>):</p>
+<pre><code class="language-c">for (int iB = 0; iB &lt; M; iB = iB + BLOCK_SIZE_i)
+    for (int jB = 0; jB &lt; P; jB = jB + BLOCK_SIZE_j)
+        for (int kB = 0; kB &lt; N; kB = kB + BLOCK_SIZE_k)
+            for (int i = iB; i &lt; iB + BLOCK_SIZE_i; i++)
+                for (int j = jB; j &lt; jB + BLOCK_SIZE_j; j++)
+                    for (int k = kB; k &lt; kB + BLOCK_SIZE_k; k++)
+                        C[i][j] += A[i][k] * B[k][j];
+</code></pre>
+<figure><img src="images/01_mem_p041.png" alt="Strategia di Loop Tiling / Blocking" /><figcaption>Strategia di Loop Tiling / Blocking</figcaption></figure>
+<h4 id="risultati-sperimentali-del-loop-tiling-slide-44">Risultati sperimentali del Loop Tiling (slide 44)</h4>
+<ul>
+<li><strong>Piattaforma:</strong> MacBook Air con processore <strong>Apple M2</strong>, 16 GB RAM, compilazione con <code>gcc -O0</code>.</li>
+<li><strong>Cache (dati stimati non ufficiali online):</strong> L1 Data Cache 128 KB (linee da 128 byte, 8-way set-associative), L2 16 MB <em>shared</em>.</li>
+<li><strong>Dimensione matrici (interi):</strong> <span class="math-inline">\(A[512 \times 1024]\)</span>, <span class="math-inline">\(B[1024 \times 512] \rightarrow C[512 \times 512]\)</span>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Configurazione blocchi <code>[i, j, k]</code></th>
+<th>Tempo di esecuzione</th>
+<th>Speed-up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[1, 1, 1]</code> (peggior risultato)</td>
+<td><span class="math-inline">\(\approx 1.96\text{ s}\)</span></td>
+<td><span class="math-inline">\(1.00\times\)</span> (baseline)</td>
+</tr>
+<tr>
+<td><code>[128, 512, 32]</code> (miglior risultato)</td>
+<td><span class="math-inline">\(\approx 0.54\text{ s}\)</span></td>
+<td><strong><span class="math-inline">\(\approx 3.63\times\)</span></strong></td>
+</tr>
+</tbody>
+</table>
+<figure><img src="images/01_mem_p044.png" alt="Benchmark Loop Tiling su Apple M2" /><figcaption>Benchmark Loop Tiling su Apple M2</figcaption></figure>
+<blockquote>
+<p><strong>Osservazione conclusiva:</strong> il <em>loop tiling</em> rende l'accesso ai dati molto più <em>cache-friendly</em>, ma la cache è solo uno degli aspetti da considerare nei sistemi accelerati. Ad esempio, in presenza di unità <strong>SIMD</strong>, la disposizione per colonne dei dati nella matrice <code>B</code> non è comunque ottimale per il caricamento vettoriale (dove spesso conviene trasporre o impacchettare <code>B</code> in memoria).</p>
+</blockquote>
+<hr />
+<h1 id="parte-2-principles-of-image-acquisition-and-3d-sensing">Parte 2 — Principles of Image Acquisition and 3D Sensing</h1>
+<p><em>(Riferimento: <code>1.2 - Principles of image acquisition and 3D sensing.pdf</code>, 30 slide)</em></p>
+<h2 id="21-introduzione-telecamere-e-pixel">2.1 Introduzione, telecamere e pixel</h2>
+<p>Le telecamere sono dispositivi di acquisizione (<em>sensing</em>) ubiquitari, impiegati in moltissimi campi applicativi come <strong>robotica</strong>, <strong>realtà aumentata (AR)</strong> e <strong>guida autonoma</strong>. L'elaborazione massiva richiesta dagli algoritmi di visione artificiale e dalle reti neurali necessita quasi sempre di <strong>tecniche di calcolo parallelo</strong>, un requisito ulteriormente aggravato al crescere del <strong>frame rate</strong> (numero di immagini acquisite al secondo, ad esempio <strong>30+ FPS</strong>).</p>
+<h3 id="funzionamento-di-una-telecamera">Funzionamento di una telecamera</h3>
+<p>Una telecamera agisce essenzialmente come un <strong>convertitore analogico-digitale</strong> tra la scena reale (analogica) e l'immagine digitale:</p>
+<ul>
+<li>Attraverso una <strong>lente</strong>, raccoglie la luce emessa o riflessa da ogni punto della scena e la concentra su una griglia di minuscole aree fotosensibili (<strong>pixel</strong>) presenti su un piccolo sensore d'immagine (ad esempio, il sensore <strong>Aptina/ON da 1/3"</strong> ha una diagonale di appena <strong><span class="math-inline">\(\approx 6\text{ mm}\)</span></strong>).</li>
+<li>Ogni pixel converte l'intensità luminosa ricevuta in uno o più valori discreti, tipicamente a <strong>8 bit</strong> nell'intervallo <strong><span class="math-inline">\([0, 255]\)</span></strong>.</li>
+</ul>
+<figure><img src="images/02_img_p003.png" alt="Funzionamento di una telecamera: lente e sensore" /><figcaption>Funzionamento di una telecamera: lente e sensore</figcaption></figure>
+<h3 id="immagini-e-pixel">Immagini e Pixel</h3>
+<p>Un pixel collocato alle coordinate <span class="math-inline">\((x, y)\)</span> può essere rappresentato da:</p>
+<ul>
+<li><strong>1 valore a 8 bit</strong> → immagine <strong>monocromatica / in scala di grigi (<em>monochrome / greyscale</em>)</strong>;</li>
+<li><strong>3 valori a 8 bit</strong> → immagine <strong>a colori (<em>color / RGB</em>)</strong>;</li>
+<li>
+<p><strong>più di 3 valori a 8 bit</strong> → immagine <strong>multispettrale (<em>multi-spectral</em>)</strong>.</p>
+</li>
+<li>
+<p>Riferimento immagine della slide 4: https://www.pexels.com/photo/red-panda-perching-on-tree-during-daytime-146102/</p>
+</li>
+</ul>
+<figure><img src="images/02_img_p004.png" alt="Immagine e composizione dei pixel" /><figcaption>Immagine e composizione dei pixel</figcaption></figure>
+<hr />
+<h2 id="22-rolling-shutter-vs-global-shutter">2.2 Rolling Shutter vs Global Shutter</h2>
+<p>La fase di acquisizione dei pixel di un frame può avvenire secondo due tecnologie distinte:</p>
+<table>
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th>Modalità di acquisizione</th>
+<th>Effetti su scene dinamiche</th>
+<th>Diffusione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rolling Shutter</strong></td>
+<td>Progressiva, riga per riga, dal pixel in alto a sinistra (<span class="math-inline">\(t_0\)</span>) a quello in basso a destra (<span class="math-inline">\(t_0 + \Delta\)</span>)</td>
+<td>Genera <strong>artefatti geometrici</strong> (es. deformazione delle pale di un ventilatore) in presenza di oggetti in movimento o di <em>ego-motion</em> della camera</td>
+<td>Meno diffusa oggi ma ancora utilizzata (soprattutto in sensori economici/consumer)</td>
+</tr>
+<tr>
+<td><strong>Global Shutter</strong></td>
+<td><strong>Simultanea</strong> per tutti i pixel del sensore nello stesso istante</td>
+<td>Nessuna distorsione geometrica dovuta a differenze temporali di esposizione tra righe</td>
+<td>Oggi è lo standard <strong>mainstream</strong> (specie in robotica e visione industriale)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Fonte di riferimento della slide 5: https://www.flir.com/</li>
+</ul>
+<figure><img src="images/02_img_p005.png" alt="Rolling Shutter vs Global Shutter" /><figcaption>Rolling Shutter vs Global Shutter</figcaption></figure>
+<hr />
+<h2 id="23-spettro-elettromagnetico-percezione-del-colore-e-tipologie-di-sensori">2.3 Spettro elettromagnetico, percezione del colore e tipologie di sensori</h2>
+<h3 id="lo-spettro-visibile">Lo spettro visibile</h3>
+<p>I segnali elettromagnetici coprono uno spettro amplissimo (onde radio, microonde, infrarosso, luce visibile, ultravioletto, raggi X, raggi gamma). Tuttavia, l'occhio umano percepisce solo una minuscola porzione chiamata <strong>spettro visibile</strong>, compresa tra <strong>400 nm e 700 nm</strong> (dal violetto a ~400 nm, blu ~450 nm, ciano ~475 nm, verde ~550 nm, giallo ~580 nm, arancione ~600 nm, fino al rosso ~700 nm).</p>
+<figure><img src="images/02_img_p006.png" alt="Spettro elettromagnetico e luce visibile" /><figcaption>Spettro elettromagnetico e luce visibile</figcaption></figure>
+<h3 id="percezione-del-colore">Percezione del colore</h3>
+<p>Il colore percepito dall'occhio umano corrisponde esclusivamente alla componente dello spettro visibile <strong>riflessa</strong> da uno specifico materiale (ad esempio il rosso per una mela, il verde per una foglia), mentre le altre lunghezze d'onda vengono assorbite.</p>
+<figure><img src="images/02_img_p007.png" alt="Percezione del colore nello spettro visibile" /><figcaption>Percezione del colore nello spettro visibile</figcaption></figure>
+<h3 id="formazione-di-immagini-greyscale-color-e-multispectral">Formazione di immagini Greyscale, Color e Multispectral</h3>
+<p>I sensori di immagine possono raccogliere:</p>
+<ul>
+<li><strong>Tutte le componenti luminose</strong> dello spettro visibile insieme → immagini <strong>greyscale / monochrome</strong>;</li>
+<li><strong>3 bande spettrali (R, G, B)</strong> → immagini <strong>a colori</strong>;</li>
+<li>
+<p><strong>4 o più bande spettrali</strong> → dispositivi <strong>multispettrali</strong>, capaci di estrarre molta più informazione dalla scena rispetto a una normale camera RGB. Sono molto utili in campi come <strong>agricoltura di precisione</strong>, <strong>medical imaging</strong> e <strong>controllo/ispezione di qualità</strong>.</p>
+</li>
+<li>
+<p>Risorsa di riferimento della slide 8: http://digital.ni.com/public.nsf/allkb/8AAAE9435D30CEB886256F80007A39AD</p>
+</li>
+</ul>
+<hr />
+<h2 id="24-filtro-di-bayer-debayering-demosaicing-ed-esercizio-svolto">2.4 Filtro di Bayer, deBayering (demosaicing) ed esercizio svolto</h2>
+<h3 id="il-filtro-di-bayer-bayer-filter">Il filtro di Bayer (<em>Bayer Filter</em>)</h3>
+<p>Anziché impiegare tre sensori separati (uno per ciascuna banda R, G, B, soluzione costosa e ingombrante), nella maggior parte delle telecamere a colori si utilizza <strong>un singolo sensore d'immagine</strong> dotato di <strong>microlenti</strong> e di un mosaico ciclico di filtri colore <strong>Rosso (R), Verde (G) e Blu (B)</strong> noto come <strong>filtro di Bayer</strong> (pattern <span class="math-inline">\(2 \times 2\)</span> con due filtri verdi — per rispecchiare la maggiore sensibilità dell'occhio umano al verde — uno rosso e uno blu).</p>
+<p>Conseguenza fondamentale:</p>
+<ul>
+<li>Ogni singolo pixel misura fisicamente <strong>una sola componente cromatica</strong> (R, G oppure B).</li>
+<li>Le altre <strong>2 componenti su 3</strong> vengono sempre ricostruite tramite <strong>interpolazione</strong> dei pixel adiacenti secondo uno schema ciclico, operazione chiamata <strong>deBayering</strong> (o <em>demosaicing</em>).</li>
+<li>Di conseguenza, il colore ottenuto ha un'<strong>accuratezza ridotta</strong> rispetto a una misura diretta.</li>
+</ul>
+<figure><img src="images/02_img_p010.png" alt="Filtro di Bayer su singolo sensore" /><figcaption>Filtro di Bayer su singolo sensore</figcaption></figure>
+<h3 id="i-tre-schemi-ricorrenti-di-debayering">I tre schemi ricorrenti di deBayering</h3>
+<p>Per ricostruire la terna <code>[R, G, B]</code> di ciascun pixel si applicano tre schemi di interpolazione a seconda del colore effettivamente misurato nel pixel centrale:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo di pixel nel mosaico Bayer</th>
+<th>Componente misurata direttamente</th>
+<th>Componenti interpolate dai vicini</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pixel R</strong></td>
+<td><code>R</code> (valore diretto del pixel)</td>
+<td><code>G</code> = media dei <strong>4 vicini ortogonali</strong> (su, giù, sx, dx); <code>B</code> = media dei <strong>4 vicini diagonali</strong></td>
+</tr>
+<tr>
+<td><strong>Pixel G</strong></td>
+<td><code>G</code> (valore diretto del pixel)</td>
+<td><code>R</code> = media dei <strong>2 vicini</strong> (verticali o orizzontali a seconda della riga); <code>B</code> = media degli altri <strong>2 vicini</strong> (orizzontali o verticali)</td>
+</tr>
+<tr>
+<td><strong>Pixel B</strong></td>
+<td><code>B</code> (valore diretto del pixel)</td>
+<td><code>G</code> = media dei <strong>4 vicini ortogonali</strong> (su, giù, sx, dx); <code>R</code> = media dei <strong>4 vicini diagonali</strong></td>
+</tr>
+</tbody>
+</table>
+<figure><img src="images/02_img_p012.png" alt="I tre schemi di interpolazione del deBayering" /><figcaption>I tre schemi di interpolazione del deBayering</figcaption></figure>
+<h3 id="esempio-reale-immagini-raw-del-rover-nasa-perseverance-su-marte">Esempio reale: immagini raw del rover NASA Perseverance su Marte</h3>
+<p>Le immagini raw acquisite dal rover <strong>NASA Perseverance</strong> su Marte mostrano chiaramente, ingrandendo l'immagine prima del demosaicing, il tipico pattern a scacchiera del filtro di Bayer.</p>
+<ul>
+<li>Archivio immagini NASA citato nelle slide: https://mars.nasa.gov/mars2020/multimedia/raw-images/</li>
+</ul>
+<figure><img src="images/02_img_p014.png" alt="Zoom su immagine raw con pattern Bayer di NASA Perseverance" /><figcaption>Zoom su immagine raw con pattern Bayer di NASA Perseverance</figcaption></figure>
+<h3 id="telecamera-a-colori-o-monocromatica">Telecamera a colori o monocromatica?</h3>
+<ul>
+<li><strong>A colori:</strong> indispensabile quando l'informazione cromatica è discriminante (es. selezione e smistamento di frutta o verdura in base al grado di maturazione).</li>
+<li><strong>Monocromatica:</strong> poiché nelle camere a colori 2 canali su 3 sono interpolati (riducendo nitidezza e accuratezza geometrica), in applicazioni di <strong>metrologia</strong> (misure di precisione su componenti meccanici, ispezione industriale) una <strong>camera monocromatica</strong> rappresenta spesso la scelta più appropriata.</li>
+</ul>
+<hr />
+<h3 id="esercizio-svolto-debayering-con-soli-interi-e-operazioni-aritmeticologiche-slide-16">Esercizio svolto: DeBayering con soli interi e operazioni aritmetico/logiche (slide 16)</h3>
+<p><strong>Traccia:</strong> <em>Descrivere come eseguire il deBayering (demosaicing) utilizzando solo dati interi e operazioni aritmetico/logiche. A tale scopo, è necessario calcolare la media di due o quattro pixel, ciascuno nell'intervallo <span class="math-inline">\([0, 255]\)</span>:</em></p>
+<ul>
+<li><em>i) due pixel: <code>67, 188</code></em></li>
+<li><em>ii) quattro pixel: <code>67, 188, 245, 177</code></em></li>
+</ul>
+<p><strong>Soluzione dettagliata:</strong></p>
+<p>Poiché la divisione intera per una potenza di 2 (<span class="math-inline">\(2^k\)</span>) corrisponde a uno <strong>shift logico a destra di <span class="math-inline">\(k\)</span> bit (<code>&gt;&gt; k</code>)</strong>, possiamo calcolare la media senza mai usare divisioni costose né numeri in virgola mobile, prestando però attenzione alla <strong>dimensione dei registri</strong> (per evitare overflow durante la somma) e all'<strong>arrotondamento</strong>.</p>
+<ol>
+<li>
+<p><strong>Caso i) Media di 2 pixel (<code>67</code> e <code>188</code>):</strong></p>
+<ul>
+<li>La somma massima di due byte unsigned è <span class="math-inline">\(255 + 255 = 510\)</span>, che richiede <strong>9 bit</strong> (quindi in C/hardware usiamo un intero a 16 bit, es. <code>uint16_t</code>).</li>
+<li>Somma: <span class="math-inline">\(67 + 188 = 255 = \texttt{0000\,0000\,1111\,1111}_2\)</span>.</li>
+<li><strong>Senza arrotondamento (troncamento):</strong> <code>(67 + 188) &gt;&gt; 1 = 255 &gt;&gt; 1 = 127</code> (valore esatto: <span class="math-inline">\(127.5\)</span>).</li>
+<li><strong>Con arrotondamento al più vicino (consigliato):</strong> si somma <code>1</code> (<span class="math-inline">\(= 2^{1-1}\)</span>) prima dello shift:<br />
+<code>(67 + 188 + 1) &gt;&gt; 1 = 256 &gt;&gt; 1 = 128</code>.</li>
+<li><em>(Nota: nelle istruzioni SIMD SSE, l'istruzione <code>_mm_avg_epu8(a, b)</code> calcola esattamente <code>(a + b + 1) &gt;&gt; 1</code> in un singolo ciclo senza overflow!)</em></li>
+</ul>
+</li>
+<li>
+<p><strong>Caso ii) Media di 4 pixel (<code>67</code>, <code>188</code>, <code>245</code>, <code>177</code>):</strong></p>
+<ul>
+<li>La somma massima di quattro byte unsigned è <span class="math-inline">\(4 \times 255 = 1020\)</span>, che richiede <strong>10 bit</strong> (anche qui basta un <code>uint16_t</code>).</li>
+<li>Somma: <span class="math-inline">\(67 + 188 + 245 + 177 = 677 = \texttt{0000\,0010\,1010\,0101}_2\)</span>.</li>
+<li><strong>Senza arrotondamento (troncamento):</strong> <code>(67 + 188 + 245 + 177) &gt;&gt; 2 = 677 &gt;&gt; 2 = 169</code> (valore esatto: <span class="math-inline">\(677 / 4 = 169.25\)</span>).</li>
+<li><strong>Con arrotondamento al più vicino:</strong> si somma <code>2</code> (<span class="math-inline">\(= 2^{2-1}\)</span>) prima dello shift:<br />
+<code>(67 + 188 + 245 + 177 + 2) &gt;&gt; 2 = 679 &gt;&gt; 2 = 169</code> (poiché <span class="math-inline">\(0.25 &lt; 0.5\)</span>, arrotonda comunque a <code>169</code>).</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="25-event-cameras">2.5 Event Cameras</h2>
+<p>Negli ultimi anni le <strong>event cameras</strong> (camere neuromorfiche / a eventi) si sono affermate come un nuovo paradigma di acquisizione visiva:</p>
+<ul>
+<li>Anziché acquisire frame completi a intervalli fissi, ogni pixel cattura in modo asincrono e continuo le <strong>variazioni di luminosità</strong> nella scena.</li>
+<li>Il flusso di output (<em>event stream</em>) consiste in un'informazione binaria per ciascun evento <span class="math-inline">\((x, y, t, p)\)</span>: <strong>incremento</strong> o <strong>decremento</strong> di luminosità (spesso visualizzati in rosso e blu).</li>
+<li>Video dimostrativo del confronto tra camera convenzionale e event camera (disco rotante): https://www.youtube.com/watch?v=LauQ6LWTkxM&amp;t=30s</li>
+<li>Tutorial di riferimento (D. Scaramuzza, UZH): https://rpg.ifi.uzh.ch/docs/scaramuzza/2019.07.11_Scaramuzza_Event_Cameras_Tutorial.pdf</li>
+</ul>
+<figure><img src="images/02_img_p018.png" alt="Confronto tra camera convenzionale ed event camera" /><figcaption>Confronto tra camera convenzionale ed event camera</figcaption></figure>
+<h3 id="vantaggi-e-vincoli-rispetto-alle-telecamere-convenzionali">Vantaggi e vincoli rispetto alle telecamere convenzionali</h3>
+<table>
+<thead>
+<tr>
+<th>Aspetto</th>
+<th>Event Camera</th>
+<th>Telecamera convenzionale (frame-based)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Risoluzione temporale</td>
+<td>Al <strong>microsecondo</strong> (latenza bassissima)</td>
+<td>Limitata dal frame rate (es. 30–120 FPS, decine di ms)</td>
+</tr>
+<tr>
+<td>Motion blur</td>
+<td><strong>Assente</strong> (non integra su un tempo di esposizione fisso)</td>
+<td>Presente con oggetti veloci o camera in movimento</td>
+</tr>
+<tr>
+<td>Dynamic range</td>
+<td><strong>Molto più elevato</strong></td>
+<td>Più limitato (rischio saturazione / sottoesposizione)</td>
+</tr>
+<tr>
+<td>Consumo energetico</td>
+<td><strong>Basso consumo</strong></td>
+<td>Più elevato (acquisisce anche pixel statici ridondanti)</td>
+</tr>
+<tr>
+<td>Densità dei dati</td>
+<td>Dati <strong>sparsi</strong> (solo dove cambia la luminosità)</td>
+<td>Dati <strong>densi</strong> (ogni pixel ha un valore ad ogni frame)</td>
+</tr>
+<tr>
+<td>Elaborazione</td>
+<td>Metodi <em>learning-based</em> abilitano <em>depth perception</em> e <em>pose estimation</em> al microsecondo, ma con <strong>vincoli di sparsità dei dati</strong> e <strong>requisiti computazionali</strong> specifici</td>
+<td>Ampio ecosistema consolidato di algoritmi e reti neurali</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="26-3d-sensing-stereo-vision-active-stereo-triangulation-e-time-of-flight-tof">2.6 3D Sensing: Stereo Vision, Active Stereo Triangulation e Time-of-Flight (ToF)</h2>
+<p>Il <strong>3D sensing</strong> ha l'obiettivo di inferire la <strong>geometria tridimensionale</strong> della scena osservata per ottenere una <strong>point cloud</strong> (nuvola di punti 3D). È una tecnologia cardine per la <strong>navigazione autonoma</strong> (es. https://waymo.com/), la <strong>realtà aumentata</strong> e la <strong>robotica</strong>.</p>
+<figure><img src="images/02_img_p022.png" alt="3D sensing con telecamere e point cloud" /><figcaption>3D sensing con telecamere e point cloud</figcaption></figure>
+<h3 id="1-visione-stereoscopica-stereo-vision">1. Visione Stereoscopica (<em>Stereo Vision</em>)</h3>
+<p>Le telecamere standard/RGB (ed anche le event cameras) consentono la ricostruzione 3D tramite strategie come la <strong>stereo vision</strong> o la <em>monocular depth perception</em> (impiegata ad esempio anche sui rover su Marte).</p>
+<p>Nella <strong>stereo vision</strong>:</p>
+<ol>
+<li>Due telecamere osservano la stessa scena da due punti di vista separati da una distanza nota (<em>baseline</em> <span class="math-inline">\(b\)</span>).</li>
+<li>Si cercano le <strong>corrispondenze</strong> tra i punti dell'immagine sinistra e dell'immagine destra; la differenza di posizione orizzontale è la <strong>disparità</strong> <span class="math-inline">\(d\)</span>.</li>
+<li>Dall'insieme delle disparità si costruisce la <strong>disparity map</strong>, dalla quale si ricava direttamente la <strong>point cloud</strong> 3D.</li>
+</ol>
+<figure><img src="images/02_img_p024.png" alt="Stereo vision: disparity map e ricostruzione 3D" /><figcaption>Stereo vision: disparity map e ricostruzione 3D</figcaption></figure>
+<h3 id="2-active-stereo-triangulation">2. Active Stereo Triangulation</h3>
+<p>Per superare le difficoltà di trovare corrispondenze su superfici prive di texture, si può sostituire una delle due camere con un emettitore ottico attivo (es. un <strong>emettitore laser</strong> o un proiettore di pattern IR noto) a distanza di <em>baseline</em> <span class="math-inline">\(b\)</span> dalla telecamera.</p>
+<p>La profondità <span class="math-inline">\(Z\)</span> di un punto della scena si calcola per <strong>triangolazione</strong> come:</p>
+<p><div class="math-display">\[Z = \frac{b \cdot f}{d}\]</div></p>
+<p>dove:</p>
+<ul>
+<li><span class="math-inline">\(b\)</span> è la <strong>baseline</strong> (distanza tra emettitore e telecamera);</li>
+<li><span class="math-inline">\(f\)</span> è la <strong>lunghezza focale</strong> (<em>focal length</em>) della telecamera;</li>
+<li><span class="math-inline">\(d\)</span> è la <strong>disparità</strong> misurata sul sensore.</li>
+</ul>
+<figure><img src="images/02_img_p025.png" alt="Active stereo triangulation: geometria e formula" /><figcaption>Active stereo triangulation: geometria e formula</figcaption></figure>
+<h4 id="applicazioni-notevoli-di-active-stereo">Applicazioni notevoli di Active Stereo</h4>
+<ul>
+<li><strong>Microsoft Kinect 1:</strong> proietta sulla scena un <strong>pattern 2D infrarosso noto</strong> (punti pseudo-casuali); la telecamera IR osserva la deformazione del pattern e calcola la profondità per triangolazione.</li>
+<li><strong>Robot aspirapolvere:</strong> utilizzano moduli di active stereo per mappare gli ambienti domestici ed evitare ostacoli.</li>
+<li><strong>Apple Face ID / Face unlock:</strong> si basa sullo stesso principio tecnologico del Kinect 1, proiettando una griglia di punti infrarossi sul volto per ricavarne una mappa di profondità / point cloud 3D accurata e robusta ai tentativi di spoofing con foto 2D.</li>
+</ul>
+<figure><img src="images/02_img_p026.png" alt="Microsoft Kinect 1: proiezione pattern 2D" /><figcaption>Microsoft Kinect 1: proiezione pattern 2D</figcaption></figure>
+<figure><img src="images/02_img_p028.png" alt="Apple Face ID basato su active stereo" /><figcaption>Apple Face ID basato su active stereo</figcaption></figure>
+<h3 id="3-sensori-di-profondita-attivi-e-principio-time-of-flight-tof">3. Sensori di profondità attivi e principio Time-of-Flight (ToF)</h3>
+<p>Sebbene le telecamere siano economiche e ad alta risoluzione, presentano alcune limitazioni (dipendenza da illuminazione, baseline, calcolo delle corrispondenze). La geometria 3D può essere acquisita anche tramite <strong>sensori dedicati</strong>, come i <strong>LiDAR</strong> (es. integrati su iPhone — https://apple.com/ — o sui veicoli autonomi Waymo — https://waymo.com/), la maggior parte dei quali si basa sul principio del <strong>Time-of-Flight (ToF)</strong>.</p>
+<ul>
+<li>La velocità della luce nel vuoto/aria è circa <strong><span class="math-inline">\(v = c \approx 300\,000\text{ km/s} = 3 \times 10^8\text{ m/s}\)</span></strong> <em>(nota: la slide 30 riporta il refuso "300000 m/s" al posto di "300000 km/s"; il tempo indicato subito dopo, <strong><span class="math-inline">\(\approx 3.34\text{ ns}\)</span> per percorrere 1 metro</strong>, conferma esattamente <span class="math-inline">\(3 \times 10^8\text{ m/s}\)</span>, poiché <span class="math-inline">\(1 / (2.9979 \times 10^8) \approx 3.3356\text{ ns}\)</span>!)</em>.</li>
+<li>Misurando tramite un clock ad altissima precisione il tempo di volo impiegato da un impulso (es. un impulso laser emesso da un <strong>emettitore</strong> e rilevato da un <strong>ricevitore</strong> dopo il rimbalzo sull'oggetto), si stima la distanza:</li>
+</ul>
+<p><div class="math-display">\[Z = v \cdot t\]</div></p>
+<p>dove <span class="math-inline">\(t\)</span> (come indicato nello schema della slide 30, che riporta <span class="math-inline">\(t\)</span> sul percorso di andata e <span class="math-inline">\(t\)</span> sul percorso di ritorno) è il <strong>tempo di sola andata</strong>, pari a metà del tempo totale di andata e ritorno misurato (<span class="math-inline">\(t = t_{\text{round-trip}} / 2\)</span>).</p>
+<figure><img src="images/02_img_p030.png" alt="Principio Time-of-Flight e LiDAR" /><figcaption>Principio Time-of-Flight e LiDAR</figcaption></figure>
+<hr />
+<h1 id="parte-3-field-programmable-gate-array-fpga">Parte 3 — Field Programmable Gate Array (FPGA)</h1>
+<p><em>(Riferimento: <code>1.3 - Field Programmable Gate Array (FPGA).pdf</code>, 64 slide)</em></p>
+<h2 id="31-introduzione-ed-evoluzione-storica-delle-fpga">3.1 Introduzione ed evoluzione storica delle FPGA</h2>
+<p>I sistemi di elaborazione convenzionali (<strong>CPU</strong> e <strong>GPU</strong>) offrono al programmatore un'<strong>architettura hardware fissa</strong> che viene utilizzata scrivendo software. Al contrario, nei dispositivi <strong>FPGA (<em>Field Programmable Gate Array</em>)</strong>, <strong>l'architettura di elaborazione stessa è definita dal progettista via software</strong> in base alle specifiche esigenze del problema.</p>
+<p>Questa differenza sostanziale comporta un maggiore impegno iniziale (progettazione dell'architettura hardware ed eventuale sviluppo software), ma consente di realizzare piattaforme su misura con <strong>significativi vantaggi in termini di prestazioni e consumi energetici</strong>. Tutte le fasi di sviluppo si svolgono al calcolatore tramite linguaggi dedicati (<strong>HDL</strong> come VHDL/Verilog) o linguaggi ad alto livello (<strong>C/C++ con HLS</strong>) e compilatori che generano la descrizione dell'hardware.</p>
+<h3 id="evoluzione-storica-slide-3">Evoluzione storica (slide 3)</h3>
+<p>Le FPGA rappresentano l'evoluzione dei primi dispositivi elettronici integrati:</p>
+<table>
+<thead>
+<tr>
+<th>Decennio</th>
+<th>Generazione tecnologica</th>
+<th>Caratteristiche principali</th>
+<th>Esempi storici</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1970s</strong></td>
+<td>Logica discreta e SSI/MSI/LSI</td>
+<td>Porte logiche, flip-flop, contatori, memorie discrete</td>
+<td>74LS00 (NAND), 74LS74 (Flip-Flop)</td>
+</tr>
+<tr>
+<td><strong>1980s</strong></td>
+<td>Dispositivi programmabili</td>
+<td>PROM, EPROM, PAL, PLA, PLD</td>
+<td>Intel 2716 EPROM (1977), Lattice ispLSI PLD (anni '80)</td>
+</tr>
+<tr>
+<td><strong>1990s</strong></td>
+<td>CPLD e prime FPGA</td>
+<td>Prime architetture riconfigurabili complesse</td>
+<td>Xilinx XC9500 (CPLD, 1995), Altera FLEX 10K (FPGA, 1996)</td>
+</tr>
+<tr>
+<td><strong>2000s</strong></td>
+<td>FPGA a elevata integrazione</td>
+<td>Milioni di porte equivalenti, moduli DSP dedicati, Block RAM</td>
+<td>Xilinx Virtex-4 (2004), Altera Stratix II (2005)</td>
+</tr>
+<tr>
+<td><strong>2010s</strong></td>
+<td>FPGA moderne</td>
+<td>Transceiver seriali ad alta velocità, ampie risorse memoria e DSP</td>
+<td>Xilinx Kintex-7 (2012), Intel/Altera Arria 10 (2014)</td>
+</tr>
+<tr>
+<td><strong>2020s</strong></td>
+<td>FPGA di ultima generazione</td>
+<td>Accelerazione AI/ML, high-speed I/O (<span class="math-inline">\(\ge 112\text{G}\)</span>), HBM, architettura chiplet</td>
+<td>Xilinx Versal ACAP (2020), Intel Agilex (2021)</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="images/03_fpga_p003.png" alt="Evoluzione storica delle FPGA" /><figcaption>Evoluzione storica delle FPGA</figcaption></figure>
+<h3 id="caratteristiche-distintive-delle-fpga">Caratteristiche distintive delle FPGA</h3>
+<ul>
+<li>Composte da <strong>CLB (<em>Configurable Logic Blocks</em>)</strong> interconnessi, programmabili e <strong>riprogrammabili sul campo</strong> (teoricamente "infinite" volte).</li>
+<li>Relativamente poco costose (nelle fasce entry-level), con <strong>rapido time-to-market</strong>.</li>
+<li>Supportate da linguaggi <strong>HDL</strong> (VHDL, Verilog) e <strong>HLS</strong> (C/C++).</li>
+<li>Ideali per <strong>prototipazione rapida</strong> (anche per lo sviluppo e il testing di nuove CPU) e per <strong>dispositivi a basso consumo</strong>.</li>
+<li>Offrono un <strong>elevato livello di astrazione</strong>: permettono di implementare in hardware non solo reti logiche tradizionali, ma interi <strong>algoritmi</strong>, descrivendone il comportamento anziché la struttura a livello di porte.</li>
+</ul>
+<hr />
+<h2 id="32-architettura-interna-clb-slice-logic-cell-lut-bram-dsp-e-io">3.2 Architettura interna: CLB, Slice, Logic Cell, LUT, BRAM, DSP e I/O</h2>
+<p>Una FPGA integra sul silicio diversi moduli specializzati:</p>
+<ul>
+<li>Un numero molto elevato di <strong>CLB (<em>Configurable Logic Blocks</em>)</strong>;</li>
+<li>Memoria RAM interna distribuita in blocchi: <strong>Block RAM (BRAM)</strong>;</li>
+<li><strong>Blocchi di I/O</strong> lungo il perimetro del chip;</li>
+<li>Moduli aritmetici dedicati: <strong>sommatori e moltiplicatori / DSP</strong>;</li>
+<li>Una fitta rete di <strong>interconnessioni programmabili</strong>.</li>
+</ul>
+<figure><img src="images/03_fpga_p006.png" alt="Moduli principali interni di una FPGA" /><figcaption>Moduli principali interni di una FPGA</figcaption></figure>
+<h3 id="gerarchia-dei-clb-logic-cell-slice-clb">Gerarchia dei CLB: Logic Cell → Slice → CLB</h3>
+<ol>
+<li><strong>Logic Cell (LC) — l'elemento base (slide 9):</strong><ul>
+<li><strong>LUT (<em>Look-Up Table</em>):</strong> una rete combinatoria completamente programmabile (es. ingressi <code>A, B, C, D</code> → uscita <code>LUT_OUT</code>). Può anche essere configurata come <strong>shift-register</strong> oppure come piccola memoria (<strong>distributed RAM</strong>).</li>
+<li><strong>Flip-Flop D (FFD):</strong> dotato di segnali <code>SET</code>, <code>RES</code>, <code>CLK</code> per memorizzare lo stato (logica sequenziale).</li>
+<li><strong>MUX:</strong> controllato dal segnale di configurazione <code>SEL</code>, sceglie se portare in uscita <code>OUT</code> il segnale combinatorio diretto della LUT oppure quello registrato dal FFD.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="images/03_fpga_p009.png" alt="Struttura di una Logic Cell (LC)" /><figcaption>Struttura di una Logic Cell (LC)</figcaption></figure>
+<ol start="2">
+<li><strong>Funzioni combinatorie e Look-Up Table (slide 10):</strong><ul>
+<li>Una LUT può realizzare <strong>qualsiasi funzione combinatoria</strong> di <span class="math-inline">\(n\)</span> ingressi semplicemente memorizzando i <span class="math-inline">\(2^n\)</span> bit della sua <strong>tabella di verità</strong> (e viceversa). Ad esempio, per 3 ingressi <span class="math-inline">\((A, B, C)\)</span> bastano 8 bit di configurazione per implementare una rete di porte NOT/AND/OR qualsiasi. <em>(Nota: nella tabella illustrativa della slide 10 l'ultima colonna mostra un esempio didattico di mappatura tabella → LUT).</em></li>
+</ul>
+</li>
+</ol>
+<figure><img src="images/03_fpga_p010.png" alt="Funzioni combinatorie e Look-Up Table" /><figcaption>Funzioni combinatorie e Look-Up Table</figcaption></figure>
+<ol start="3">
+<li><strong>Slice e CLB (slide 11–12):</strong><ul>
+<li>Più Logic Cell (es. <code>LC #1</code>, <code>LC #2</code>) vengono raggruppate per formare uno <strong>Slice</strong>.</li>
+<li>Più Slice (es. <code>Slice #1</code>, <code>Slice #2</code>) vengono raggruppati per formare un <strong>CLB (<em>Configurable Logic Block</em>)</strong>.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="images/03_fpga_p012.png" alt="CLB come combinazione di Slice e Logic Cell" /><figcaption>CLB come combinazione di Slice e Logic Cell</figcaption></figure>
+<h3 id="connessioni-programmabili-e-moduli-addizionali">Connessioni programmabili e moduli addizionali</h3>
+<ul>
+<li><strong>Routing e ritardi (slide 13):</strong> le interconnessioni configurabili tra i CLB sono molto numerose ma <strong>non infinite</strong>; possono sorgere problemi di <em>routing</em> e differenze nei ritardi di propagazione tra percorsi corti e percorsi lunghi attraverso il chip.</li>
+<li><strong>Moduli addizionali (slide 14):</strong> tra le colonne di CLB sono intercalate colonne di <strong>Block RAM (BRAM)</strong> e di <strong>moltiplicatori / DSP</strong>.</li>
+</ul>
+<figure><img src="images/03_fpga_p014.png" alt="CLB, interconnessioni, BRAM e DSP" /><figcaption>CLB, interconnessioni, BRAM e DSP</figcaption></figure>
+<h3 id="block-ram-bram">Block RAM (BRAM)</h3>
+<ul>
+<li>Piccole memorie interne dotate tipicamente di <strong>1 porta di lettura e 1 porta di scrittura</strong>, spesso <strong>divisibili</strong> (es. una BRAM da 36 Kb divisibile in due BRAM da 18 Kb).</li>
+<li><strong>Perché tante piccole memorie invece di una sola memoria grande?</strong> Una singola memoria condivisa avrebbe poche porte e sarebbe un collo di bottiglia; disporre di centinaia/migliaia di BRAM indipendenti consente <strong>accessi multipli simultanei in lettura e scrittura</strong>, requisito essenziale per ottenere un <strong>elevato parallelismo</strong>.</li>
+</ul>
+<h3 id="moltiplicatori-dsp-digital-signal-processor">Moltiplicatori / DSP (<em>Digital Signal Processor</em>)</h3>
+<ul>
+<li>Sebbene qualsiasi operazione aritmetica possa essere sintetizzata usando CLB, esistono blocchi hardware dedicati (<strong>DSP</strong>) per operazioni molto frequenti come <strong>Multiply-and-Add</strong> (<span class="math-inline">\(P = A \times B + \text{acc}\)</span>).</li>
+<li>Sono configurabili via software come ogni altra risorsa FPGA e risultano <strong>molto più veloci</strong> ed efficienti rispetto a logiche equivalenti costruite con CLB.</li>
+</ul>
+<figure><img src="images/03_fpga_p016.png" alt="Schema di un modulo Moltiplicatore / DSP" /><figcaption>Schema di un modulo Moltiplicatore / DSP</figcaption></figure>
+<h3 id="blocchi-di-io">Blocchi di I/O</h3>
+<ul>
+<li>Le FPGA dispongono di un altissimo numero di pin per scambiare dati con l'esterno → <strong>I/O parallelo ad altissima banda (<em>high-bandwidth</em>)</strong>.</li>
+<li>Ciascun pin è configurabile individualmente durante il progetto secondo <strong>specifiche elettriche diverse</strong> (es. standard a 3.3 V su un banco e 1.8 V su un altro), riducendo o eliminando componenti esterni come gli adattatori di livello elettrico. <em>(Nota: la slide 18 riporta il titolo "Blocchi di I/O 1/2" per refuso anziché "2/2").</em></li>
+</ul>
+<figure><img src="images/03_fpga_p017.png" alt="Blocchi di I/O configurabili" /><figcaption>Blocchi di I/O configurabili</figcaption></figure>
+<h3 id="esempio-di-soluzione-con-approccio-fpga-slide-19">Esempio di soluzione con approccio FPGA (slide 19)</h3>
+<p>Combinando e interconnettendo CLB, BRAM, DSP e I/O si possono mappare in parallelo sulla stessa FPGA tutti i sottosistemi di un'applicazione complessa — ad esempio il controllo di un <strong>braccio robotico</strong> con moduli hardware dedicati e concorrenti per <em>Trajectory generation</em>, <em>Motor control (PWM)</em>, <em>Sensor processing</em>, <em>Safety &amp; I/O</em> e <em>Communication</em>.</p>
+<figure><img src="images/03_fpga_p019.png" alt="Esempio di controllo braccio robotico su FPGA" /><figcaption>Esempio di controllo braccio robotico su FPGA</figcaption></figure>
+<hr />
+<h2 id="33-tecnologie-di-configurazione-e-confronto-tra-famiglie-commerciali">3.3 Tecnologie di configurazione e confronto tra famiglie commerciali</h2>
+<p>I produttori di FPGA si differenziano principalmente per la <strong>struttura dei CLB</strong> e per la <strong>tecnologia utilizzata per memorizzare la configurazione delle connessioni e delle LUT</strong> (slide 7–8):</p>
+<table>
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th>Meccanismo di programmazione</th>
+<th>Riconfigurabile</th>
+<th>Volatile</th>
+<th>Uso tipico</th>
+<th>Vantaggio principale</th>
+<th>Svantaggio principale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fusibili (Antifuse)</strong></td>
+<td>Programmazione ad alta tensione che crea un collegamento permanente</td>
+<td>No</td>
+<td>No</td>
+<td>Applicazioni ad alta affidabilità (spazio, militare)</td>
+<td>Molto robusta (immune a radiazioni/disturbi)</td>
+<td>Non riconfigurabile</td>
+</tr>
+<tr>
+<td><strong>Memorie Flash</strong></td>
+<td>Scrittura in celle Flash (interne o esterne)</td>
+<td>Sì (più volte)</td>
+<td>No</td>
+<td>FPGA a basso/medio costo e generiche</td>
+<td>Mantiene la configurazione all'accensione (<em>instant-on</em>)</td>
+<td>Numero limitato di cicli di riscrittura (comunque sufficienti per uso tipico)</td>
+</tr>
+<tr>
+<td><strong>Memorie SRAM</strong></td>
+<td>Caricamento della configurazione in celle SRAM interne</td>
+<td>Sì (illimitatamente)</td>
+<td>Sì (persa allo spegnimento)</td>
+<td>FPGA ad alte prestazioni</td>
+<td>Riconfigurazione molto veloce e illimitata</td>
+<td>Richiede il caricamento della configurazione (da memoria esterna) ad ogni accensione</td>
+</tr>
+</tbody>
+</table>
+<h3 id="esempio-1-fpga-low-cost-2010-xilinx-spartan-6-slide-20">Esempio 1: FPGA low-cost (2010) — Xilinx Spartan-6 (slide 20)</h3>
+<table>
+<thead>
+<tr>
+<th>Risorsa</th>
+<th>XC6SLX4</th>
+<th>XC6SLX9</th>
+<th>XC6SLX16</th>
+<th>XC6SLX45</th>
+<th>XC6SLX75</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLB LUT</td>
+<td>3,840</td>
+<td>9,152</td>
+<td>14,579</td>
+<td>43,661</td>
+<td>74,637</td>
+</tr>
+<tr>
+<td>CLB Flip-Flop (FFD)</td>
+<td>4,800</td>
+<td>11,440</td>
+<td>38,064</td>
+<td>54,576</td>
+<td>93,296</td>
+</tr>
+<tr>
+<td>Distributed RAM</td>
+<td>75 Kb</td>
+<td>90 Kb</td>
+<td>136 Kb</td>
+<td>401 Kb</td>
+<td>692 Kb</td>
+</tr>
+<tr>
+<td>Block RAM (36 Kb)</td>
+<td>8</td>
+<td>16</td>
+<td>32</td>
+<td>58</td>
+<td>132</td>
+</tr>
+<tr>
+<td>Block RAM totale</td>
+<td>288 Kb</td>
+<td>576 Kb</td>
+<td>1.1 Mb</td>
+<td>2.1 Mb</td>
+<td>4.6 Mb</td>
+</tr>
+<tr>
+<td>DSP (18×18)</td>
+<td>8</td>
+<td>16</td>
+<td>32</td>
+<td>58</td>
+<td>132</td>
+</tr>
+</tbody>
+</table>
+<h3 id="esempio-2-fpga-low-cost-2026-amd-spartan-ultrascale-slide-21">Esempio 2: FPGA low-cost (2026) — AMD Spartan UltraScale+ (slide 21)</h3>
+<table>
+<thead>
+<tr>
+<th>Risorsa</th>
+<th>SU10P</th>
+<th>SU35P</th>
+<th>SU65P</th>
+<th>SU100P</th>
+<th>SU200P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLB LUT</td>
+<td>5,000</td>
+<td>16,320</td>
+<td>30,000</td>
+<td>46,080</td>
+<td>99,840</td>
+</tr>
+<tr>
+<td>CLB Flip-Flop (FFD)</td>
+<td>10,000</td>
+<td>32,640</td>
+<td>60,000</td>
+<td>92,160</td>
+<td>199,680</td>
+</tr>
+<tr>
+<td>Distributed RAM</td>
+<td>0.1 Mb</td>
+<td>0.2 Mb</td>
+<td>0.6 Mb</td>
+<td>0.9 Mb</td>
+<td>2.0 Mb</td>
+</tr>
+<tr>
+<td>Block RAM (36 Kb)</td>
+<td>48</td>
+<td>48</td>
+<td>108</td>
+<td>144</td>
+<td>192</td>
+</tr>
+<tr>
+<td>Block RAM totale</td>
+<td>1.7 Mb</td>
+<td>1.7 Mb</td>
+<td>3.8 Mb</td>
+<td>5.1 Mb</td>
+<td>6.8 Mb</td>
+</tr>
+<tr>
+<td>DSP (27×18)</td>
+<td>24</td>
+<td>48</td>
+<td>144</td>
+<td>144</td>
+<td>384</td>
+</tr>
+</tbody>
+</table>
+<h3 id="esempio-3-fpga-high-end-2026-amd-virtex-ultrascale-slide-22">Esempio 3: FPGA high-end (2026) — AMD Virtex UltraScale+ (slide 22)</h3>
+<table>
+<thead>
+<tr>
+<th>Risorsa</th>
+<th>VU3P</th>
+<th>VU5P</th>
+<th>VU7P</th>
+<th>VU9P</th>
+<th>VU13P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLB LUT</td>
+<td>394k</td>
+<td>601k</td>
+<td>788k</td>
+<td>1,182k</td>
+<td>1,728k</td>
+</tr>
+<tr>
+<td>CLB Flip-Flop (FFD)</td>
+<td>788k</td>
+<td>1,201k</td>
+<td>1,576k</td>
+<td>2,364k</td>
+<td>3,456k</td>
+</tr>
+<tr>
+<td>Distributed RAM</td>
+<td>12.0 Mb</td>
+<td>18.3 Mb</td>
+<td>24.1 Mb</td>
+<td>36.1 Mb</td>
+<td>48.3 Mb</td>
+</tr>
+<tr>
+<td>Block RAM (36 Kb)</td>
+<td>890</td>
+<td>1,260</td>
+<td>1,770</td>
+<td>2,660</td>
+<td>3,310</td>
+</tr>
+<tr>
+<td>Block RAM totale</td>
+<td>25.3 Mb</td>
+<td>36.0 Mb</td>
+<td>50.6 Mb</td>
+<td>75.9 Mb</td>
+<td>94.5 Mb</td>
+</tr>
+<tr>
+<td>UltraRAM</td>
+<td>90.0 Mb</td>
+<td>132.2 Mb</td>
+<td>180.0 Mb</td>
+<td>270.0 Mb</td>
+<td>360.0 Mb</td>
+</tr>
+<tr>
+<td>DSP48E2</td>
+<td>2,280</td>
+<td>3,474</td>
+<td>4,560</td>
+<td>6,840</td>
+<td>12,288</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="34-frequenza-di-clock-data-rate-video-blanking-e-parallelismo">3.4 Frequenza di clock, data rate video, blanking e parallelismo</h2>
+<p>A causa della loro flessibilità e delle interconnessioni programmabili, le FPGA non possono raggiungere frequenze di clock superiori a <strong>qualche centinaio di MHz</strong> (contro i diversi GHz di CPU e GPU).</p>
+<p><strong>Come fanno a essere competitive?</strong> Configurando l'hardware per sfruttare al massimo il <strong>parallelismo</strong>: in tal modo ottengono prestazioni eccellenti anche a frequenze limitate, <strong>riducendo drasticamente il consumo di energia</strong>.</p>
+<h3 id="data-rate-di-telecamere-monocromatiche-8-bitpixel-30-fps-slide-25">Data rate di telecamere monocromatiche (8 bit/pixel @ 30 FPS) (slide 25)</h3>
+<table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Risoluzione</th>
+<th>Byte per frame</th>
+<th>Data rate</th>
+<th>Frequenza pixel (1 B/ciclo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VGA</strong></td>
+<td><span class="math-inline">\(640 \times 480\)</span></td>
+<td>307,200 B</td>
+<td>9.2 MB/s (0.074 Gbps)</td>
+<td>9.2 MHz (1 B ogni 108 ns)</td>
+</tr>
+<tr>
+<td><strong>HD</strong></td>
+<td><span class="math-inline">\(1280 \times 720\)</span></td>
+<td>921,600 B</td>
+<td>27.6 MB/s (0.22 Gbps)</td>
+<td>27.6 MHz (1 B ogni 36 ns)</td>
+</tr>
+<tr>
+<td><strong>Full HD</strong></td>
+<td><span class="math-inline">\(1920 \times 1080\)</span></td>
+<td>2,073,600 B</td>
+<td>62.2 MB/s (0.50 Gbps)</td>
+<td>62.2 MHz (1 B ogni 16 ns)</td>
+</tr>
+<tr>
+<td><strong>4K UHD</strong></td>
+<td><span class="math-inline">\(3840 \times 2160\)</span></td>
+<td>8,294,400 B</td>
+<td>248.8 MB/s (1.99 Gbps)</td>
+<td>248.8 MHz (1 B ogni 4.02 ns)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="blanking-e-parallelizzazione-del-flusso-pixel">Blanking e parallelizzazione del flusso pixel</h3>
+<ul>
+<li><strong>Blanking (slide 26):</strong> in un sensore video reale, il tempo totale del frame <span class="math-inline">\(T_{\text{frame}}\)</span> include sia il tempo dei pixel attivi (<em>Active pixels</em>) sia gli intervalli di <strong>blanking</strong> (usati anche per regolare il frame rate). Pertanto, durante la finestra attiva, la frequenza reale di arrivo dei pixel è <strong>ancora più alta</strong> rispetto al valore medio riportato in tabella.</li>
+<li><strong>Parallelizzazione dei pixel (slide 27):</strong> per sostenere l'aumento di risoluzione senza superare la frequenza massima della FPGA, invece di elaborare <strong>1 pixel per ciclo</strong> a frequenza <span class="math-inline">\(4f\)</span> (periodo <span class="math-inline">\(T\)</span>), si elaborano <strong>4 pixel in parallelo per ciclo</strong> con un clock a frequenza <strong><span class="math-inline">\(f\)</span></strong> (periodo <span class="math-inline">\(4T\)</span>), mantenendo invariato il <em>throughput</em> con un clock 4 volte più lento.</li>
+</ul>
+<figure><img src="images/03_fpga_p026.png" alt="Tempo frame e intervalli di Blanking" /><figcaption>Tempo frame e intervalli di Blanking</figcaption></figure>
+<figure><img src="images/03_fpga_p027.png" alt="Parallelizzazione 4 pixel per ciclo a frequenza f" /><figcaption>Parallelizzazione 4 pixel per ciclo a frequenza f</figcaption></figure>
+<hr />
+<h2 id="35-flussi-di-progettazione-hdl-hls-soft-core-cpu-soc-fpga-ed-evaluation-boards">3.5 Flussi di progettazione: HDL, HLS, Soft-core CPU, SoC FPGA ed Evaluation Boards</h2>
+<h3 id="linguaggi-hdl-vs-high-level-synthesis-hls">Linguaggi HDL vs High Level Synthesis (HLS)</h3>
+<p>Una rete logica opera in modo <strong>intrinsecamente parallelo</strong> su segnali multipli contemporanei, mentre i linguaggi di programmazione convenzionali (es. C con <code>while(1)</code>) descrivono l'esecuzione <strong>sequenziale</strong> di singole istruzioni.</p>
+<ol>
+<li><strong>HDL (<em>Hardware Description Language</em> — VHDL, Verilog):</strong><ul>
+<li>Standardizzati <strong>IEEE</strong>, modellano direttamente il <strong>parallelismo intrinseco</strong> e i <strong>ritardi</strong> dell'hardware.</li>
+<li>Usati per progettare FPGA, ASIC e processori.</li>
+<li>Livello di astrazione limitato: occorre descrivere una struttura coerente con la rete logica desiderata.</li>
+<li><strong>Flusso di sviluppo (tutto eseguito al calcolatore):</strong><ol>
+<li><em>Design Entry</em> (scrittura del codice HDL);</li>
+<li><em>Simulazione</em> (verifica funzionale tramite forme d'onda);</li>
+<li><em>Sintesi, Place &amp; Route e Mapping su FPGA</em> → generazione del <strong>bitstream</strong> (il file binario di configurazione che definisce la struttura e il comportamento della FPGA). <strong>Per una specifica FPGA, la dimensione del bitstream è sempre costante</strong>, indipendentemente da quanta logica si usa.</li>
+</ol>
+</li>
+</ul>
+</li>
+</ol>
+<figure><img src="images/03_fpga_p031.png" alt="Flusso di progettazione con linguaggi HDL" /><figcaption>Flusso di progettazione con linguaggi HDL</figcaption></figure>
+<ol start="2">
+<li><strong>HLS (<em>High Level Synthesis</em>):</strong><ul>
+<li>Basata su linguaggi convenzionali (<strong>C/C++</strong>) arricchiti da direttive (<code>#pragma</code>).</li>
+<li>Il compilatore HLS traduce la descrizione comportamentale C/C++ in codice RTL (es. VHDL/Verilog), dal quale si genera il bitstream quasi senza intervento manuale.</li>
+<li>Garantisce <strong>maggiore velocità di progettazione</strong> e più alto livello di astrazione.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="images/03_fpga_p033.png" alt="Flusso di progettazione con High Level Synthesis (HLS)" /><figcaption>Flusso di progettazione con High Level Synthesis (HLS)</figcaption></figure>
+<h3 id="multitasking-soft-core-cpu-e-soc-fpga">Multitasking, Soft-core CPU e SoC FPGA</h3>
+<ul>
+<li>Una singola FPGA non deve essere dedicata a un solo task: può ospitare contemporaneamente elaborazioni non correlate (es. <em>Image processing</em> + <em>Engine control</em>) e persino <strong>soft-core CPU</strong> (processori implementati usando i CLB della FPGA).</li>
+<li><strong>SoC FPGA (slide 35):</strong> integrano nello stesso chip un <strong>Processing System (PS)</strong> hard-core (CPU ARM Cortex, cache, periferiche UART/I2C/SPI/GPIO, timer, interrupt, DMA, controller memoria DDR, capace di eseguire un sistema operativo come Linux) e una <strong>Programmable Logic (PL)</strong> (CLB, BRAM, DSP), collegati da bus interni ad alta banda e connessi a DDR4/DDR5 esterna.</li>
+</ul>
+<figure><img src="images/03_fpga_p035.png" alt="Architettura SoC FPGA: Processing System (PS) e Programmable Logic (PL)" /><figcaption>Architettura SoC FPGA: Processing System (PS) e Programmable Logic (PL)</figcaption></figure>
+<h3 id="famiglie-commerciali-di-soc-fpga">Famiglie commerciali di SoC FPGA</h3>
+<h4 id="soc-fpga-low-cost-amd-zynq-7000-soc-slide-36">SoC FPGA low-cost: AMD Zynq-7000 SoC (slide 36)</h4>
+<table>
+<thead>
+<tr>
+<th>Risorsa</th>
+<th>Z-7007S</th>
+<th>Z-7010</th>
+<th>Z-7020</th>
+<th>Z-7030</th>
+<th>Z-7045</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU (PS)</td>
+<td>1× Cortex-A9 (667 MHz)</td>
+<td>2× Cortex-A9 (667 MHz)</td>
+<td>2× Cortex-A9 (667 MHz)</td>
+<td>2× Cortex-A9 (667 MHz)</td>
+<td>2× Cortex-A9 (667 MHz)</td>
+</tr>
+<tr>
+<td>LUT (PL)</td>
+<td>14.4k</td>
+<td>17.6k</td>
+<td>53.2k</td>
+<td>78.6k</td>
+<td>218.6k</td>
+</tr>
+<tr>
+<td>Flip-Flop (FFD)</td>
+<td>28.8k</td>
+<td>35.2k</td>
+<td>106.4k</td>
+<td>157.2k</td>
+<td>437.2k</td>
+</tr>
+<tr>
+<td>Distributed RAM</td>
+<td>0.38 Mb</td>
+<td>0.38 Mb</td>
+<td>1.11 Mb</td>
+<td>1.70 Mb</td>
+<td>4.51 Mb</td>
+</tr>
+<tr>
+<td>Block RAM (36 Kb)</td>
+<td>50 (1.8 Mb)</td>
+<td>59 (2.1 Mb)</td>
+<td>135 (4.9 Mb)</td>
+<td>260 (9.3 Mb)</td>
+<td>535 (19.2 Mb)</td>
+</tr>
+<tr>
+<td>DSP (25×18 MACC)</td>
+<td>66</td>
+<td>80</td>
+<td>220</td>
+<td>400</td>
+<td>900</td>
+</tr>
+<tr>
+<td>Memoria esterna</td>
+<td>DDR3 / DDR3L / DDR2 / LPDDR2</td>
+<td>DDR3 / DDR3L / DDR2 / LPDDR2</td>
+<td>DDR3 / DDR3L / DDR2 / LPDDR2</td>
+<td>DDR3 / DDR3L / DDR2 / LPDDR2</td>
+<td>DDR3 / DDR3L / DDR2 / LPDDR2</td>
+</tr>
+</tbody>
+</table>
+<p><em>(Nota: la slide 36 mostra un piccolo refuso descrittivo indicando "dual-core" anche sul singolo core Z-7007S, che è in realtà single-core <code>1x Cortex-A9</code>).</em></p>
+<h4 id="soc-fpga-high-end-amd-zynq-ultrascale-mpsoc-slide-37">SoC FPGA high-end: AMD Zynq UltraScale+ MPSoC (slide 37)</h4>
+<table>
+<thead>
+<tr>
+<th>Risorsa</th>
+<th>ZU3EG</th>
+<th>ZU5EG</th>
+<th>ZU7EV</th>
+<th>ZU9EG</th>
+<th>ZU11EG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU (PS)</td>
+<td>4× Cortex-A53 (1.2–1.5 GHz) + 2× Cortex-R5 (533 MHz)</td>
+<td>4× Cortex-A53 + 2× Cortex-R5</td>
+<td>4× Cortex-A53 + 2× Cortex-R5</td>
+<td>4× Cortex-A53 + 2× Cortex-R5</td>
+<td>4× Cortex-A53 + 2× Cortex-R5</td>
+</tr>
+<tr>
+<td>LUT (PL)</td>
+<td>154,350</td>
+<td>256,200</td>
+<td>504,000</td>
+<td>599,550</td>
+<td>653,100</td>
+</tr>
+<tr>
+<td>Flip-Flop (FFD)</td>
+<td>308,700</td>
+<td>512,400</td>
+<td>1,008,000</td>
+<td>1,199,100</td>
+<td>1,306,200</td>
+</tr>
+<tr>
+<td>Distributed RAM</td>
+<td>4.8 Mb</td>
+<td>8.0 Mb</td>
+<td>13.1 Mb</td>
+<td>17.0 Mb</td>
+<td>19.1 Mb</td>
+</tr>
+<tr>
+<td>Block RAM (36 Kb)</td>
+<td>590 (21.1 Mb)</td>
+<td>1,000 (36.0 Mb)</td>
+<td>1,960 (70.6 Mb)</td>
+<td>2,110 (75.9 Mb)</td>
+<td>1,405 (50.6 Mb)</td>
+</tr>
+<tr>
+<td>DSP (27×24 MACC)</td>
+<td>360</td>
+<td>728</td>
+<td>1,728</td>
+<td>1,968</td>
+<td>2,928</td>
+</tr>
+<tr>
+<td>Memoria esterna</td>
+<td>DDR4/LPDDR4 64 bit (fino a 2.4–3.2 GT/s)</td>
+<td>DDR4/LPDDR4 64 bit</td>
+<td>DDR4/LPDDR4 64 bit</td>
+<td>DDR4/LPDDR4 64 bit</td>
+<td>DDR4/LPDDR4 64 bit</td>
+</tr>
+</tbody>
+</table>
+<h3 id="evaluation-boards-slide-3839">Evaluation Boards (slide 38–39)</h3>
+<p>Per accelerare la prototipazione e ridurre il <em>time-to-market</em>, i produttori mettono a disposizione <strong>evaluation board</strong> complete del progetto elettrico/PCB di riferimento. Una volta validato il prototipo, si progetta la scheda finale rimuovendo i componenti non essenziali.</p>
+<ul>
+<li><strong>Esempio:</strong> <strong>ZedBoard (Zynq-7000)</strong> — https://digilent.com/reference/programmable-logic/zedboard/start?srsltid=AU7gw4X93dUYMKX5QdQ5dOxpkHCsy46NYfnuGta9bxACKLZVg5w4lFCB</li>
+</ul>
+<figure><img src="images/03_fpga_p039.png" alt="Evaluation Board ZedBoard (Zynq 7000)" /><figcaption>Evaluation Board ZedBoard (Zynq 7000)</figcaption></figure>
+<hr />
+<h2 id="36-caso-applicativo-convoluzione-di-immagini-in-streaming-su-fpga-axi4-stream-pipelining-e-hls">3.6 Caso applicativo: Convoluzione di immagini in streaming su FPGA (AXI4-Stream, Pipelining e HLS)</h2>
+<h3 id="convoluzione-2d-di-immagini">Convoluzione 2D di immagini</h3>
+<p>Un filtro di <strong>convoluzione</strong> elabora un'immagine in ingresso applicando un <strong>kernel</strong> di dimensione <span class="math-inline">\(N \times M\)</span> (es. <span class="math-inline">\(3 \times 3\)</span>), calcolando ogni pixel di uscita come combinazione lineare pesata del suo intorno (fondamentale anche nelle <strong>reti neurali convoluzionali</strong>, dove si calcolano centinaia di filtri).</p>
+<p>Esempi di kernel <span class="math-inline">\(3 \times 3\)</span> mostrati nelle slide:</p>
+<ul>
+<li>Rilevamento bordi (Prewitt/Sobel): <span class="math-inline">\(\begin{bmatrix} -1 &amp; 0 &amp; 1 \\ -1 &amp; 0 &amp; 1 \\ -1 &amp; 0 &amp; 1 \end{bmatrix}\)</span></li>
+<li>Laplaciano: <span class="math-inline">\(\begin{bmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; -4 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{bmatrix}\)</span></li>
+<li>Gaussiano: <span class="math-inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 2 &amp; 4 &amp; 2 \\ 1 &amp; 2 &amp; 1 \end{bmatrix}\)</span> (con normalizzazione per la somma dei pesi <span class="math-inline">\(16\)</span>; nell'esempio numerico della slide 42, <span class="math-inline">\(I'[1, 3] = 101\)</span>).</li>
+</ul>
+<figure><img src="images/03_fpga_p042.png" alt="Esempio numerico di convoluzione 2D con kernel 3x3" /><figcaption>Esempio numerico di convoluzione 2D con kernel 3x3</figcaption></figure>
+<h3 id="elaborazione-in-streaming-line-buffer-e-processing-window">Elaborazione in streaming: Line Buffer e Processing Window</h3>
+<p>Su FPGA le BRAM interne non bastano normalmente a memorizzare un'intera immagine ad alta risoluzione, e accedere continuamente a una RAM esterna sarebbe inefficiente. Si adotta quindi l'<strong>elaborazione in streaming</strong>, processando i pixel non appena arrivano dal sensore in ordine <em>raster</em> (da in alto a sinistra a in basso a destra):</p>
+<ol>
+<li><strong>Line Buffer (in BRAM):</strong> memorizza le <strong><span class="math-inline">\(N - 1\)</span> righe precedenti</strong> dell'immagine (es. 2 righe per un kernel <span class="math-inline">\(3 \times 3\)</span>). Richiede solo <span class="math-inline">\(N - 1\)</span> BRAM (assumendo che la larghezza <code>WIDTH</code> stia in una BRAM).</li>
+<li><strong>Processing Window <span class="math-inline">\(N \times M\)</span> (in CLB):</strong> una piccola finestra scorrevole (implementata come shift register) che contiene i pixel dell'intorno corrente accessibili <strong>tutti contemporaneamente</strong>.</li>
+<li><strong>Kernel <span class="math-inline">\(N \times M\)</span> (in CLB):</strong> matrice dei pesi accessibili tutti in parallelo.</li>
+</ol>
+<figure><img src="images/03_fpga_p046.png" alt="Architettura streaming con Line Buffer (BRAM) e Processing Window (CLB)" /><figcaption>Architettura streaming con Line Buffer (BRAM) e Processing Window (CLB)</figcaption></figure>
+<h3 id="protocollo-di-handshake-axi4-stream-slide-4749">Protocollo di handshake AXI4-Stream (slide 47–49)</h3>
+<p>Poiché i pixel arrivano in ordine rigorosamente sequenziale da <span class="math-inline">\((0, 0)\)</span> a <span class="math-inline">\((H-1, W-1)\)</span>, <strong>non servono indirizzi di memoria</strong>. I moduli all'interno della FPGA comunicano con un protocollo leggero basato su <em>handshake</em> chiamato <strong>AXI4-Stream</strong> (il protocollo nativo della telecamera viene facilmente convertito in AXI4-Stream all'ingresso della FPGA):</p>
+<ul>
+<li><code>TDATA</code>: bus dati del pixel corrente (da master/camera a slave/FPGA);</li>
+<li><code>TVALID</code>: il master segnala che il dato su <code>TDATA</code> è valido;</li>
+<li><code>TREADY</code>: lo slave segnala che è pronto ad accettare il dato;</li>
+<li><code>TLAST</code>: segnala l'ultimo pixel del flusso/riga/frame.</li>
+</ul>
+<figure><img src="images/03_fpga_p048.png" alt="Interfaccia AXI4-Stream tra moduli streaming" /><figcaption>Interfaccia AXI4-Stream tra moduli streaming</figcaption></figure>
+<h3 id="pipelining-del-prodotto-scalare-mathblock_124-slide-5356">Pipelining del prodotto scalare <span class="math-inline">\(3 \times 3\)</span> (slide 53–56)</h3>
+<p>Per elaborare <strong>1 pixel per ciclo di clock</strong> (<code>II = 1</code>), servono 9 porte di lettura parallele, 9 moltiplicazioni e 8 somme (organizzate ad albero binario di profondità 4: <span class="math-inline">\(9 \to 5 \to 3 \to 2 \to 1\)</span>, oppure 4 livelli di sommatori):</p>
+<table>
+<thead>
+<tr>
+<th>Configurazione Pipeline</th>
+<th>Latenza (cicli di clock)</th>
+<th>Periodo minimo di clock <span class="math-inline">\(T_{\min}\)</span></th>
+<th>Osservazioni</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Senza pipelining</strong></td>
+<td>1 clock</td>
+<td><span class="math-inline">\(T_{\min} = T_{\text{mul}} + 4 \cdot T_{\text{sum}}\)</span></td>
+<td>Percorso critico molto lungo → frequenza bassa</td>
+</tr>
+<tr>
+<td><strong>Pipeline a 2 stadi</strong> (1 mul + 1 blocco 4 somme)</td>
+<td>2 clock</td>
+<td><span class="math-inline">\(T_{\min} = \max(T_{\text{mul}},\ 4 \cdot T_{\text{sum}})\)</span></td>
+<td>Migliora <span class="math-inline">\(f_{\max}\)</span> raddoppiando la latenza</td>
+</tr>
+<tr>
+<td><strong>Pipeline a 5 stadi</strong> (1 mul + 4 stadi di somma)</td>
+<td>5 clock</td>
+<td><span class="math-inline">\(T_{\min} = \max(T_{\text{mul}},\ T_{\text{sum}})\)</span></td>
+<td>Massima frequenza; per ridurre ancora <span class="math-inline">\(T_{\min}\)</span> si mappa la fase più lenta sui <strong>DSP</strong></td>
+</tr>
+</tbody>
+</table>
+<figure><img src="images/03_fpga_p054.png" alt="Prodotto scalare 3x3 senza pipelining" /><figcaption>Prodotto scalare 3x3 senza pipelining</figcaption></figure>
+<figure><img src="images/03_fpga_p056.png" alt="Confronto pipelining a 2 stadi vs 5 stadi" /><figcaption>Confronto pipelining a 2 stadi vs 5 stadi</figcaption></figure>
+<h3 id="codice-hls-completo-della-convoluzione-in-streaming-slide-50-5761">Codice HLS completo della convoluzione in streaming (slide 50, 57–61)</h3>
+<p>Struttura base dell'interfaccia e delle direttive <code>#pragma</code> (slide 50):</p>
+<ul>
+<li><code>#pragma HLS INTERFACE axis port=in_img</code> / <code>out_img</code>: specifica il protocollo AXI-Stream basato su handshake.</li>
+<li><code>#pragma HLS PIPELINE II=1</code>: richiede al compilatore un <strong>Iteration Interval (II) pari a 1</strong> (elaborare un nuovo pixel ad ogni ciclo di clock).</li>
+</ul>
+<h4 id="1-strutture-dati-e-partizionamento-memoria-slide-57">1. Strutture dati e partizionamento memoria (slide 57)</h4>
+<pre><code class="language-cpp">// line buffer (in BRAM: dim=1 -&gt; 1 porta per riga -&gt; N-1 BRAM)
+static pixel line_buffer[N - 1][IMAGE_WIDTH];
+#pragma HLS ARRAY_PARTITION variable=line_buffer complete dim=1
+
+// processing window (in CLB: dim=0 -&gt; 1 porta per elemento -&gt; accesso parallelo completo)
+static pixel window[N][M];
+#pragma HLS ARRAY_PARTITION variable=window complete dim=0
+
+// kernel_config (in CLB: accesso parallelo completo)
+static s_int kernel[N][M];
+#pragma HLS ARRAY_PARTITION variable=kernel complete dim=0
+</code></pre>
+<p><em>(Nota: la slide 57 riporta il piccolo refuso testuale <code>dmin</code> nella nota esplicativa al posto di <code>dim</code>; il parametro corretto nel pragma è <code>dim=1</code> per una porta per riga e <code>dim=0</code> per una porta per singolo elemento).</em></p>
+<h4 id="2-aggiornamento-della-finestra-e-del-line-buffer-slide-5859">2. Aggiornamento della finestra e del line buffer (slide 58–59)</h4>
+<pre><code class="language-cpp">// shift processing window columns
+for (int ii = 0; ii &lt; N; ii++)
+    for (int jj = 0; jj &lt; M - 1; jj++)
+        window[ii][jj] = window[ii][jj + 1];
+
+// copy N - 1 values from line_buffer to processing window
+// and update/shift line buffer columns
+if (col &lt; WIDTH) // to avoid out of bound access (line buffer)
+    for (int ii = 0; ii &lt; N - 1; ii++) {
+        window[ii][M - 1] = line_buffer[ii][col];
+        if (ii &lt; N - 2)
+            line_buffer[ii][col] = line_buffer[ii + 1][col];
+    }
+
+// read new input pixel from AXI stream, update processing window and line buffer
+if (col &lt; WIDTH &amp;&amp; row &lt; HEIGHT) {
+    pixel in_temp = in_img[row * WIDTH + col];
+    window[KERNEL_HEIGHT - 1][KERNEL_WIDTH - 1] = in_temp;
+    line_buffer[KERNEL_HEIGHT - 2][col] = in_temp;
+}
+</code></pre>
+<h4 id="3-calcolo-del-prodotto-scalare-e-aggiornamento-output-slide-6061">3. Calcolo del prodotto scalare e aggiornamento output (slide 60–61)</h4>
+<pre><code class="language-cpp">pixel pixel_weighted_average(s_int kernel[N][M],
+                             s_int kern_sum,
+                             s_int kern_off,
+                             pixel window[N][M]) // (nota: slide 60 scrive window[N][N])
+{
+#pragma HLS INLINE
+    ap_int&lt;MAC_BITS&gt; out_temp = 0;
+    ap_int&lt;MUL_BITS&gt; temp = 0;
+#pragma HLS RESOURCE variable=temp core=Mul_LUT
+
+    // dot product
+    Edge_i: for (int i = 0; i &lt; N; i++)
+        Edge_j: for (int j = 0; j &lt; M; j++) {
+            temp = window[i][j] * kernel[i][j];
+            out_temp = out_temp + temp;
+        }
+
+    // update output, normalize and add offset (estrazione degli 8 bit [7:0])
+    return ((out_temp / kern_sum) + kern_off)(7, 0);
+}
+</code></pre>
+<pre><code class="language-cpp">// compute output value (gestione della latenza iniziale di riempimento finestra)
+if (row &gt;= (N - 1) / 2 &amp;&amp; col &gt;= (M - 1) / 2) {
+    pixel pixel_out = pixel_weighted_average(kernel, kern_sum, kern_off, window);
+    out_img[(row - (N - 1) / 2) * IMG_WIDTH + (col - (M - 1) / 2)] = pixel_out;
+}
+</code></pre>
+<p><em>(Nota: nella slide 61 compaiono due piccole sviste di battitura: la variabile è dichiarata <code>out</code> ma scritta come <code>pixel_out</code>, e l'offset di colonna usa <code>(N-1)/2</code> anziché <code>(M-1)/2</code>; per kernel quadrati <span class="math-inline">\(N=M\)</span> coincidono).</em></p>
+<h3 id="risorse-e-timing-su-xilinx-spartan-6-al-variare-del-kernel-slide-62">Risorse e Timing su Xilinx Spartan-6 al variare del kernel (slide 62)</h3>
+<table>
+<thead>
+<tr>
+<th>Dimensione Kernel</th>
+<th>BRAM (<span class="math-inline">\(N-1\)</span>)</th>
+<th>LUT utilizzate</th>
+<th>Andamento DSP48 / FF / Timing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-inline">\(3 \times 3\)</span></td>
+<td>2</td>
+<td>1,321</td>
+<td>Timing <span class="math-inline">\(\approx 20\text{ ns}\)</span>; DSP e FF minimi</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(5 \times 5\)</span></td>
+<td>4</td>
+<td>1,491</td>
+<td>Crescita lineare BRAM, quadratica DSP</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(7 \times 7\)</span></td>
+<td>6</td>
+<td>1,726</td>
+<td>Timing <span class="math-inline">\(\approx 22\text{ ns}\)</span></td>
+</tr>
+<tr>
+<td><span class="math-inline">\(9 \times 9\)</span></td>
+<td>8</td>
+<td>2,103</td>
+<td>Risorse ancora molto contenute</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(11 \times 11\)</span></td>
+<td>10</td>
+<td>2,570</td>
+<td>DSP <span class="math-inline">\(\approx 121\)</span></td>
+</tr>
+<tr>
+<td><span class="math-inline">\(13 \times 13\)</span></td>
+<td>12</td>
+<td>2,893</td>
+<td>DSP <span class="math-inline">\(\approx 169\)</span></td>
+</tr>
+<tr>
+<td><span class="math-inline">\(15 \times 15\)</span></td>
+<td>14</td>
+<td>4,287</td>
+<td>Supera la soglia DSP disponibili (<span class="math-inline">\(\approx 225\)</span>–<span class="math-inline">\(240\)</span>) → spill su LUT</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(17 \times 17\)</span></td>
+<td>16</td>
+<td>5,933</td>
+<td>FF <span class="math-inline">\(\approx 7,000\)</span>; Timing <span class="math-inline">\(\approx 32\text{ ns}\)</span></td>
+</tr>
+</tbody>
+</table>
+<figure><img src="images/03_fpga_p062.png" alt="Risorse e Timing su Spartan-6 al variare del kernel size" /><figcaption>Risorse e Timing su Spartan-6 al variare del kernel size</figcaption></figure>
+<h3 id="considerazioni-finali-sulle-fpga-slide-6364">Considerazioni finali sulle FPGA (slide 63–64)</h3>
+<ul>
+<li>Un filtro di convoluzione in streaming consuma una <strong>percentuale minima di risorse</strong> anche su FPGA low-cost, permettendo di istanziare <strong>molteplici filtri in parallelo</strong>.</li>
+<li>Il numero di BRAM usate è esattamente <strong><span class="math-inline">\(N - 1\)</span></strong> (righe del kernel meno 1, se una BRAM contiene <code>WIDTH</code>).</li>
+<li>Streaming + pipelining consentono di tenere il passo del sensore operando a <strong>basse frequenze</strong> (anche poche decine di MHz) → <strong>consumi energetici drasticamente inferiori rispetto a CPU e GPU</strong>.</li>
+<li>L'integrazione con CPU nei <strong>SoC FPGA</strong> e l'uso di <strong>HLS</strong> rendono lo sviluppo molto più accessibile; lo <strong>svantaggio principale</strong> rimane il <strong>maggior tempo di progettazione</strong> dell'architettura rispetto al solo sviluppo software su CPU/GPU.</li>
+</ul>
+<hr />
+<h1 id="parte-4-dealing-with-real-numbers">Parte 4 — Dealing with Real Numbers</h1>
+<p><em>(Riferimento: <code>1.4 - Dealing with real numbers.pdf</code>, 50 slide)</em></p>
+<h2 id="41-precision-vs-accuracy">4.1 Precision vs Accuracy</h2>
+<p>Prima di affrontare le tecniche di rappresentazione dei numeri reali (<strong>fixed-point</strong> e <strong>floating-point</strong>), è essenziale distinguere due concetti fondamentali nelle misure e nella codifica numerica:</p>
+<ul>
+<li><strong>Precision (<em>Repeatability</em>):</strong> quantifica quanto bene un dispositivo di misura riesce a produrre <strong>valori coerenti e ripetibili</strong> della stessa entità attraverso misurazioni ripetute.</li>
+<li><strong>Accuracy:</strong> quantifica quanto bene il valore misurato o codificato riesce ad <strong>approssimare il valore reale</strong> (dipende dalla codifica dei dati o dalla risoluzione del sensore).</li>
+</ul>
+<figure><img src="images/04_real_p003.png" alt="Precision vs Accuracy: i 4 bersagli" /><figcaption>Precision vs Accuracy: i 4 bersagli</figcaption></figure>
+<h3 id="esempio-sui-sensori-fotografici-slide-46">Esempio sui sensori fotografici (slide 4–6)</h3>
+<ul>
+<li><strong>Accuracy (Risoluzione spaziale):</strong> sensori con risoluzione più alta (pixel più piccoli) catturano più dettagli della stessa scena (es. Fontana del Nettuno a Bologna, foto di Emre Akyol — https://www.pexels.com/photo/fountain-of-neptune-in-bologna-17647393/).</li>
+<li><strong>Precision (Ripetibilità temporale):</strong> lo stesso sensore, dalla stessa posizione e con le stesse impostazioni, può produrre valori leggermente diversi per lo stesso pixel nel tempo <span class="math-inline">\(t\)</span> a causa del rumore.</li>
+<li><strong>Trade-off della dimensione del pixel:</strong> l'acquisizione fotografica si basa sulla raccolta di fotoni. Un pixel con area più grande (es. <span class="math-inline">\(4A\)</span> vs <span class="math-inline">\(A\)</span>) raccoglie più luce: in <strong>condizioni di scarsa illuminazione</strong>, un sensore con pixel molto piccoli riceve meno fotoni, generando immagini più rumorose → <strong>minore precision</strong>, nonostante la maggiore <em>accuracy</em> spaziale potenziale.<ul>
+<li>Riferimento immagine slide 6: https://stockcake.com/i/rainy-city-lights_461935_96232</li>
+</ul>
+</li>
+</ul>
+<figure><img src="images/04_real_p006.png" alt="Effetto della dimensione del pixel su precision e accuracy" /><figcaption>Effetto della dimensione del pixel su precision e accuracy</figcaption></figure>
+<hr />
+<h2 id="42-rappresentazione-fixed-point">4.2 Rappresentazione Fixed-Point</h2>
+<p>Sebbene i tipi interi siano efficienti, ambiti come il calcolo scientifico, il gaming e l'<strong>Intelligenza Artificiale</strong> richiedono numeri reali (interi, frazioni, irrazionali). La rappresentazione <strong>floating-point</strong> è costosa e richiede molti bit; in determinati contesti è quindi utile la rappresentazione <strong>fixed-point</strong>.</p>
+<p>Nel formato <strong>fixed-point</strong>, si assegna un <strong>numero costante di cifre</strong> alla parte intera e alla parte frazionaria, con la virgola decimale in <strong>posizione fissa</strong>.</p>
+<h3 id="esempio-a-8-bit-6-bit-interi-2-bit-frazionari-slide-89">Esempio a 8 bit: 6 bit interi + 2 bit frazionari (slide 8–9)</h3>
+<ul>
+<li><code>000000.11₂</code> <span class="math-inline">\(= 0 + 1 \cdot 2^{-1} + 1 \cdot 2^{-2} = \frac{1}{2} + \frac{1}{4} = 0.75_{10}\)</span></li>
+<li><code>000001.10₂</code> <span class="math-inline">\(= 1 \cdot 2^{0} + 1 \cdot 2^{-1} + 0 \cdot 2^{-2} = 1 + \frac{1}{2} = 1.5_{10}\)</span></li>
+<li><strong>Range unsigned (6+2 bit):</strong> <span class="math-inline">\([0,\ +63.75]\)</span></li>
+<li><strong>Range signed (6+2 bit):</strong> <span class="math-inline">\([-32.0,\ +31.75]\)</span></li>
+<li><strong>Approssimazioni con 2 bit frazionari:</strong> <span class="math-inline">\(0.20_{10}\)</span> viene approssimato a <span class="math-inline">\(0.25_{10}\)</span> (<code>0.01₂</code>), mentre <span class="math-inline">\(0.1_{10}\)</span> viene approssimato a <span class="math-inline">\(0.0_{10}\)</span> (valore rappresentabile più vicino).</li>
+</ul>
+<figure><img src="images/04_real_p007.png" alt="Rappresentazione Fixed-Point" /><figcaption>Rappresentazione Fixed-Point</figcaption></figure>
+<h3 id="pro-e-contro-del-fixed-point">Pro e Contro del Fixed-Point</h3>
+<ul>
+<li><strong>Vantaggi:</strong> <strong>accuratezza costante</strong> su tutto l'intervallo rappresentabile; permette di sostituire costose operazioni reali con <strong>operazioni intere leggere</strong>.</li>
+<li><strong>Svantaggio principale:</strong> <strong>range dinamico estremamente limitato</strong> (<span class="math-inline">\(\approx [-2^k,\ +2^k]\)</span> per numeri signed con <span class="math-inline">\(k\)</span> bit interi). Per questo nella pratica generale si preferisce il <em>floating-point</em>.</li>
+</ul>
+<hr />
+<h2 id="43-rappresentazione-floating-point-ulp-ed-errori-di-arrotondamento">4.3 Rappresentazione Floating-Point, ULP ed errori di arrotondamento</h2>
+<h3 id="notazione-scientifica-normalizzata">Notazione scientifica normalizzata</h3>
+<p>Un numero è in <strong>notazione scientifica normalizzata</strong> quando ha <strong>una sola cifra intera diversa da zero</strong>, seguita dalla parte frazionaria (finita come <span class="math-inline">\(\frac{1}{2}\)</span> o infinita come <span class="math-inline">\(\frac{1}{3}\)</span>):</p>
+<ul>
+<li><code>-2.3443434</code> → <strong>sì</strong> (normalizzato)</li>
+<li><span class="math-inline">\(7.26752 \cdot 10^{23}\)</span> → <strong>sì</strong> (normalizzato)</li>
+<li><code>0.33₁₀</code> → <strong>no</strong> (cifra intera è 0)</li>
+<li><span class="math-inline">\(16.45_{10} \cdot 10^{-3}\)</span> → <strong>no</strong> (due cifre intere)</li>
+</ul>
+<p>Nel paradigma <strong>floating-point</strong>, la posizione della virgola è mobile grazie a un esponente incorporato nella codifica:</p>
+<p><div class="math-display">\[N = (-1)^S \cdot \text{VAL}_{\text{BASE}} \cdot \text{BASE}^{\text{EXP}}\]</div></p>
+<p><em>(con l'eccezione dei numeri subnormali / denormalizzati)</em>. Ad esempio, il tipo <code>float</code> utilizza <span class="math-inline">\(\text{BASE} = 2\)</span>, <span class="math-inline">\(23+1\)</span> bit per <span class="math-inline">\(\text{VAL}\)</span> (<strong>mantissa</strong>) e <span class="math-inline">\(8\)</span> bit per <span class="math-inline">\(\text{EXP}\)</span> (<strong>esponente</strong>), più 1 bit di segno <span class="math-inline">\(S\)</span>.</p>
+<h3 id="problemi-di-approssimazione-nella-codifica-binaria-slide-1214">Problemi di approssimazione nella codifica binaria (slide 12–14)</h3>
+<p>Alcuni numeri decimali sono rappresentabili esattamente in binario con pochi bit:</p>
+<ul>
+<li><span class="math-inline">\(10.75_{10} = 1010.11_2 = 1.01011_2 \cdot 2^3 = (1 + \frac{1}{4} + \frac{1}{16} + \frac{1}{32}) \cdot 2^3\)</span></li>
+<li><span class="math-inline">\(0.125_{10} = 0.001_2 = 1.00000_2 \cdot 2^{-3}\)</span></li>
+</ul>
+<p>Tuttavia, <strong>la maggior parte dei numeri decimali non può essere espressa come somma finita di potenze di 2</strong> e subisce quindi un errore di arrotondamento:</p>
+<ul>
+<li>Esempio: <strong><span class="math-inline">\(1.21_{10}\)</span></strong><ul>
+<li>Con <strong>8 bit frazionari:</strong> <code>1.00110101₂</code> <span class="math-inline">\(= 1.20703125_{10}\)</span>, oppure (arrotondamento migliore) <code>1.00110110₂</code> <span class="math-inline">\(= 1.21093750_{10}\)</span> → errore assoluto <span class="math-inline">\(|1.21 - 1.21093750| = 0.00093750\)</span>.</li>
+<li>Con <strong>23 bit frazionari:</strong> <code>1.00110101110000101001000₂</code> <span class="math-inline">\(= 1.21000003814697265625_{10}\)</span> → errore assoluto <span class="math-inline">\(= 3.814697265625 \times 10^{-8}\)</span>.</li>
+<li>Aumentare i bit migliora l'approssimazione, ma l'errore persiste!</li>
+</ul>
+</li>
+</ul>
+<h3 id="ulp-unit-in-the-last-place-e-confronto-fixed-point-vs-floating-point-slide-1525">ULP (<em>Unit in the Last Place</em>) e confronto Fixed-Point vs Floating-Point (slide 15–25)</h3>
+<ul>
+<li><strong>ULP (<em>Unit in the Last Place</em>):</strong> è il peso associato al bit meno significativo della mantissa.</li>
+<li>L'errore massimo di arrotondamento al valore più vicino è sempre <strong><span class="math-inline">\(\frac{1}{2} \cdot \text{ULP}\)</span></strong> (es. per <span class="math-inline">\(1.36_{10}\)</span> con 1 bit frazionario: <span class="math-inline">\(1.5\)</span> ha errore relativo <span class="math-inline">\(|1.5-1.36|/1.36 \approx 0.10 &lt; 0.26 \approx |1.0-1.36|/1.36\)</span>; con 1 bit <span class="math-inline">\(\frac{1}{2}\text{ULP} = 0.25\)</span>, con 2 bit <span class="math-inline">\(\frac{1}{2}\text{ULP} = 0.125\)</span>).</li>
+</ul>
+<figure><img src="images/04_real_p018.png" alt="Confronto Fixed-Point vs Floating-Point e ULP" /><figcaption>Confronto Fixed-Point vs Floating-Point e ULP</figcaption></figure>
+<p>La differenza strutturale tra i due sistemi è profonda:</p>
+<ol>
+<li><strong>In Fixed-Point:</strong> intervalli della stessa ampiezza (es. <span class="math-inline">\([1, 2]\)</span> e <span class="math-inline">\([2, 3]\)</span>, lunghezza 1) sono sempre divisi nello stesso numero di parti (8 con 3 bit frazionari) → <strong>l'ULP e l'errore massimo di arrotondamento sono costanti</strong> su tutto il range.</li>
+<li><strong>In Floating-Point con esponenti positivi:</strong> ogni intervallo <span class="math-inline">\([2^e, 2^{e+1})\)</span> ha lunghezza <span class="math-inline">\(2^e\)</span>, ma viene sempre diviso nello stesso numero fisso di sotto-intervalli (<span class="math-inline">\(2^M\)</span>). Pertanto, <strong>ad ogni incremento di <span class="math-inline">\(+1\)</span> dell'esponente, il peso dell'ULP raddoppia (<span class="math-inline">\(2\times\)</span>)</strong>!<ul>
+<li>Con 3 bit frazionari:<ul>
+<li><code>exp = 0</code>: <span class="math-inline">\([1,\ 1.875]\)</span> (lunghezza 1, ULP <span class="math-inline">\(= 0.125\)</span>)</li>
+<li><code>exp = 1</code>: <span class="math-inline">\([2,\ 3.75]\)</span> (lunghezza 2, ULP <span class="math-inline">\(= 0.25\)</span>)</li>
+<li><code>exp = 2</code>: <span class="math-inline">\([4,\ 7.5]\)</span> (lunghezza 4, ULP <span class="math-inline">\(= 0.5\)</span>)</li>
+<li><code>exp = 3</code>: <span class="math-inline">\([8,\ 15.0]\)</span> (lunghezza 8, ULP <span class="math-inline">\(= 1.0\)</span>)</li>
+<li><code>exp = 4</code>: <span class="math-inline">\([16,\ 30.0]\)</span> (lunghezza 16, ULP <span class="math-inline">\(= 2.0\)</span>) → <strong>persino i numeri interi dispari (<code>17, 19, 21, 23, 25, 27, 29, 31</code>) non sono più rappresentabili senza arrotondamento!</strong> Lo stesso fenomeno accade nei <code>float</code> a 32 bit: ad esempio l'intero dispari <strong><code>16777217</code></strong> (<span class="math-inline">\(2^{24} + 1\)</span>) non è rappresentabile esattamente in <code>float</code>.</li>
+</ul>
+</li>
+<li>Per migliorare l'accuratezza bisogna aumentare i bit della mantissa, al costo di maggiore occupazione di memoria e consumo energetico.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="images/04_real_p021.png" alt="Crescita dell'ULP al crescere dell'esponente positivo" /><figcaption>Crescita dell'ULP al crescere dell'esponente positivo</figcaption></figure>
+<ol start="3">
+<li><strong>In Floating-Point con esponenti negativi:</strong> avviene il fenomeno opposto — al crescere in modulo dell'esponente negativo, la lunghezza dell'intervallo si <strong>dimezza</strong> a ogni passo (<span class="math-inline">\(\frac{1}{2}\times\)</span>), aumentando l'accuratezza vicino allo zero:<ul>
+<li><code>exp = -1</code>: <span class="math-inline">\([0.5,\ 0.9375]\)</span>, lunghezza <span class="math-inline">\(0.5\)</span>, ULP <span class="math-inline">\(= \frac{1}{8} \cdot 2^{-1} = 0.0625\)</span>;</li>
+<li><code>exp = -2</code>: <span class="math-inline">\([0.25,\ 0.46875]\)</span>, lunghezza <span class="math-inline">\(0.25\)</span>, ULP <span class="math-inline">\(= \frac{1}{8} \cdot 2^{-2} = 0.03125\)</span>.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="images/04_real_p024.png" alt="Riduzione dell'ULP con esponenti negativi" /><figcaption>Riduzione dell'ULP con esponenti negativi</figcaption></figure>
+<hr />
+<h2 id="44-numeri-subnormal-valori-speciali-e-operazioni-floating-point">4.4 Numeri Subnormal, valori speciali e operazioni Floating-Point</h2>
+<h3 id="numeri-subnormal-o-denormal">Numeri Subnormal (o Denormal)</h3>
+<p>Usando esclusivamente la notazione scientifica normalizzata (<span class="math-inline">\(1.M \cdot 2^{e}\)</span>), tra <span class="math-inline">\(0\)</span> e il più piccolo numero normalizzato <span class="math-inline">\(1 \cdot 2^{-\text{exp}_{\min}}\)</span> si creerebbe un "buco" vuoto (<em>flush to zero</em>). Per riempire questo gap e garantire un <em>underflow graduale</em> vicino allo zero, vengono introdotti i <strong>numeri subnormal (denormal)</strong>: hanno il minimo esponente rappresentabile, ma <strong>non</strong> sono in notazione scientifica (hanno parte intera implicita <code>0.</code>):</p>
+<p><div class="math-display">\[N_{\text{subnormal}} = (-1)^S \cdot 0.M \cdot 2^{-\text{exp}_{\min}}\]</div></p>
+<p>L'intera distribuzione sull'asse reale è perfettamente <strong>simmetrica</strong> per i numeri negativi (<span class="math-inline">\(S = 1\)</span>).</p>
+<figure><img src="images/04_real_p026.png" alt="Distribuzione Floating-Point e numeri Subnormal" /><figcaption>Distribuzione Floating-Point e numeri Subnormal</figcaption></figure>
+<h3 id="valori-speciali">Valori speciali</h3>
+<p>Salvo rare eccezioni (come il formato <strong>E4M3</strong> usato in AI), i formati floating-point riservano codifiche specifiche per:</p>
+<ul>
+<li><strong>Zero con segno (<span class="math-inline">\(\pm 0\)</span>)</strong>;</li>
+<li><strong>Infinito (<span class="math-inline">\(\pm \infty\)</span>):</strong> es. <code>1/0</code>, <span class="math-inline">\(2^{\text{Inf}}\)</span>;</li>
+<li><strong>NaN (<em>Not a Number</em>, <span class="math-inline">\(\pm \text{NaN}\)</span>):</strong> risultato di forme indeterminate/operazioni non valide come <code>Inf - Inf</code>, <code>Inf / Inf</code>, <code>Inf * 0</code>, <code>0 / 0</code>.</li>
+</ul>
+<h3 id="operazioni-aritmetiche-floating-point-esempi-con-8-bit-frazionari-slide-2932">Operazioni aritmetiche Floating-Point (esempi con 8 bit frazionari, slide 29–32)</h3>
+<p>Gli errori di rappresentazione si propagano durante le operazioni aritmetiche (convertitore citato nelle slide: https://www.rapidtables.com/convert/number/binary-to-decimal.html?x=100110111):</p>
+<ol>
+<li><strong>Addizione con esponenti uguali:</strong> <span class="math-inline">\(1.21 + 1.22 = 2.43\)</span><ul>
+<li><code>1.00110110₂</code> (<span class="math-inline">\(1.2109375\)</span>) <span class="math-inline">\(+\)</span> <code>1.00111000₂</code> (<span class="math-inline">\(1.2187500\)</span>) <span class="math-inline">\(=\)</span> <code>10.01101110₂</code></li>
+<li>Normalizzando: <code>1.00110111₂ · 2¹</code> <span class="math-inline">\(= 2.4296875_{10} \neq 2.43\)</span>.</li>
+</ul>
+</li>
+<li><strong>Addizione con esponenti diversi (allineamento):</strong> <span class="math-inline">\(1.21 + 0.02 = 1.23\)</span><ul>
+<li><span class="math-inline">\(0.02 \approx \texttt{1.01000111}_2 \cdot 2^{-6} = 0.019958496_{10}\)</span>.</li>
+<li>Prima di sommare bisogna <strong>allineare gli esponenti al più grande</strong> (<span class="math-inline">\(2^0\)</span>): shiftando a destra di 6 posizioni, i bit meno significativi di <span class="math-inline">\(0.02\)</span> escono dagli 8 bit frazionari (<code>0.00000101 | 000111₂ · 2⁰</code>).</li>
+<li>Risultato troncato: <code>1.00111011₂ · 2⁰</code> <span class="math-inline">\(= 1.23046875_{10}\)</span>. <strong>Sommare numeri grandi e numeri molto piccoli introduce errori significativi</strong> a causa dello shift di allineamento!</li>
+</ul>
+</li>
+<li><strong>Moltiplicazione:</strong> <span class="math-inline">\(1.21 \times 0.02 = 0.0242\)</span><ul>
+<li>L'esponente risultante è la <strong>somma degli esponenti</strong> (<span class="math-inline">\(0 + (-6) = -6\)</span>).</li>
+<li>Il significando risultante è il <strong>prodotto dei due significandi</strong> (<code>1.00110110₂ × 1.01000111₂</code>), che ha <strong>il doppio dei bit</strong> (16 bit frazionari): <code>1.100010111111101₂ · 2⁻⁶</code> (che andrà poi arrotondato al formato di destinazione).</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="45-mac-vs-fma-insidie-del-floating-point-e-ffast-math">4.5 MAC vs FMA, insidie del Floating-Point e <code>-ffast-math</code></h2>
+<h3 id="multiply-and-accumulate-mac-vs-fused-multiply-add-fma-slide-3335">Multiply and Accumulate (MAC) vs Fused Multiply Add (FMA) (slide 33–35)</h3>
+<p>L'operazione <span class="math-inline">\(Z = A \times B + C\)</span> è onnipresente in AI, computer graphics e signal processing:</p>
+<table>
+<thead>
+<tr>
+<th>Approccio</th>
+<th>Fasi hardware</th>
+<th>Numero di arrotondamenti</th>
+<th>Caratteristiche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MAC</strong> (convenzionale)</td>
+<td>1) <code>TEMP = A * B</code> (1° arrotondamento)<br>2) <code>Z = TEMP + C</code> (2° arrotondamento)</td>
+<td><strong>2 arrotondamenti</strong></td>
+<td>Hardware più semplice, errore cumulato maggiore</td>
+</tr>
+<tr>
+<td><strong>FMA</strong> (<em>Fused Multiply Add</em>)</td>
+<td>Unico passo: <code>Z = A * B + C</code> usando il prodotto intermedio completo</td>
+<td><strong>1 solo arrotondamento</strong></td>
+<td>Hardware più complesso, <strong>più preciso e generalmente più veloce</strong>, presente in tutte le CPU/GPU moderne</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="images/04_real_p033.png" alt="Confronto hardware MAC vs FMA" /><figcaption>Confronto hardware MAC vs FMA</figcaption></figure>
+<h4 id="esempio-numerico-mac-vs-fma-4-bit-frazionari-slide-35">Esempio numerico MAC vs FMA (4 bit frazionari, slide 35)</h4>
+<p>Dati <span class="math-inline">\(A = \texttt{1.1011}_2 \cdot 2^0 = 1.6875\)</span>, <span class="math-inline">\(B = \texttt{1.1101}_2 \cdot 2^0 = 1.8125\)</span>, <span class="math-inline">\(C = \texttt{1.0100}_2 \cdot 2^{-2} = 0.3125\)</span>:</p>
+<ul>
+<li><strong>Valore esatto:</strong> <span class="math-inline">\(Z = 1.6875 \times 1.8125 + 0.3125 = \mathbf{3.37109375}\)</span>.</li>
+<li><strong>Con MAC:</strong><ul>
+<li>1° passo: <span class="math-inline">\(\text{TEMP} = \texttt{11.00001111}_2 = \texttt{1.100001111}_2 \cdot 2^1 \approx \texttt{1.1000}_2 \cdot 2^1 = \mathbf{3.00}\)</span> (1° arrotondamento).</li>
+<li>2° passo: <span class="math-inline">\(Z = \texttt{1.1000}_2 \cdot 2^1 + \texttt{0.0010100}_2 \cdot 2^1 = \texttt{1.1010}_2 \cdot 2^1 = \mathbf{3.25}\)</span> (2° arrotondamento; errore <span class="math-inline">\(= 0.121\)</span>).</li>
+</ul>
+</li>
+<li><strong>Con FMA:</strong><ul>
+<li>Prodotto pieno senza arrotondare: <span class="math-inline">\(A \times B = \texttt{1.100001111}_2 \cdot 2^1 = 3.05859375\)</span>.</li>
+<li>Somma con <span class="math-inline">\(C\)</span>: <span class="math-inline">\(\texttt{1.101011111}_2 \cdot 2^1 = 3.37109375 \approx \texttt{1.1011}_2 \cdot 2^1 = \mathbf{3.375}\)</span> (1 solo arrotondamento; errore <span class="math-inline">\(= 0.0039\)</span>, oltre <span class="math-inline">\(30\times\)</span> più piccolo!).</li>
+</ul>
+</li>
+</ul>
+<h3 id="insidie-del-floating-point-pitfalls-slide-3637">Insidie del Floating-Point (<em>Pitfalls</em>, slide 36–37)</h3>
+<ol>
+<li><strong>Mai confrontare per uguaglianza esatta (<code>==</code> / <code>!=</code>):</strong>
+   <code>c
+   double temp_1 = 1.11, temp_2 = 1.21, temp_3 = 2.32;
+   if ((temp_1 + temp_2) != temp_3) // VERO a causa delle approssimazioni!</code>
+   Occorre invece verificare che la differenza in valore assoluto sia inferiore a una tolleranza <code>epsilon</code>:
+   <code>c
+   if (fabs((temp_1 + temp_2) - temp_3) &lt; epsilon)</code></li>
+<li><strong>Sottrazione di numeri molto vicini:</strong> può produrre zero o una drastica perdita di cifre significative (<em>catastrophic cancellation</em>).</li>
+<li><strong>Somma di un numero enorme con uno minuscolo:</strong> il numero piccolo può letteralmente svanire durante l'allineamento degli esponenti.</li>
+<li><strong>Proprietà algebriche NON garantite (nemmeno con <code>double</code>):</strong><ul>
+<li><strong>Associatività:</strong> <span class="math-inline">\((A + B) + C \neq A + (B + C)\)</span></li>
+<li><strong>Distributività:</strong> <span class="math-inline">\(A \times (B + C) \neq A \times B + A \times C\)</span></li>
+</ul>
+</li>
+</ol>
+<h3 id="flag-del-compilatore-ffast-math-slide-38">Flag del compilatore <code>-ffast-math</code> (slide 38)</h3>
+<p>Oltre ai normali flag di ottimizzazione (es. <code>-O3</code> in GCC), flag come <strong><code>-ffast-math</code></strong> accelerano notevolmente il codice floating-point, ma <strong>violano lo standard IEEE 754</strong>: tra le altre semplificazioni, ignorano i numeri subnormali azzerandoli (<em>flush to zero</em>) e assumono associatività/assenza di <code>NaN</code>/<code>Inf</code>. Va usato con estrema cautela.</p>
+<ul>
+<li>Approfondimento citato (Simon Byrne): https://simonbyrne.github.io/notes/fastmath/</li>
+</ul>
+<hr />
+<h2 id="46-lo-standard-ieee-754-e-larrotondamento-round-to-even-bit-g-r-s">4.6 Lo standard IEEE 754 e l'arrotondamento Round-to-Even (bit G, R, S)</h2>
+<p>Per garantire interoperabilità tra architetture, produttori e compilatori, lo standard <strong>IEEE 754</strong> (prima bozza 1985, aggiornato nel <strong>2008</strong> e nel <strong>2019</strong>) definisce il formato dei numeri in virgola mobile:</p>
+<ul>
+<li><strong>Sign (<span class="math-inline">\(S\)</span>, 1 bit):</strong> <code>0</code> positivo, <code>1</code> negativo.</li>
+<li><strong>Exponent (<span class="math-inline">\(E\)</span> bit):</strong> memorizzato con offset (<strong>BIAS</strong>), quindi l'esponente effettivo per i numeri normalizzati è <span class="math-inline">\(E - \text{BIAS}\)</span>.</li>
+<li><strong>Mantissa (<span class="math-inline">\(M\)</span> bit):</strong> memorizza solo la parte frazionaria, perché il bit intero <code>1.</code> dei numeri normalizzati è <strong>implicito</strong>.</li>
+</ul>
+<p><div class="math-display">\[N = (-1)^S \cdot 1.M \cdot 2^{E - \text{BIAS}}\]</div></p>
+<figure><img src="images/04_real_p039.png" alt="Layout dello standard IEEE 754" /><figcaption>Layout dello standard IEEE 754</figcaption></figure>
+<h3 id="analisi-dettagliata-del-formato-fp16-half-precision-slide-4145">Analisi dettagliata del formato FP16 (<em>Half Precision</em>, slide 41–45)</h3>
+<p>In <strong>FP16</strong> (<span class="math-inline">\(S = 1\)</span>, <span class="math-inline">\(E = 5\)</span>, <span class="math-inline">\(M = 10\)</span>, <span class="math-inline">\(\text{BIAS} = 15\)</span>):</p>
+<ul>
+<li><strong>Esempio di decodifica:</strong> <code>0 10011 0111010001</code><br />
+  <span class="math-inline">\(S = 0\)</span>, <span class="math-inline">\(E = 10011_2 = 19_{10} \implies 2^{19-15} = 2^4 = 16\)</span>,<br />
+  <span class="math-inline">\(1.M = 1 + \frac{1}{4} + \frac{1}{8} + \frac{1}{16} + \frac{1}{64} + \frac{1}{1024} = 1.4541015625\)</span>,<br />
+  Valore <span class="math-inline">\(= 1 \times 16 \times 1.4541015625 = \mathbf{23.265625}\)</span>.</li>
+</ul>
+<figure><img src="images/04_real_p040.png" alt="Esempio di codifica FP16" /><figcaption>Esempio di codifica FP16</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Categoria FP16</th>
+<th>Bit Segno <span class="math-inline">\(S\)</span></th>
+<th>Esponente <span class="math-inline">\(E\)</span> (5 bit)</th>
+<th>Mantissa <span class="math-inline">\(M\)</span> (10 bit)</th>
+<th>Valore / Intervallo rappresentato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zero (<code>+0</code> / <code>-0</code>)</strong></td>
+<td><code>0</code> o <code>1</code></td>
+<td><code>00000</code> (<span class="math-inline">\(0\)</span>)</td>
+<td><code>0000000000</code> (tutti 0)</td>
+<td><span class="math-inline">\(+0\)</span> oppure <span class="math-inline">\(-0\)</span></td>
+</tr>
+<tr>
+<td><strong>Subnormal</strong></td>
+<td><code>0</code> o <code>1</code></td>
+<td><code>00000</code> (<span class="math-inline">\(0\)</span>)</td>
+<td><span class="math-inline">\(\neq 0\)</span></td>
+<td><span class="math-inline">\((-1)^S \cdot 0.M \cdot 2^{1-\text{BIAS}} = (-1)^S \cdot 0.M \cdot 2^{-14}\)</span>; range <span class="math-inline">\(\pm \frac{1023}{1024} \cdot 2^{-14}\)</span></td>
+</tr>
+<tr>
+<td><strong>Normalizzati</strong></td>
+<td><code>0</code> o <code>1</code></td>
+<td><code>00001</code>..<code>11110</code> (<span class="math-inline">\(1..30\)</span>)</td>
+<td>Qualsiasi</td>
+<td><span class="math-inline">\((-1)^S \cdot 1.M \cdot 2^{E-15}\)</span> (da <span class="math-inline">\(2^{-14}\)</span> a <span class="math-inline">\(2^{15}\)</span>); range da <span class="math-inline">\(\pm 2^{-14} \approx \pm 0.00006103515625\)</span> a <span class="math-inline">\(\pm 65504\)</span></td>
+</tr>
+<tr>
+<td><strong>Infinito (<code>+∞</code> / <code>-∞</code>)</strong></td>
+<td><code>0</code> o <code>1</code></td>
+<td><code>11111</code> (<span class="math-inline">\(31\)</span>)</td>
+<td><code>0000000000</code> (tutti 0)</td>
+<td><span class="math-inline">\(+\infty\)</span> (<code>1.0/0.0</code>) oppure <span class="math-inline">\(-\infty\)</span> (<code>-1.0/0.0</code>)</td>
+</tr>
+<tr>
+<td><strong>NaN (<code>+NaN</code> / <code>-NaN</code>)</strong></td>
+<td><code>0</code> o <code>1</code></td>
+<td><code>11111</code> (<span class="math-inline">\(31\)</span>)</td>
+<td><span class="math-inline">\(\neq 0\)</span></td>
+<td>Risultato non numerico (<em>Not a Number</em>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tabella-riassuntiva-dei-formati-ieee-754-slide-4647">Tabella riassuntiva dei formati IEEE 754 (slide 46–47)</h3>
+<table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Alias</th>
+<th>Bit totali</th>
+<th>Segno (<span class="math-inline">\(S\)</span>)</th>
+<th>Esponente (<span class="math-inline">\(E\)</span>)</th>
+<th>Mantissa (<span class="math-inline">\(M\)</span>)</th>
+<th>BIAS</th>
+<th>Intervallo valori normalizzati positivi <code>[min, max]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FP16</strong></td>
+<td>Half / binary16</td>
+<td>16</td>
+<td>1</td>
+<td>5</td>
+<td>10 (+1 impl.)</td>
+<td>15</td>
+<td><span class="math-inline">\([6.103515625 \cdot 10^{-5},\ 65504]\)</span></td>
+</tr>
+<tr>
+<td><strong>FP32</strong></td>
+<td>Float / binary32</td>
+<td>32</td>
+<td>1</td>
+<td>8</td>
+<td>23 (+1 impl.)</td>
+<td>127</td>
+<td><span class="math-inline">\([1.17549435 \cdot 10^{-38},\ 3.40282347 \cdot 10^{+38}]\)</span></td>
+</tr>
+<tr>
+<td><strong>FP64</strong></td>
+<td>Double / binary64</td>
+<td>64</td>
+<td>1</td>
+<td>11</td>
+<td>52 (+1 impl.)</td>
+<td>1023</td>
+<td><span class="math-inline">\([2.2250738585072014 \cdot 10^{-308},\ 1.7976931348623158 \cdot 10^{+308}]\)</span></td>
+</tr>
+<tr>
+<td><strong>FP128</strong></td>
+<td>Quadruple / binary128</td>
+<td>128</td>
+<td>1</td>
+<td>15</td>
+<td>112 (+1 impl.)</td>
+<td>16383</td>
+<td><span class="math-inline">\(\approx [3.36 \cdot 10^{-4932},\ 1.19 \cdot 10^{+4932}]\)</span></td>
+</tr>
+<tr>
+<td><strong>FP256</strong></td>
+<td>Octuple / binary256</td>
+<td>256</td>
+<td>1</td>
+<td>19</td>
+<td>236 (+1 impl.)</td>
+<td>262143</td>
+<td><span class="math-inline">\(\approx [10^{-78913},\ 10^{+78913}]\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="arrotondamento-ieee-754-con-bit-guard-g-round-r-e-sticky-s-slide-4850">Arrotondamento IEEE 754 con bit Guard (G), Round (R) e Sticky (S) (slide 48–50)</h3>
+<p>Durante la codifica e i calcoli intermedi, IEEE 754 mantiene <strong>tre bit nascosti</strong> immediatamente a destra del bit meno significativo della mantissa:</p>
+<ul>
+<li><strong>G (Guard)</strong> e <strong>R (Round):</strong> due bit aggiuntivi esatti subito a destra della mantissa.</li>
+<li><strong>S (Sticky):</strong> vale <code>1</code> se <strong>almeno uno</strong> dei bit ancora più a destra (persi durante uno shift) era <code>1</code> (OR logico di tutti i bit scartati).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>G</th>
+<th>R</th>
+<th>S</th>
+<th>Decisione di arrotondamento (<strong>Round to Even</strong>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td><code>x</code></td>
+<td><code>x</code></td>
+<td><strong>+0</strong> (la mantissa non cambia)</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td><code>1</code></td>
+<td><code>x</code></td>
+<td><strong>+1</strong> (arrotonda per eccesso)</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td><code>0</code></td>
+<td><code>1</code></td>
+<td><strong>+1</strong> (arrotonda per eccesso)</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td><code>0</code></td>
+<td><code>0</code></td>
+<td><strong>Pareggio (<em>tie</em>) → Round to Even:</strong> se l'ultimo bit (LSB) della mantissa è <code>0</code> (pari) → <strong>+0</strong>; se è <code>1</code> (dispari) → <strong>+1</strong></td>
+</tr>
+</tbody>
+</table>
+<figure><img src="images/04_real_p048.png" alt="Regola di arrotondamento IEEE 754 con bit G, R, S" /><figcaption>Regola di arrotondamento IEEE 754 con bit G, R, S</figcaption></figure>
+<h4 id="i-4-esempi-numerici-fp16-slide-4950">I 4 esempi numerici FP16 (slide 49–50)</h4>
+<table>
+<thead>
+<tr>
+<th>Risultato intermedio FP16 (<span class="math-inline">\(\cdot 2^{-2}\)</span>)</th>
+<th>Bit extra (8 bit)</th>
+<th>G</th>
+<th>R</th>
+<th>S (OR ultimi 6 bit)</th>
+<th>LSB mantissa</th>
+<th>Azione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1.0111100101</code> <code>01011010</code></td>
+<td><code>01011010</code></td>
+<td><code>0</code></td>
+<td><code>1</code></td>
+<td><code>1</code></td>
+<td><code>1</code></td>
+<td><strong>+0</strong> (<code>G=0</code>)</td>
+</tr>
+<tr>
+<td><code>1.0111100101</code> <code>10011010</code></td>
+<td><code>10011010</code></td>
+<td><code>1</code></td>
+<td><code>0</code></td>
+<td><code>1</code></td>
+<td><code>1</code></td>
+<td><strong>+1</strong> (<code>GRS=101</code>)</td>
+</tr>
+<tr>
+<td><code>1.0111100101</code> <code>10000000</code></td>
+<td><code>10000000</code></td>
+<td><code>1</code></td>
+<td><code>0</code></td>
+<td><code>0</code></td>
+<td><code>1</code> (dispari)</td>
+<td><strong>+1</strong> (<em>tie</em>, round to even)</td>
+</tr>
+<tr>
+<td><code>1.0111100100</code> <code>10000000</code></td>
+<td><code>10000000</code></td>
+<td><code>1</code></td>
+<td><code>0</code></td>
+<td><code>0</code></td>
+<td><code>0</code> (pari)</td>
+<td><strong>+0</strong> (<em>tie</em>, round to even)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="parte-5-single-instruction-multiple-data-simd">Parte 5 — Single Instruction Multiple Data (SIMD)</h1>
+<p><em>(Riferimento: <code>1.5 - SIMD.pdf</code>, 114 slide)</em></p>
+<h2 id="51-da-sisd-e-pipelining-al-paradigma-simd">5.1 Da SISD e Pipelining al paradigma SIMD</h2>
+<h3 id="sisd-superscalari-e-pipelining-slide-24">SISD, Superscalari e Pipelining (slide 2–4)</h3>
+<ul>
+<li><strong>SISD (<em>Single Instruction Single Data</em>):</strong> un microprocessore single-core scalare esegue sequenzialmente una singola istruzione sui propri dati (es. <code>LW R2, 0x8000(R10)</code> → <code>ADD R1, R2, R3</code> → <code>XOR R5, R1, R3</code>).</li>
+<li><strong>Processori superscalari:</strong> leggono ed eseguono contemporaneamente più istruzioni (2 o più) moltiplicando le unità funzionali.</li>
+<li><strong>Pipelining:</strong> strategia fondamentale per aumentare il <strong>throughput</strong> mantenendo inalterata la <strong>latenza</strong> di ciascuna istruzione, sovrapponendo l'esecuzione di più istruzioni in fasi diverse (es. pipeline a 5 stadi).<ul>
+<li><em>Effetti collaterali:</em> dipendenze tra dati di istruzioni sovrapposte (gestite ad esempio tramite <strong>forwarding</strong>) e stalli se l'accesso alla memoria è lento (risolti con le <strong>cache</strong>).</li>
+<li>Altre tecniche addizionali: <strong>Out-of-Order Execution</strong>.</li>
+</ul>
+</li>
+</ul>
+<figure><img src="images/05_simd_p003.png" alt="Pipelining a 5 stadi" /><figcaption>Pipelining a 5 stadi</figcaption></figure>
+<h3 id="il-paradigma-simd-slide-58">Il paradigma SIMD (slide 5–8)</h3>
+<p>Una singola istruzione <strong>SIMD (<em>Single Instruction Multiple Data</em>)</strong> applica <strong>la medesima operazione contemporaneamente su più dati</strong> compattati all'interno di <strong>registri estesi</strong> della CPU (64, 128, 256, 512 bit).</p>
+<ul>
+<li><strong>Confronto:</strong><ul>
+<li>SISD: <code>ADD R1, R2, R3</code> → <code>R1 = R2 + R3</code> (1 somma)</li>
+<li>SIMD: <code>XADD XR1, XR2, XR3</code> → esegue in parallelo <code>XR1[0] = XR2[0] + XR3[0]</code>, <code>XR1[1] = XR2[1] + XR3[1]</code>, <code>XR1[2] = XR2[2] + XR3[2]</code>, <code>XR1[3] = XR2[3] + XR3[3]</code> (4 somme contemporanee).</li>
+</ul>
+</li>
+<li><strong>Vantaggi architetturali:</strong> incrementa il <strong>parallelismo a livello di dati (<em>data-level parallelism</em>)</strong>, si combina con il pipelining e richiede modifiche hardware modeste rispetto a SISD (ALU addizionali con basso overhead di silicio).</li>
+<li><strong>Supporto ISA:</strong> presente in quasi tutte le ISA diffuse (<strong>x86, ARM, RISC-V</strong>), con set di istruzioni diversi ma funzionalità analoghe. All'interno della stessa ISA si tende a mantenere retrocompatibilità, anche se alcune estensioni storiche (es. MMX) sono deprecate.</li>
+</ul>
+<figure><img src="images/05_simd_p006.png" alt="Paradigma di elaborazione SIMD: registri estesi XADD" /><figcaption>Paradigma di elaborazione SIMD: registri estesi XADD</figcaption></figure>
+<hr />
+<h2 id="52-evoluzione-delle-estensioni-simd-x86-arm-e-risc-v">5.2 Evoluzione delle estensioni SIMD: x86, ARM e RISC-V</h2>
+<p>Proposto originariamente negli <strong>anni '60</strong> per supercalcolatori paralleli, il paradigma SIMD si è diffuso nelle CPU general-purpose nei <strong>primi anni '90</strong> grazie alla crescita delle applicazioni multimediali (audio, video, encoding, real-time processing).</p>
+<h3 id="evoluzione-x86-slide-914">Evoluzione x86 (slide 9–14)</h3>
+<table>
+<thead>
+<tr>
+<th>Anno</th>
+<th>Estensione</th>
+<th>Architettura / CPU</th>
+<th>Ampiezza registri</th>
+<th>N° Registri</th>
+<th>Caratteristiche principali</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1996</strong></td>
+<td><strong>Intel MMX</strong> (<em>MultiMedia eXtension</em>)</td>
+<td>Pentium</td>
+<td>64 bit (1/8 AVX-512)</td>
+<td>8 (ricavati dai registri FP)</td>
+<td>57 istruzioni, solo interi (8, 16, 32, 64 bit); oggi <strong>deprecata</strong></td>
+</tr>
+<tr>
+<td><strong>1998</strong></td>
+<td><strong>AMD 3DNow!</strong> <em>(nota: slide 10 riporta typo "1988", slide 13 riporta correttamente "1998")</em></td>
+<td>AMD K6</td>
+<td>64 bit</td>
+<td>8</td>
+<td>Prima estensione con supporto <strong>floating-point</strong>; oggi <strong>deprecata</strong></td>
+</tr>
+<tr>
+<td><strong>1999</strong> <em>(2000 su slide 13)</em></td>
+<td><strong>Intel SSE</strong> (<em>Streaming SIMD Extensions</em>)</td>
+<td>Pentium III</td>
+<td>128 bit (1/4 AVX-512)</td>
+<td>8 (32-bit) / 16 (64-bit)</td>
+<td>70 nuove istruzioni, supporto floating-point</td>
+</tr>
+<tr>
+<td><strong>2000</strong></td>
+<td><strong>Intel SSE2</strong></td>
+<td>Pentium 4</td>
+<td>128 bit</td>
+<td>8 / 16</td>
+<td>144 nuove istruzioni, supporto floating-point</td>
+</tr>
+<tr>
+<td><strong>2004</strong></td>
+<td><strong>Intel SSE3</strong></td>
+<td>Pentium 4</td>
+<td>128 bit</td>
+<td>8 / 16</td>
+<td>13 nuove istruzioni, supporto FP e <strong>operazioni orizzontali</strong> intra-registro</td>
+</tr>
+<tr>
+<td><strong>2007</strong></td>
+<td><strong>Intel SSE4</strong>*</td>
+<td>Intel Core</td>
+<td>128 bit</td>
+<td>8 / 16</td>
+<td>54 nuove istruzioni, supporto FP e interi avanzati</td>
+</tr>
+<tr>
+<td><strong>2008</strong></td>
+<td><strong>Intel AVX</strong> (<em>Advanced Vector Extensions</em>)</td>
+<td>Sandy Bridge</td>
+<td>256 bit (1/2 AVX-512)</td>
+<td>8 / 16</td>
+<td>Registri a 256 bit, supporto floating-point</td>
+</tr>
+<tr>
+<td><strong>2013</strong></td>
+<td><strong>Intel AVX2</strong></td>
+<td>Haswell</td>
+<td>256 bit</td>
+<td>8 / 16</td>
+<td>Registri a 256 bit, esteso anche agli <strong>interi</strong></td>
+</tr>
+<tr>
+<td><strong>2016</strong></td>
+<td><strong>Intel AVX-512</strong></td>
+<td>Skylake</td>
+<td>512 bit</td>
+<td><strong>32</strong></td>
+<td><strong>400+ istruzioni</strong></td>
+</tr>
+</tbody>
+</table>
+<figure><img src="images/05_simd_p013.png" alt="Timeline evoluzione SIMD per CPU x86" /><figcaption>Timeline evoluzione SIMD per CPU x86</figcaption></figure>
+<ul>
+<li><strong>Tipi di dato x86:</strong> byte (8 bit), int16, int32 (signed e unsigned), single precision FP (32 bit), double precision FP (64 bit). In generale nell'ISA x86 <strong>non c'è molta ortogonalità</strong> (non tutte le istruzioni supportano tutti i tipi di dato).</li>
+<li>Risorse Intel citate (slide 14):<ul>
+<li>https://www.intel.com/content/www/us/en/support/articles/000005779/processors.html</li>
+<li>https://www.intel.com/content/www/us/en/docs/cpp-compiler/developer-guide-reference/2021-10/intrinsics.html</li>
+</ul>
+</li>
+</ul>
+<h3 id="arm-e-risc-v-slide-1516">ARM e RISC-V (slide 15–16)</h3>
+<ul>
+<li><strong>ARM:</strong><ul>
+<li><strong>NEON:</strong> inizialmente registri a 32/64 bit, attualmente fino a <strong>128 bit</strong>; supporta interi a 8, 16, 32, 64 bit (signed/unsigned) e FP a 16 e 32 bit.</li>
+<li><strong>SVE / SVE2</strong> (per HPC): vettori di lunghezza variabile da <strong>128 a 2048 bit</strong> con step di 128 bit.</li>
+<li>Risorsa ARM: https://developer.arm.com/documentation/100076/0100/Instruction-Set-Overview/Overview-of-the-Arm-Architecture/Advanced-SIMD?lang=en</li>
+</ul>
+</li>
+<li><strong>RISC-V:</strong><ul>
+<li><strong>RVV (<em>RISC-V Vector Extension</em>):</strong> definisce <strong>32 registri</strong> di dimensione pari a una potenza di 2 <strong>non prefissata</strong> ma configurabile dai progettisti della CPU; dati di taglia potenza di 2 (<span class="math-inline">\(\ge 8\)</span> bit).</li>
+<li>Risorsa RISC-V: https://eupilot.eu/wp-content/uploads/2022/11/RISC-V-VectorExtension-1-1.pdf</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="53-intrinsics-tipi-sse-gestione-memoria-allineamento-cache-e-performance-counters">5.3 Intrinsics, tipi SSE, gestione memoria, allineamento, cache e performance counters</h2>
+<h3 id="assembly-vs-intrinsics-slide-1718">Assembly vs Intrinsics (slide 17–18)</h3>
+<p>Le operazioni SIMD comuni includono: lettura/scrittura veloce, packing/unpacking, interleaving/de-interleaving, operazioni aritmetiche (somme, sottrazioni, moltiplicazioni), min/max, replica/broadcast, saturazione e <strong>SAD</strong> (<em>Sum of Absolute Differences</em>).</p>
+<p>Anziché scrivere codice inline assembly, si usano normalmente gli <strong>Intrinsics</strong>: funzioni <em>inline</em> che corrispondono a singole (o brevi sequenze di) istruzioni assembly SIMD.</p>
+<ul>
+<li><strong>Vantaggio:</strong> codice molto più leggibile e semplice da scrivere/mantenere.</li>
+<li><strong>Svantaggio:</strong> minore controllo a bassissimo livello rispetto all'assembly puro (es. non si può scegliere esplicitamente quale registro fisico della CPU utilizzare).</li>
+</ul>
+<h3 id="tipi-di-dato-x86-sse-a-128-bit-slide-1920">Tipi di dato x86 SSE a 128 bit (slide 19–20)</h3>
+<table>
+<thead>
+<tr>
+<th>Tipo C/C++ SSE</th>
+<th>Contenuto / Elementi compattati</th>
+<th>Suffisso tipico negli intrinsics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__m128i</code></td>
+<td>16 × 8 bit (interi signed / unsigned)</td>
+<td><code>epi8</code> (signed), <code>epu8</code> (unsigned)</td>
+</tr>
+<tr>
+<td><code>__m128i</code></td>
+<td>8 × 16 bit (interi signed / unsigned)</td>
+<td><code>epi16</code> (signed), <code>epu16</code> (unsigned)</td>
+</tr>
+<tr>
+<td><code>__m128i</code></td>
+<td>4 × 32 bit (interi signed / unsigned)</td>
+<td><code>epi32</code> (signed), <code>epu32</code> (unsigned)</td>
+</tr>
+<tr>
+<td><code>__m128i</code></td>
+<td>2 × 64 bit (interi signed)</td>
+<td><code>epi64</code></td>
+</tr>
+<tr>
+<td><code>__m128</code></td>
+<td>4 × 32 bit (float singola precisione)</td>
+<td><code>ps</code> (<em>packed single</em>)</td>
+</tr>
+<tr>
+<td><code>__m128d</code></td>
+<td>2 × 64 bit (double doppia precisione)</td>
+<td><code>pd</code> (<em>packed double</em>)</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="images/05_simd_p020.png" alt="Tipi di dati in x86 SSE a 128 bit" /><figcaption>Tipi di dati in x86 SSE a 128 bit</figcaption></figure>
+<h3 id="lettura-scrittura-allineamento-e-allocazione-dinamica-slide-2130">Lettura, scrittura, allineamento e allocazione dinamica (slide 21–30)</h3>
+<ul>
+<li><strong>Load allineati (16 byte):</strong><ul>
+<li><code>__m128i _mm_load_si128(__m128i const* mem_addr)</code></li>
+<li><code>__m128 _mm_load_ps(float const* mem_addr)</code></li>
+<li><code>__m128d _mm_load_pd(double const* mem_addr)</code></li>
+</ul>
+</li>
+<li><strong>Store allineati (16 byte):</strong><ul>
+<li><code>void _mm_store_si128(__m128i* mem_addr, __m128i a)</code></li>
+<li><code>void _mm_store_ps(float* mem_addr, __m128 a)</code></li>
+<li><code>void _mm_store_pd(double* mem_addr, __m128d a)</code></li>
+</ul>
+</li>
+</ul>
+<figure><img src="images/05_simd_p024.png" alt="Scrittura di un registro esteso SSE in memoria" /><figcaption>Scrittura di un registro esteso SSE in memoria</figcaption></figure>
+<ul>
+<li><strong>Allineamento con le linee di cache:</strong> poiché i trasferimenti passano attraverso le cache (organizzate in linee allineate a potenze di 2), accedere a indirizzi <strong>disallineati</strong> causa penalità prestazionali o addirittura <em>fault</em>. In C/C++ si forza l'allineamento statico con:
+  <code>c
+  int A[8] __attribute__((aligned(16))); // allineato a 16 byte (128 bit)</code></li>
+<li><strong>Accessi non allineati</strong> (da evitare se possibile; preferire sempre dati allineati):<ul>
+<li><code>__m128i _mm_loadu_si128(__m128i const* mem_addr)</code></li>
+<li><code>void _mm_storeu_si128(__m128i* mem_addr, __m128i a)</code></li>
+</ul>
+</li>
+<li><strong>Allocazione dinamica allineata:</strong>
+  ```c
+  void* _mm_malloc(size_t size, size_t align);
+  void  _mm_free(void* mem_addr);</li>
+</ul>
+<p>char <em>SIMD_array = (char <em>) _mm_malloc(1024, 16);
+  // ...
+  _mm_free(SIMD_array);
+  <code>``
+- **Controllo della cache e istruzioni Stream (SSE 4.1):**
+    -</code>void _mm_clflush(void const</em> p)<code>: invalida in **tutti** i livelli di cache la linea contenente</code>p<code>(attenzione: forte impatto negativo sulle prestazioni!).
+    -</code>void _mm_prefetch(char const</em> p, int i)<code>: suggerimento (*hint*) al compilatore/CPU per precaricare i dati secondo 4 strategie (</code>i = 0, 1, 2, 3<code>, dove</code>3<code>suggerisce non-temporal / no caching).
+    -</code>__m128i _mm_stream_load_si128(void* mem_addr)`: carica 128 bit <strong>senza inquinare la cache</strong> (a meno che il dato non sia già in cache). <strong>Richiede allineamento a 16 byte</strong>, altrimenti genera eccezione.</p>
+<h3 id="esempio-completo-copia-di-un-vettore-con-sse-slide-3134">Esempio completo: copia di un vettore con SSE (slide 31–34)</h3>
+<pre><code class="language-cpp">#include &lt;stdio.h&gt;
+#include &lt;immintrin.h&gt;
+#define VECTOR_LENGTH 32
+#define SSE_DATA_LANE 16
+#define DATA_SIZE 1
+
+void print_output(char *A, char *B, int length) {
+    for (int i = 0; i &lt; VECTOR_LENGTH; i++) {
+        printf(&quot;A[%d]=%d, B[%d]=%d\n&quot;, i, A[i], i, B[i]);
+    }
+}
+
+int main() {
+    char A[VECTOR_LENGTH] __attribute__((aligned(SSE_DATA_LANE)));
+    char B[VECTOR_LENGTH] __attribute__((aligned(SSE_DATA_LANE)));
+    __m128i *p_A = (__m128i*) A;
+    __m128i *p_B = (__m128i*) B;
+    __m128i XMM_SSE_REG;
+
+    for (int i = 0; i &lt; VECTOR_LENGTH; i++) { A[i] = i; B[i] = 0; }
+
+    printf(&quot;\nInput data:\n&quot;);
+    print_output(A, B, VECTOR_LENGTH);
+
+    for (int i = 0; i &lt; VECTOR_LENGTH * DATA_SIZE / SSE_DATA_LANE; i++) {
+        XMM_SSE_REG = _mm_load_si128(p_A + i);
+        _mm_store_si128(p_B + i, XMM_SSE_REG);
+    }
+
+    printf(&quot;\nOutput data:\n&quot;);
+    print_output(A, B, VECTOR_LENGTH);
+}
+</code></pre>
+<ul>
+<li><strong>Compilazione:</strong> <code>g++ -msse4 copy_array.cpp -o copy_array</code> (<code>-msse4</code> opzionale in questo caso).</li>
+<li><strong>Ambienti alternativi</strong> (es. per utenti Apple Silicon M):<ul>
+<li>Programiz: https://www.programiz.com/c-programming/online-compiler/</li>
+<li>Compiler Explorer: https://godbolt.org/</li>
+</ul>
+</li>
+</ul>
+<h3 id="performance-counters-__rdtsc-e-autovettorizzazione-slide-3539">Performance Counters (<code>__rdtsc</code>) e Autovettorizzazione (slide 35–39)</h3>
+<p>Le CPU x86 integrano contatori <em>free-running</em> a 64 bit incrementati ad ogni ciclo di clock, leggibili tramite <code>unsigned __int64 __rdtsc()</code>:</p>
+<pre><code class="language-cpp">#include &lt;stdio.h&gt;
+#include &lt;immintrin.h&gt;
+#ifdef _WIN32
+#include &lt;intrin.h&gt;
+#else
+#include &lt;x86intrin.h&gt;
+#endif
+
+int main() {
+    uint64_t clock_counter_start = __rdtsc();
+    // porzione di codice da valutare
+    uint64_t clock_counter_end = __rdtsc();
+    printf(&quot;\nElapsed clocks: %lu\n&quot;, (unsigned long)(clock_counter_end - clock_counter_start));
+}
+</code></pre>
+<ul>
+<li><strong>Autovettorizzazione in GCC/G++:</strong><ul>
+<li><code>-O0</code> (nessuna ottimizzazione), <code>-O1</code>, <code>-O2</code>, <code>-O3</code> (massima ottimizzazione; abilita di default <code>-ftree-vectorize</code>).</li>
+<li>Esempio completo: <code>g++ -O3 -msse2 -ftree-vectorize -ftree-loop-linear code.cpp -o code_ex</code>.</li>
+<li>Sebbene i compilatori siano efficaci su cicli semplici, difficilmente sostituiscono la progettazione manuale SIMD su algoritmi complessi.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="54-manipolazione-dati-nei-registri-confronti-maschere-e-programmazione-branchless">5.4 Manipolazione dati nei registri, confronti, maschere e programmazione branchless</h2>
+<h3 id="predisposizione-estrazione-inserimento-e-operazioni-bitwise-slide-4044-54">Predisposizione, estrazione, inserimento e operazioni bitwise (slide 40–44, 54)</h3>
+<ul>
+<li><strong>Caricamento esplicito (poco efficiente):</strong> <code>__m128i _mm_set_epi32(int e3, int e2, int e1, int e0)</code> — <strong>attenzione all'ordine dei parametri</strong> rispetto alla collocazione nei bit <code>[127..0]</code> (il primo parametro va nella lane più alta <code>[127..96]</code>, l'ultimo in <code>[31..0]</code>).</li>
+<li><strong>Estrazione singolo elemento:</strong> <code>int _mm_extract_epi32(__m128i a, const int imm8)</code> (disponibile per 8, 16, 32 bit).</li>
+<li><strong>Copia con inserimento di un elemento:</strong> <code>__m128i _mm_insert_epi16(__m128i a, int i, const int imm8)</code> (es. <code>dest = _mm_insert_epi16(a, 68, 3)</code>).</li>
+<li><strong>Operazioni logiche bitwise:</strong><ul>
+<li><code>_mm_and_si128(a, b)</code>, <code>_mm_or_si128(a, b)</code>, <code>_mm_xor_si128(a, b)</code></li>
+<li><code>_mm_andnot_si128(a, b)</code> → calcola <code>NOT(a) AND b</code> (molto utile per mascheramenti).</li>
+</ul>
+</li>
+</ul>
+<figure><img src="images/05_simd_p043.png" alt="Operazioni logiche bitwise AND, OR, XOR" /><figcaption>Operazioni logiche bitwise AND, OR, XOR</figcaption></figure>
+<h3 id="shift-shuffling-packing-unpacking-conversione-e-blending-slide-4553">Shift, Shuffling, Packing, Unpacking, Conversione e Blending (slide 45–53)</h3>
+<table>
+<thead>
+<tr>
+<th>Categoria</th>
+<th>Intrinsics principali</th>
+<th>Comportamento ed esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shift</strong> (16, 32, 64 bit: SLL, SRL, SRA)</td>
+<td><code>_mm_slli_epi16(a, imm8)</code><br><code>_mm_sll_epi16(a, count)</code><br><code>_mm_slli_si128(a, imm8)</code></td>
+<td>Shift per elemento con immediato o registro <code>count</code>; <code>_mm_slli_si128</code> shifta l'intero registro a 128 bit di <code>imm8</code> <strong>byte</strong></td>
+</tr>
+<tr>
+<td><strong>Shuffling</strong></td>
+<td><code>_mm_shuffle_epi32(a, imm8)</code></td>
+<td>Smista le lane secondo <code>imm8</code> (es. <code>imm8 = 27 = 00011011₂</code> trasforma <code>A3 A2 A1 A0</code> → <code>A0 A1 A2 A3</code>)</td>
+</tr>
+<tr>
+<td><strong>Packing unsigned</strong> (con saturazione)</td>
+<td><code>_mm_packus_epi16(a, b)</code> (16→8)<br><code>_mm_packus_epi32(a, b)</code> (32→16)</td>
+<td>Impacchetta due registri saturando al range unsigned (es. <code>132000</code> → <code>65535</code>, <code>255</code> → <code>255</code>)</td>
+</tr>
+<tr>
+<td><strong>Packing signed</strong> (con saturazione)</td>
+<td><code>_mm_packs_epi16(a, b)</code> (16→8)<br><code>_mm_packs_epi32(a, b)</code> (32→16)</td>
+<td>Impacchetta due registri saturando al range signed (es. <code>-132000</code> → <code>-32768</code>, <code>180245</code> → <code>32767</code>)</td>
+</tr>
+<tr>
+<td><strong>Unpacking</strong> (interleaving)</td>
+<td><code>_mm_unpacklo_epi32(a, b)</code><br><code>_mm_unpackhi_epi32(a, b)</code></td>
+<td>Intercala le metà basse (<code>B1 A1 B0 A0</code>) o alte di <code>a</code> e <code>b</code> (disponibile per 8, 16, 32, 64 bit)</td>
+</tr>
+<tr>
+<td><strong>Conversione (estensione)</strong></td>
+<td><code>_mm_cvtepi8_epi16(a)</code></td>
+<td>Estende con segno gli <strong>8 byte meno significativi</strong> di <code>a</code> a 8 interi signed a 16 bit</td>
+</tr>
+<tr>
+<td><strong>Blending</strong></td>
+<td><code>_mm_blend_epi16(a, b, imm8)</code> (solo 16 bit)<br><code>_mm_blendv_epi8(a, b, mask)</code> (solo 8 bit)</td>
+<td>Seleziona elementi da <code>a</code> o <code>b</code> in base ai bit di <code>imm8</code> (es. <code>11001010</code>) oppure al <strong>bit più significativo (MSB)</strong> di ogni byte in <code>mask</code> (es. <code>80h</code> prende <code>b</code>, <code>00h</code> prende <code>a</code>)</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="images/05_simd_p045.png" alt="Shift SIMD _mm_slli_epi16" /><figcaption>Shift SIMD _mm_slli_epi16</figcaption></figure>
+<figure><img src="images/05_simd_p048.png" alt="Packing unsigned con saturazione _mm_packus_epi32" /><figcaption>Packing unsigned con saturazione _mm_packus_epi32</figcaption></figure>
+<figure><img src="images/05_simd_p050.png" alt="Unpacking / Interleaving _mm_unpacklo_epi32" /><figcaption>Unpacking / Interleaving _mm_unpacklo_epi32</figcaption></figure>
+<figure><img src="images/05_simd_p053.png" alt="Blending con registro maschera _mm_blendv_epi8" /><figcaption>Blending con registro maschera _mm_blendv_epi8</figcaption></figure>
+<h3 id="confronti-maschere-programmazione-branchless-e-minmax-slide-5565">Confronti, Maschere, Programmazione Branchless e Min/Max (slide 55–65)</h3>
+<p>In SIMD esiste <strong>un solo flusso di istruzioni</strong>: non è possibile eseguire salti condizionati (<em>branch</em>) diversi per ciascuna lane. Al loro posto si usano <strong>istruzioni di confronto</strong> che producono <strong>maschere</strong> (<code>FFFFh</code> / tutti <code>1</code> se vero, <code>0000h</code> / tutti <code>0</code> se falso):</p>
+<ul>
+<li><strong>EQ:</strong> <code>_mm_cmpeq_epi8/16/32/64</code></li>
+<li><strong>GT (signed):</strong> <code>_mm_cmpgt_epi8/16/32/64</code></li>
+<li><strong>LT (signed):</strong> <code>_mm_cmplt_epi8/16/32</code></li>
+</ul>
+<h4 id="esempio-branchless-selezione-dei-minimi-tra-prev_mins-e-new_data-8-int16-signed-slide-5862">Esempio branchless: selezione dei minimi tra <code>prev_mins</code> e <code>new_data</code> (8× int16 signed, slide 58–62)</h4>
+<p>Poiché <code>_mm_blendv</code> <strong>non esiste per interi a 16 bit</strong>, si usano maschere e operazioni logiche bitwise:</p>
+<ol>
+<li><code>mask = _mm_cmplt_epi16(new_data, prev_mins);</code> (<code>FFFFh</code> dove <code>new_data &lt; prev_mins</code>, <code>0000h</code> altrimenti).</li>
+<li><code>temp_1 = _mm_and_si128(mask, new_data);</code> (mantiene solo i nuovi minimi).</li>
+<li><code>temp_2 = _mm_andnot_si128(mask, prev_mins);</code> (mantiene solo i vecchi minimi rimasti validi; <em>(nota: la slide 61 scrive <code>_mm_pandnot_si128</code> / <code>_mm_por_si128</code>, i nomi standard degli intrinsics SSE sono <code>_mm_andnot_si128</code> e <code>_mm_or_si128</code>)</em>).</li>
+<li><code>prev_mins = _mm_or_si128(temp_1, temp_2);</code> (fonde i due risultati).</li>
+</ol>
+<figure><img src="images/05_simd_p058.png" alt="Confronto senza branch e maschere SIMD" /><figcaption>Confronto senza branch e maschere SIMD</figcaption></figure>
+<h4 id="scrittura-condizionata-in-memoria-e-istruzioni-dedicate-minmax">Scrittura condizionata in memoria e istruzioni dedicate Min/Max</h4>
+<ul>
+<li>
+<p><strong>Scrittura condizionata (solo byte, latenza 6 clock, anche non allineata):</strong><br />
+<code>void _mm_maskmoveu_si128(__m128i a, __m128i mask, char* mem_addr)</code> — scrive in memoria solo i byte per cui l'MSB del corrispondente byte in <code>mask</code> è <code>1</code>, lasciando invariati gli altri.</p>
+</li>
+<li>
+<p><strong>Istruzioni dedicate Min/Max (8, 16, 32 bit signed e unsigned):</strong><br />
+<code>_mm_max_epi8/16/32</code>, <code>_mm_max_epu8/16/32</code> (e analoghe <code>_mm_min_*</code>).</p>
+</li>
+<li>
+<p><strong>Minimo con indice (<code>minpos</code>, solo 16 bit unsigned):</strong><br />
+<code>__m128i _mm_minpos_epu16(__m128i a)</code> — trova il minimo tra gli 8 elementi uint16 e restituisce il <strong>valore minimo nei bit <code>[15..0]</code></strong> e il suo <strong>indice nei bit <code>[18..16]</code></strong>.</p>
+</li>
+</ul>
+<hr />
+<h2 id="55-aritmetica-simd-saturazione-operazioni-orizzontali-sad-e-moltiplicazioni">5.5 Aritmetica SIMD, saturazione, operazioni orizzontali, SAD e moltiplicazioni</h2>
+<h3 id="signed-vs-unsigned-e-saturazione-slide-6775">Signed vs Unsigned e Saturazione (slide 67–75)</h3>
+<ul>
+<li>Uno stesso byte (es. <code>10001111₂</code>) rappresenta <code>143</code> in unsigned (<span class="math-inline">\([0, 255]\)</span>) oppure <code>-113</code> in signed (<span class="math-inline">\([-128, +127]\)</span>). Le operazioni di somma e sottrazione usano le <strong>stesse ALU</strong>; inoltre la maggior parte delle istruzioni SIMD x86 <strong>non modifica i FLAG della CPU</strong>.</li>
+<li><strong>Saturazione:</strong> elimina gli errori di wrap-around da overflow bloccando il risultato al valore estremo rappresentabile (es. in audio/video: <code>-100 + (-50) = -128</code> in byte signed).</li>
+<li><strong>Add/Sub su byte:</strong><ul>
+<li>Senza saturazione (signed o unsigned): <code>_mm_add_epi8(a, b)</code>, <code>_mm_sub_epi8(a, b)</code> (wrap-around in caso di overflow).</li>
+<li>Con saturazione (<strong>solo signed</strong> <code>epi8</code> e <code>epi16</code>): <code>_mm_adds_epi8(a, b)</code>, <code>_mm_subs_epi8(a, b)</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="valore-assoluto-operazioni-orizzontali-sad-media-e-sign-slide-7679-8890">Valore assoluto, Operazioni orizzontali, SAD, Media e Sign (slide 76–79, 88–90)</h3>
+<ul>
+<li><strong>Valore assoluto (signed 8, 16, 32 bit):</strong> <code>_mm_abs_epi8/16/32(a)</code>.</li>
+</ul>
+<figure><img src="images/05_simd_p076.png" alt="Valore assoluto SIMD _mm_abs_epi32" /><figcaption>Valore assoluto SIMD _mm_abs_epi32</figcaption></figure>
+<ul>
+<li><strong>Add/Sub orizzontali</strong> (sommano/sottraggono coppie di elementi adiacenti intra-registro):<ul>
+<li>Senza saturazione (signed 16 e 32 bit): <code>_mm_hadd_epi16/32(a, b)</code>, <code>_mm_hsub_epi16/32(a, b)</code>.</li>
+<li>Con saturazione (<strong>solo signed 16 bit</strong>): <code>_mm_hadds_epi16(a, b)</code>, <code>_mm_hsubs_epi16(a, b)</code>.</li>
+<li>Le somme/sottrazioni verticali esistono anche per registri a 64 bit (<code>__m64</code>).</li>
+</ul>
+</li>
+<li><strong>SAD (<em>Sum of Absolute Differences</em>):</strong> istruzioni dedicate molto usate in <em>computer vision</em> per misurare la similarità tra due immagini o patch.</li>
+</ul>
+<figure><img src="images/05_simd_p079.png" alt="SAD — Sum of Absolute Differences" /><figcaption>SAD — Sum of Absolute Differences</figcaption></figure>
+<ul>
+<li>
+<p><strong>Media approssimata (<code>avg</code>, solo unsigned 8 e 16 bit, latenza 1 clock):</strong><br />
+<code>_mm_avg_epu8(a, b)</code>, <code>_mm_avg_epu16(a, b)</code> — somma gli elementi corrispondenti e shifta a destra di 1 bit <em>(nota: nello standard Intel SSE, <code>PAVGB</code>/<code>PAVGW</code> calcola <code>(a + b + 1) &gt;&gt; 1</code> arrotondando per eccesso; le slide mostrano concettualmente <code>(a + b) &gt;&gt; 1</code> evidenziando la divisione per 2 via shift)</em>.</p>
+</li>
+<li>
+<p><strong>Cambio di segno condizionato (<code>sign</code>, signed 8, 16, 32 bit):</strong><br />
+<code>_mm_sign_epi8/16/32(a, b)</code> → <code>dest[i] = 0</code> se <code>b[i] == 0</code>; <code>a[i]</code> se <code>b[i] &gt; 0</code>; <code>-a[i]</code> se <code>b[i] &lt; 0</code>.</p>
+</li>
+</ul>
+<h3 id="moltiplicazioni-intere-simd-slide-9195">Moltiplicazioni intere SIMD (slide 91–95)</h3>
+<p>Poiché il prodotto di due interi a <span class="math-inline">\(N\)</span> bit richiede <strong><span class="math-inline">\(2N\)</span> bit</strong>, SSE offre diverse strategie:</p>
+<table>
+<thead>
+<tr>
+<th>Intrinsic</th>
+<th>Tipi supportati</th>
+<th>Comportamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_mm_mul_epu32(a, b)</code> / <code>_mm_mul_epi32(a, b)</code></td>
+<td>32 bit (unsigned / signed)</td>
+<td>Moltiplicazione <strong>completa</strong> <span class="math-inline">\(32 \times 32 \to 64\text{ bit}\)</span>, ma solo sulle <strong>2 lane pari</strong> (indici 0 e 2)</td>
+</tr>
+<tr>
+<td><code>_mm_mullo_epi16(a, b)</code> / <code>_mm_mullo_epi32(a, b)</code></td>
+<td>16 o 32 bit</td>
+<td>Moltiplica <strong>tutte le lane</strong> mantenendo solo la <strong>parte bassa</strong> (tronca i bit più significativi)</td>
+</tr>
+<tr>
+<td><code>_mm_mulhi_epu16(a, b)</code> / <code>_mm_mulhi_epi16(a, b)</code></td>
+<td>Solo 16 bit (unsigned / signed)</td>
+<td>Moltiplica tutte le 8 lane mantenendo solo i <strong>16 bit più significativi</strong> del prodotto a 32 bit</td>
+</tr>
+<tr>
+<td><code>_mm_mulhrs_epi16(a, b)</code> (<em>Multiply High Round Scale</em>, <strong>latenza 5 clock</strong>)</td>
+<td>Solo 16 bit signed</td>
+<td>1) Prodotto <span class="math-inline">\(16 \times 16 \to 32\text{ bit}\)</span>; 2) shift a destra di 14 bit (<code>&gt;&gt; 14</code>, tiene 18 bit); 3) somma <code>+1</code> per arrotondare; 4) memorizza i bit <strong><code>[16..1]</code></strong>. Esempio: <span class="math-inline">\(2000 \times 1000 = 2\,000\,000 \to \mathbf{61_{10}}\)</span></td>
+</tr>
+</tbody>
+</table>
+<figure><img src="images/05_simd_p094.png" alt="Moltiplicazione _mm_mulhrs_epi16" /><figcaption>Moltiplicazione _mm_mulhrs_epi16</figcaption></figure>
+<hr />
+<h2 id="56-caso-di-studio-somma-degli-elementi-di-un-array-di-byte-unsigned">5.6 Caso di studio: somma degli elementi di un array di byte unsigned</h2>
+<p><em>(Slide 80–87)</em></p>
+<p><strong>Problema:</strong> calcolare <code>unsigned int sum = 0; for (i = 0; i &lt; length; i++) sum += A[i];</code> con <code>unsigned char A[length]</code>.</p>
+<ol>
+<li><strong>Estensione 8 → 16 bit:</strong> la somma di due byte richiede 9 bit (max <span class="math-inline">\(255 + 255 = 510\)</span>). Si convertono quindi i 16 byte di <code>XMM_1</code> in due registri da 8 elementi a 16 bit (<code>XMM_2</code> e <code>XMM_3</code>) usando <code>_mm_unpacklo_epi8</code> e <code>_mm_unpackhi_epi8</code> con un registro di tutti zeri <code>XMM_0</code>.</li>
+</ol>
+<figure><img src="images/05_simd_p081.png" alt="Estensione 8-&gt;16 bit con unpack per la somma di un array" /><figcaption>Estensione 8-&gt;16 bit con unpack per la somma di un array</figcaption></figure>
+<ol start="2">
+<li><strong>Confronto <code>add</code> verticale vs <code>hadd</code> orizzontale (slide 82–85):</strong></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Istruzione</th>
+<th>Architetture di riferimento (Alderlake, Icelake Xeon, Sapphire Rapids, Skylake)</th>
+<th>Latenza (clock)</th>
+<th>Throughput (CPI)</th>
+<th>Tipo risultato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_mm_add_epi16</code> (verticale)</td>
+<td>Tutte le microarchitetture moderne Intel</td>
+<td><strong>1</strong></td>
+<td><strong>0.33</strong></td>
+<td>Unsigned/Signed (stessa ALU)</td>
+</tr>
+<tr>
+<td><code>_mm_hadd_epi16</code> (orizzontale)</td>
+<td>Tutte le microarchitetture moderne Intel</td>
+<td><strong>2 – 3</strong></td>
+<td><strong>1 – 2</strong></td>
+<td><strong>Signed</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Risulta nettamente più vantaggiosa <strong><code>_mm_add_epi16</code></strong> (minore latenza e miglior throughput/CPI).</p>
+<ol start="3">
+<li><strong>Gestione dell'overflow a 16 bit:</strong><ul>
+<li>Ogni lane a 16 bit unsigned può accumulare al massimo <span class="math-inline">\(65\,535\)</span>. Sommando coppie di byte (<span class="math-inline">\(\le 510\)</span>), dopo <strong>128 addizioni</strong> (<span class="math-inline">\(128 \times 16 = 2048\)</span> byte) si raggiunge al massimo <span class="math-inline">\(128 \times 510 = 65\,280 \le 65\,535\)</span>; alla <strong>129ª addizione</strong> si può avere <span class="math-inline">\(129 \times 510 = 65\,790 &gt; 65\,535\)</span> (<strong>overflow</strong>!).</li>
+<li>Se <code>length &lt;= 2048</code>: accumulo diretto a 16 bit in sicurezza.</li>
+<li>Se <code>length &gt; 2048</code>, esistono <strong>due soluzioni</strong>:<ol>
+<li><strong>Accumulo a blocchi di max 2048 elementi</strong> in accumulatori a 16 bit, scaricati periodicamente in un accumulatore a <strong>32 bit</strong> (overhead di gestione del doppio loop, ma <strong>meno istruzioni di unpack</strong> e <strong>maggiore parallelismo</strong> a 8 vie).</li>
+<li><strong>Estensione diretta a 32 bit</strong> in un unico ciclo: riduce il parallelismo a 4 vie, ma sposta il limite di overflow oltre <span class="math-inline">\(2^{32} / 2^{10} \times 4\)</span> byte.</li>
+</ol>
+</li>
+<li><strong>Riduzione finale:</strong> al termine del ciclo si sommano i 4 accumulatori a 32 bit in <code>XMM_4</code> tramite <code>unpack</code> + <code>add</code> e/o <code>_mm_extract_epi32</code>.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="57-intrinseci-universali-ed-esercizi-svolti">5.7 Intrinseci universali ed esercizi svolti</h2>
+<h3 id="intrinseci-universali-slide-97">Intrinseci universali (slide 97)</h3>
+<p>Per scrivere codice SIMD <strong>portabile e indipendente dall'ISA target</strong> (x86, ARM NEON/SVE, RISC-V RVV), esistono librerie di astrazione ad alte prestazioni:</p>
+<ul>
+<li><strong>OpenCV Universal Intrinsics:</strong> https://docs.opencv.org/4.9.0/d6/dd1/tutorial_univ_intrin.html</li>
+<li><strong>Google Highway</strong> (<em>Efficient and performance-portable vector software</em>): https://github.com/google/highway</li>
+</ul>
+<h3 id="sintesi-e-guida-alla-risoluzione-degli-esercizi-proposti-nelle-slide">Sintesi e guida alla risoluzione degli esercizi proposti nelle slide</h3>
+<ol>
+<li><strong>Esercizio Copia Vettore (slide 36):</strong><ul>
+<li>Allocazione dinamica allineata: sostituire gli array statici con <code>char *A = (char*)_mm_malloc(N, 16);</code> (e <code>_mm_free</code>).</li>
+<li>Misura con <code>__rdtsc()</code> prima e dopo il ciclo di copia.</li>
+<li>Vettori non allineati: <code>_mm_load_si128</code> su puntatore non multiplo di 16 genera <strong>Segmentation Fault (SIGSEGV)</strong>; occorre passare a <code>_mm_loadu_si128</code> / <code>_mm_storeu_si128</code> (con lieve penalità).</li>
+<li>Da <code>char</code> a <code>int</code>: impostare <code>DATA_SIZE = sizeof(int) = 4</code>, così ogni registro contiene 4 interi invece di 16 byte (<code>N * 4 / 16</code> iterazioni).</li>
+<li><code>_mm_clflush</code>: invalidando tutte le linee di cache prima del ciclo, il tempo di copia cresce drasticamente (tutti <em>cache miss</em> → accesso DRAM); invalidando subito dopo ogni lettura si evita l'inquinamento della cache ma si paga il costo dell'istruzione <code>clflush</code>.</li>
+</ul>
+</li>
+<li><strong>Esercizi Minimo in vettore di byte signed (slide 66):</strong><ul>
+<li><em>Esercizio 1:</em> (i) Scalare: ciclo <code>if (A[i] &lt; min) min = A[i];</code>; (ii) Maschere: <code>mask = _mm_cmplt_epi8(cur, mins)</code> + <code>AND</code> / <code>ANDNOT</code> / <code>OR</code>; (iii) Blending: qui <strong>è possibile</strong> usare <code>_mm_blendv_epi8(mins, cur, mask)</code> perché <code>blendv</code> supporta i byte!; (iv) Istruzione dedicata: <code>mins = _mm_min_epi8(mins, cur)</code> (la più veloce, 1 sola istruzione per 16 byte!).</li>
+<li><em>Esercizio 2 (Minimo + Indice):</em> mantenere un registro <code>idx_mins</code> e un registro <code>cur_idx</code> (incrementato di 16 a ogni iterazione o usando l'indice del blocco) aggiornando <code>idx_mins</code> con la <strong>stessa maschera</strong> (<code>_mm_blendv_epi8</code> o <code>AND</code>/<code>ANDNOT</code>/<code>OR</code>) generata da <code>_mm_cmplt_epi8(cur, mins)</code>.</li>
+</ul>
+</li>
+<li><strong>Esercizio Prodotto scalare tra vettori di 4 byte signed (slide 96):</strong><ul>
+<li>Caricare 16 byte (4 vettori da 4 byte <code>&lt;u0,v0&gt;</code>, <code>&lt;u1,v1&gt;</code>, <code>&lt;u2,v2&gt;</code>, <code>&lt;u3,v3&gt;</code>) da ciascun array; estendere i byte signed a 16 bit con <code>_mm_cvtepi8_epi16</code> (parte bassa e parte alta dopo shift di 8 byte); moltiplicare con <code>_mm_mullo_epi16</code> (il prodotto di due byte signed è in <span class="math-inline">\([-16129, +16384]\)</span>, quindi <strong>sta sempre in 16 bit signed senza overflow!</strong>); sommare i 4 prodotti di ciascun vettore con due passi di <code>_mm_hadd_epi16</code> (o estendere a 32 bit prima della somma finale se serve evitare overflow su <span class="math-inline">\(4 \times 16384 = 65536 &gt; 32767\)</span>!).</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="58-appendice-overflow-su-4-bit-somme-e-sottrazioni-unsigned-e-signed">5.8 Appendice: Overflow su 4 bit (somme e sottrazioni unsigned e signed)</h2>
+<p><em>(Slide 98–114)</em></p>
+<p>Per comprendere come l'hardware rileva l'overflow e applica la saturazione, le slide analizzano sistematicamente <strong>16 casi su operandi a 4 bit</strong>:</p>
+<ul>
+<li><strong>Range 4 bit unsigned:</strong> <span class="math-inline">\([0,\ 15]\)</span> (<code>0000₂</code> .. <code>1111₂</code>).</li>
+<li><strong>Range 4 bit signed (Complemento a 2):</strong> <span class="math-inline">\([-8,\ +7]\)</span> (<code>1000₂</code> .. <code>0111₂</code>).</li>
+</ul>
+<h3 id="1-somme-tra-dati-unsigned-4-bit-regola-overflow-mathblock_310">1. Somme tra dati unsigned (4 bit) — Regola overflow: <span class="math-inline">\(C_{\text{out}} = 1\)</span></h3>
+<table>
+<thead>
+<tr>
+<th>Operazione</th>
+<th>Operando A</th>
+<th>Operando B</th>
+<th>Risultato 4 bit</th>
+<th><span class="math-inline">\(C_{\text{out}}\)</span></th>
+<th>Overflow?</th>
+<th>Risultato con saturazione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>12 + 7</code></td>
+<td><code>1100</code> (12)</td>
+<td><code>0111</code> (7)</td>
+<td><code>0011</code> (3)</td>
+<td><code>1</code></td>
+<td><strong>Sì</strong> (<span class="math-inline">\(C_{\text{out}} = 1\)</span>)</td>
+<td><strong>15</strong> (<code>1111</code>)</td>
+</tr>
+<tr>
+<td><code>7 + 8</code></td>
+<td><code>0111</code> (7)</td>
+<td><code>1000</code> (8)</td>
+<td><code>1111</code> (15)</td>
+<td><code>0</code></td>
+<td>No (<span class="math-inline">\(C_{\text{out}} = 0\)</span>)</td>
+<td>15 (<code>1111</code>)</td>
+</tr>
+<tr>
+<td><code>7 + 1</code></td>
+<td><code>0111</code> (7)</td>
+<td><code>0001</code> (1)</td>
+<td><code>1000</code> (8)</td>
+<td><code>0</code></td>
+<td>No (<span class="math-inline">\(C_{\text{out}} = 0\)</span>)</td>
+<td>8 (<code>1000</code>)</td>
+</tr>
+<tr>
+<td><code>7 + 9</code></td>
+<td><code>0111</code> (7)</td>
+<td><code>1001</code> (9)</td>
+<td><code>0000</code> (0)</td>
+<td><code>1</code></td>
+<td><strong>Sì</strong> (<span class="math-inline">\(C_{\text{out}} = 1\)</span>)</td>
+<td><strong>15</strong> (<code>1111</code>)</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="images/05_simd_p100.png" alt="Esempio somma unsigned 4 bit: 7 + 8" /><figcaption>Esempio somma unsigned 4 bit: 7 + 8</figcaption></figure>
+<h3 id="2-sottrazioni-tra-dati-unsigned-4-bit-via-c2-esteso-a-5-bit-regola-overflow-risultato-negativo-su-5-bit">2. Sottrazioni tra dati unsigned (4 bit, via C2 esteso a 5 bit) — Regola overflow: risultato negativo su 5 bit</h3>
+<table>
+<thead>
+<tr>
+<th>Operazione</th>
+<th>Calcolo in C2</th>
+<th>Risultato 4 bit</th>
+<th>Segno a 5 bit</th>
+<th>Overflow?</th>
+<th>Risultato con saturazione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>8 - 1</code></td>
+<td><code>1000 + (1)C2</code></td>
+<td><code>0111</code> (7)</td>
+<td><code>0</code> (positivo)</td>
+<td>No</td>
+<td>7 (<code>0111</code>)</td>
+</tr>
+<tr>
+<td><code>1 - 7</code></td>
+<td><code>0001 + (7)C2</code></td>
+<td><code>1010</code> (10)</td>
+<td><code>1</code> (negativo)</td>
+<td><strong>Sì</strong> (underflow)</td>
+<td><strong>0</strong> (<code>0000</code>)</td>
+</tr>
+<tr>
+<td><code>14 - 12</code></td>
+<td><code>1110 + (12)C2</code></td>
+<td><code>0010</code> (2)</td>
+<td><code>0</code> (positivo)</td>
+<td>No</td>
+<td>2 (<code>0010</code>)</td>
+</tr>
+<tr>
+<td><code>7 - 7</code></td>
+<td><code>0111 + (7)C2</code></td>
+<td><code>0000</code> (0)</td>
+<td><code>0</code> (positivo)</td>
+<td>No</td>
+<td>0 (<code>0000</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-somme-tra-dati-signed-4-bit-c2-regola-overflow-mathblock_316">3. Somme tra dati signed (4 bit C2) — Regola overflow: <span class="math-inline">\(C_{\text{in}} \oplus C_{\text{out}} = 1\)</span></h3>
+<p><em>(dove <span class="math-inline">\(C_{\text{in}}\)</span> è il riporto in ingresso al bit di segno MSB e <span class="math-inline">\(C_{\text{out}}\)</span> è il riporto in uscita dall'MSB)</em></p>
+<table>
+<thead>
+<tr>
+<th>Operazione</th>
+<th>Operando A</th>
+<th>Operando B</th>
+<th>Risultato 4 bit</th>
+<th><span class="math-inline">\(C_{\text{in}}\)</span></th>
+<th><span class="math-inline">\(C_{\text{out}}\)</span></th>
+<th><span class="math-inline">\(C_{\text{in}} \oplus C_{\text{out}}\)</span></th>
+<th>Overflow?</th>
+<th>Risultato con saturazione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-8 + (-1)</code></td>
+<td><code>1000</code> (-8)</td>
+<td><code>1111</code> (-1)</td>
+<td><code>0111</code> (+7)</td>
+<td><code>0</code></td>
+<td><code>1</code></td>
+<td><code>1</code></td>
+<td><strong>Sì</strong></td>
+<td><strong>-8</strong> (<code>1000</code>)</td>
+</tr>
+<tr>
+<td><code>-7 + (-1)</code></td>
+<td><code>1001</code> (-7)</td>
+<td><code>1111</code> (-1)</td>
+<td><code>1000</code> (-8)</td>
+<td><code>1</code></td>
+<td><code>1</code></td>
+<td><code>0</code></td>
+<td>No</td>
+<td>-8 (<code>1000</code>)</td>
+</tr>
+<tr>
+<td><code>+7 + (+1)</code></td>
+<td><code>0111</code> (+7)</td>
+<td><code>0001</code> (+1)</td>
+<td><code>1000</code> (-8)</td>
+<td><code>1</code></td>
+<td><code>0</code></td>
+<td><code>1</code></td>
+<td><strong>Sì</strong></td>
+<td><strong>+7</strong> (<code>0111</code>)</td>
+</tr>
+<tr>
+<td><code>+7 + (-7)</code></td>
+<td><code>0111</code> (+7)</td>
+<td><code>1001</code> (-7)</td>
+<td><code>0000</code> (0)</td>
+<td><code>1</code></td>
+<td><code>1</code></td>
+<td><code>0</code></td>
+<td>No</td>
+<td>0 (<code>0000</code>)</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="images/05_simd_p109.png" alt="Esempio somma signed 4 bit: +7 + (+1) con overflow" /><figcaption>Esempio somma signed 4 bit: +7 + (+1) con overflow</figcaption></figure>
+<h3 id="4-sottrazioni-tra-dati-signed-4-bit-c2-regola-overflow-mathblock_322">4. Sottrazioni tra dati signed (4 bit C2) — Regola overflow: <span class="math-inline">\(C_{\text{in}} \oplus C_{\text{out}} = 1\)</span></h3>
+<table>
+<thead>
+<tr>
+<th>Operazione</th>
+<th>Calcolo in C2</th>
+<th>Risultato 4 bit</th>
+<th><span class="math-inline">\(C_{\text{in}}\)</span></th>
+<th><span class="math-inline">\(C_{\text{out}}\)</span></th>
+<th><span class="math-inline">\(C_{\text{in}} \oplus C_{\text{out}}\)</span></th>
+<th>Overflow?</th>
+<th>Risultato con saturazione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-8 - (-1)</code></td>
+<td><code>1000 + (-1)C2</code> (<code>0001</code>)</td>
+<td><code>1001</code> (-7)</td>
+<td><code>0</code></td>
+<td><code>0</code></td>
+<td><code>0</code></td>
+<td>No</td>
+<td>-7 (<code>1001</code>)</td>
+</tr>
+<tr>
+<td><code>-7 - (-1)</code></td>
+<td><code>1001 + (-1)C2</code> (<code>0001</code>)</td>
+<td><code>1010</code> (-6)</td>
+<td><code>0</code></td>
+<td><code>0</code></td>
+<td><code>0</code></td>
+<td>No</td>
+<td>-6 (<code>1010</code>)</td>
+</tr>
+<tr>
+<td><code>-5 - (+5)</code></td>
+<td><code>1011 + (+5)C2</code> (<code>1011</code>)</td>
+<td><code>0110</code> (+6)</td>
+<td><code>0</code></td>
+<td><code>1</code></td>
+<td><code>1</code></td>
+<td><strong>Sì</strong></td>
+<td><strong>-8</strong> (<code>1000</code>)</td>
+</tr>
+<tr>
+<td><code>+7 - (-7)</code></td>
+<td><code>0111 + (-7)C2</code> (<code>0111</code>)</td>
+<td><code>1110</code> (-2)</td>
+<td><code>1</code></td>
+<td><code>0</code></td>
+<td><code>1</code></td>
+<td><strong>Sì</strong></td>
+<td><strong>+7</strong> (<code>0111</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><em>(Nota: nella slide 111 il testo introduttivo scrive per refuso <code>8 - (-1)</code> invece di <code>-8 - (-1)</code>, ma lo svolgimento binario utilizza correttamente <code>-8 = 1000₂</code>).</em></p>
+</body>
+</html>
